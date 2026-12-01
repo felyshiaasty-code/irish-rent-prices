@@ -137,11 +137,11 @@ def render_kpi_card(
     )
     return (
         '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;'
-        'padding:0.95rem 1.05rem;min-height:118px;display:flex;flex-direction:column;'
+        'padding:0.9rem 1rem;min-height:140px;display:flex;flex-direction:column;'
         'justify-content:space-between;box-shadow:0 1px 2px rgba(15,23,42,0.04);">'
         '<div>'
         f'<div style="font-size:0.8rem;font-weight:600;color:#64748B;margin-bottom:0.35rem;">{title}</div>'
-        f'<div style="font-size:1.3rem;font-weight:700;color:{accent_color};line-height:1.25;white-space:nowrap;">{value}</div>'
+        f'<div style="font-size:clamp(1.02rem, 1.35vw, 1.28rem);font-weight:700;color:{accent_color};line-height:1.25;white-space:nowrap;">{value}</div>'
         '</div>'
         f"{sub_html}"
         "</div>"
@@ -519,7 +519,7 @@ def render_tab_checker(
             st.markdown(
                 render_kpi_card(
                     "Rentang Wajar",
-                    f"{fmt_eur(low_fair)} – {fmt_eur(high_fair)}",
+                    f"{fmt_eur(low_fair)}–{fmt_eur(high_fair)}",
                     f"Toleransi ±{fmt_eur(tolerance)} per bulan",
                     "#065F46",
                 ),
