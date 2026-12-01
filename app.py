@@ -173,8 +173,19 @@ def inject_custom_css() -> None:
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 12px;
-            padding: 0.85rem 1rem;
+            padding: 0.7rem 0.85rem;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        div[data-testid="stMetricValue"] {
+            font-size: 1.35rem !important;
+            line-height: 1.25 !important;
+        }
+        div[data-testid="stMetricLabel"] p {
+            font-size: 0.82rem !important;
+            white-space: normal !important;
+        }
+        section[data-testid="stSidebar"] div[data-testid="stMetricValue"] {
+            font-size: 1.1rem !important;
         }
         .info-card {
             background: #FFFFFF;
@@ -323,12 +334,12 @@ def render_tab_checker(
             language="json",
         )
 
-    col_ask_toggle, col_ask_input = st.columns([1.1, 1.9])
+    col_ask_toggle, col_ask_input = st.columns([1.0, 2.0])
     with col_ask_toggle:
-        compare_asking = st.checkbox("Bandingkan dengan harga iklan", value=True)
+        compare_asking = st.checkbox("Cek harga iklan", value=True)
     with col_ask_input:
         asking_rent = st.number_input(
-            "Harga Iklan yang Ditawarkan (€/bulan)",
+            "Harga Iklan (€/bulan)",
             min_value=200.0,
             max_value=10000.0,
             value=2100.0,
@@ -361,19 +372,19 @@ def render_tab_checker(
 
     st.divider()
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Estimasi Sewa Wajar", f"€{pred_rent:,.2f}/bln")
-    m2.metric("Rentang Wajar (± Toleransi)", f"€{low_fair:,.0f} – €{high_fair:,.0f}")
+    m1.metric("Estimasi Wajar (/bln)", f"€{pred_rent:,.2f}")
+    m2.metric("Rentang Wajar", f"€{low_fair:,.0f}–€{high_fair:,.0f}")
     if seg_hist:
         delta_seg = pred_rent - seg_hist["latest_mean_rent"]
         m3.metric(
-            f"Historis Segmen ({seg_hist['latest_half_year']})",
+            f"Historis ({seg_hist['latest_half_year']})",
             f"€{seg_hist['latest_mean_rent']:,.2f}",
-            delta=f"{delta_seg:+.0f} vs historis",
+            delta=f"{delta_seg:+.0f}€ vs hist.",
             delta_color="off",
         )
     else:
         m3.metric(
-            f"Rata-rata County ({county_hist['latest_half_year']})",
+            f"County ({county_hist['latest_half_year']})",
             f"€{county_hist['latest_mean']:,.2f}",
         )
 
@@ -385,7 +396,7 @@ def render_tab_checker(
             high_fair=high_fair,
         )
         m4.metric(
-            "Selisih Harga Iklan",
+            "Harga Iklan",
             f"€{asking_rent:,.2f}",
             delta=f"{diff_pct:+.1f}% (€{diff_eur:+.0f})",
             delta_color="inverse",
@@ -398,7 +409,7 @@ def render_tab_checker(
             unsafe_allow_html=True,
         )
     else:
-        m4.metric("Rata-rata Historis County", f"€{county_hist['overall_mean']:,.2f}")
+        m4.metric("Rata-rata County", f"€{county_hist['overall_mean']:,.2f}")
 
     st.caption(
         f"**Transparansi Ambang Batas:** Rentang wajar dihitung sebagai "
@@ -433,8 +444,9 @@ def render_tab_checker(
         line_width=2,
         line_dash="dot",
         line_color="#64748B",
-        annotation_text=f"Rata-rata {county} ({county_hist['latest_half_year']}): €{county_hist['latest_mean']:,.0f}",
+        annotation_text=f"Rata-rata {county}: €{county_hist['latest_mean']:,.0f}",
         annotation_position="bottom left",
+        annotation_xshift=-8,
     )
     if compare_asking:
         marker_color = "#059669" if verdict == "Good Deal" else ("#1D4ED8" if verdict == "Fair Price" else "#DC2626")
@@ -461,12 +473,12 @@ def render_tab_checker(
         )
 
     fig.update_layout(
-        title=f"Posisi Harga Iklan vs Zona Sewa Wajar — {property_type} ({bedrooms}), {county}",
+        title=f"Harga Iklan vs Zona Wajar — {property_type} ({bedrooms}), {county}",
         xaxis_title="Harga Sewa Bulanan (EUR)",
         xaxis_range=[x_min, x_max],
         yaxis_title="",
-        height=270,
-        margin=dict(l=20, r=20, t=55, b=35),
+        height=290,
+        margin=dict(l=20, r=20, t=65, b=40),
         showlegend=False,
     )
     st.plotly_chart(fig, width="stretch")
@@ -551,15 +563,15 @@ def render_tab_commuter(
     best_commuter = commuter_only.iloc[0]
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Estimasi di Dublin", f"€{dublin_rent:,.2f}/bln")
-    k2.metric(f"Commuter Termurah ({best_commuter['County']})", f"€{best_commuter['Estimasi Sewa (€/bln)']:,.2f}/bln")
+    k1.metric("Dublin (/bln)", f"€{dublin_rent:,.2f}")
+    k2.metric(f"Termurah: {best_commuter['County']}", f"€{best_commuter['Estimasi Sewa (€/bln)']:,.2f}")
     k3.metric(
-        "Penghematan / Bulan",
+        "Hemat / Bulan",
         f"€{best_commuter['Hemat per Bulan (€)']:,.2f}",
         delta=f"{best_commuter['Selisih (%)']:+.1f}% vs Dublin",
         delta_color="inverse",
     )
-    k4.metric("Penghematan / Tahun", f"€{best_commuter['Hemat per Tahun (€)']:,.2f}/thn")
+    k4.metric("Hemat / Tahun", f"€{best_commuter['Hemat per Tahun (€)']:,.0f}")
 
     col_left, col_right = st.columns(2)
     with col_left:
@@ -604,22 +616,33 @@ def render_tab_commuter(
         fig_line.update_layout(height=360, margin=dict(l=15, r=15, t=50, b=20))
         st.plotly_chart(fig_line, width="stretch")
 
-    st.markdown("**Tabel Simulasi Penghematan & Laju Kenaikan Historis per County**")
-    tab_sim, tab_growth = st.columns([1.15, 1.0])
-    with tab_sim:
-        st.dataframe(sim_df[["Lokasi", "Tier", "Estimasi Sewa (€/bln)", "Hemat per Bulan (€)", "Hemat per Tahun (€)", "Selisih (%)"]], width="stretch", hide_index=True)
-    with tab_growth:
-        growth_rows = [
-            {
-                "County": c,
-                "2020H1 (€)": info["start_mean"],
-                "2025H1 (€)": info["latest_mean"],
-                "Kenaikan (%)": info["growth_pct"],
-            }
-            for c, info in metadata["historical_county_latest"].items()
-        ]
-        growth_df = pd.DataFrame(growth_rows).sort_values("Kenaikan (%)", ascending=False)
-        st.dataframe(growth_df.head(10), width="stretch", hide_index=True)
+    st.markdown("**Tabel Simulasi Penghematan Commuter Belt**")
+    st.dataframe(
+        sim_df[
+            [
+                "Lokasi",
+                "Tier",
+                "Estimasi Sewa (€/bln)",
+                "Hemat per Bulan (€)",
+                "Hemat per Tahun (€)",
+                "Selisih (%)",
+            ]
+        ],
+        width="stretch",
+        hide_index=True,
+    )
+    st.markdown("**Top 10 County dengan Kenaikan Sewa Tertinggi (2020H1 → 2025H1)**")
+    growth_rows = [
+        {
+            "County": c,
+            "2020H1 (€)": info["start_mean"],
+            "2025H1 (€)": info["latest_mean"],
+            "Kenaikan (%)": info["growth_pct"],
+        }
+        for c, info in metadata["historical_county_latest"].items()
+    ]
+    growth_df = pd.DataFrame(growth_rows).sort_values("Kenaikan (%)", ascending=False)
+    st.dataframe(growth_df.head(10), width="stretch", hide_index=True)
 
 
 def render_tab_arena(metrics: dict[str, Any]) -> None:
@@ -712,8 +735,10 @@ def render_tab_arena(metrics: dict[str, Any]) -> None:
             barmode="group",
             text_auto=".0f",
             color_discrete_map={"Train RMSE (€)": "#94A3B8", "Test RMSE (€)": "#DC2626"},
-            title="Perbandingan Error RMSE dalam Euro (Lebih Rendah Lebih Baik)",
+            title="Train vs Test RMSE (€/bln)",
         )
+        max_rmse = float(rmse_melt["RMSE (€)"].max())
+        fig_rmse.update_yaxes(range=[0, max_rmse * 1.18])
         fig_rmse.update_layout(height=360, margin=dict(l=15, r=15, t=50, b=20))
         st.plotly_chart(fig_rmse, width="stretch")
 
@@ -771,7 +796,7 @@ def render_tab_arena(metrics: dict[str, Any]) -> None:
             error_x="rmse_increase_std",
             text_auto=".1f",
             color_discrete_sequence=["#1D4ED8"],
-            title="Test-Set Permutation Importance (Kenaikan RMSE € saat Fitur Diacak)",
+            title="Permutation Importance (Kenaikan RMSE €)",
         )
         fig_perm.update_layout(
             xaxis_title="Kenaikan RMSE (€/bulan)",
