@@ -1,4 +1,4 @@
-"""FairRent IE — Interactive Fair Rent Checker & Housing Gap Dashboard (Streamlit)."""
+"""FairRent IE — Aplikasi Cek Kewajaran Sewa & Pemetaan Pasar Hunian Irlandia."""
 
 from __future__ import annotations
 
@@ -14,9 +14,66 @@ import streamlit as st
 
 APP_DIR = Path(__file__).resolve().parent
 MODELS_DIR = APP_DIR / "models"
-COUNTY_AVG_LABEL = "County Average"
+COUNTY_AVG_KEY = "__COUNTY_AVG__"
 
 MODEL_ORDER = ["xgboost", "random_forest", "decision_tree", "ridge_baseline"]
+
+MODEL_SHORT_LABELS: dict[str, str] = {
+    "xgboost": "XGBoost",
+    "random_forest": "Random Forest",
+    "decision_tree": "Decision Tree",
+    "ridge_baseline": "Ridge",
+}
+
+PROPERTY_TYPE_LABELS: dict[str, str] = {
+    "Apartment": "Apartemen",
+    "Detached house": "Rumah Terpisah (Detached)",
+    "Semi detached house": "Rumah Kopel (Semi-Detached)",
+    "Terrace house": "Rumah Deret (Terrace)",
+    "Other flats": "Flat / Unit Lainnya",
+}
+
+BEDROOM_LABELS: dict[str, str] = {
+    "One bed": "1 Kamar",
+    "1 to 2 bed": "1–2 Kamar",
+    "1 to 3 bed": "1–3 Kamar",
+    "Two bed": "2 Kamar",
+    "Three bed": "3 Kamar",
+    "Four plus bed": "4+ Kamar",
+}
+
+FEATURE_HUMAN_LABELS: dict[str, str] = {
+    "is_dublin": "Lokasi Dublin",
+    "bedrooms_num": "Jumlah Kamar",
+    "area": "Sub-Area",
+    "county": "County",
+    "property_type": "Tipe Properti",
+    "year": "Tahun",
+    "is_city": "Area Kota",
+    "province": "Provinsi",
+    "bedrooms": "Kategori Kamar",
+    "half": "Semester",
+    "is_county_aggregate": "Agregat County",
+}
+
+MODEL_DIAGNOSIS_ID: dict[str, str] = {
+    "ridge_baseline": (
+        "Bias tinggi: error latih dan uji sama-sama tinggi karena bobot linear "
+        "gagal menangkap interaksi lokasi, tipe properti, kamar, dan waktu."
+    ),
+    "decision_tree": (
+        "Varians tinggi: pohon tanpa batas kedalaman menghafal data latih "
+        "(RMSE €5) sehingga error melonjak 17,07× pada data uji."
+    ),
+    "random_forest": (
+        "Seimbang: rata-rata 40 pohon menekan varians secara signifikan "
+        "dan menurunkan error uji tanpa kehilangan pola non-linear."
+    ),
+    "xgboost": (
+        "Terbaik (Champion): boosting bertahap menghasilkan akurasi tertinggi "
+        "dan selisih R² latih–uji terketat (+0,0082)."
+    ),
+}
 
 BADGE_STYLES: dict[str, tuple[str, str, str]] = {
     "Good Deal": ("#ECFDF5", "#065F46", "#6EE7B7"),
@@ -28,31 +85,63 @@ BADGE_STYLES: dict[str, tuple[str, str, str]] = {
 }
 
 
+def fmt_eur(value: float, show_sign: bool = False) -> str:
+    """Format a Euro value rounded to whole integer using Indonesian dot grouping."""
+    rounded = int(round(value))
+    sign = "+" if show_sign and rounded > 0 else ("-" if rounded < 0 else "")
+    return f"{sign}€{abs(rounded):,}".replace(",", ".")
+
+
+def fmt_dec(value: float, decimals: int = 1, show_sign: bool = False) -> str:
+    """Format decimal number with Indonesian comma decimal separator."""
+    formatted = f"{value:+.{decimals}f}" if show_sign else f"{value:.{decimals}f}"
+    return formatted.replace(".", ",")
+
+
 @st.cache_data(show_spinner=False)
 def load_json_artifacts() -> tuple[dict[str, Any], dict[str, Any]]:
     """Load precomputed evaluation metrics and lightweight app metadata."""
-    metrics_path = MODELS_DIR / "metrics_summary.json"
-    metadata_path = MODELS_DIR / "app_metadata.json"
-    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    metrics = json.loads((MODELS_DIR / "metrics_summary.json").read_text(encoding="utf-8"))
+    metadata = json.loads((MODELS_DIR / "app_metadata.json").read_text(encoding="utf-8"))
     return metrics, metadata
 
 
 @st.cache_resource(show_spinner=False)
 def load_model(model_key: str) -> Any:
     """Load a compressed scikit-learn/XGBoost Pipeline artifact from ``models/``."""
-    model_path = MODELS_DIR / f"{model_key}.joblib"
-    return joblib.load(model_path)
+    return joblib.load(MODELS_DIR / f"{model_key}.joblib")
 
 
 def render_badge(label: str, extra_text: str = "") -> str:
-    """Return high-contrast HTML pill badge for fit status or rent verdict."""
+    """Render an accessible high-contrast pill badge."""
     bg, fg, border = BADGE_STYLES.get(label, ("#F1F5F9", "#0F172A", "#CBD5E1"))
     text = f"{label} {extra_text}".strip()
     return (
-        f'<span style="display:inline-block;padding:0.25rem 0.7rem;border-radius:999px;'
-        f'background:{bg};color:{fg};border:1px solid {border};font-weight:700;'
-        f'font-size:0.88rem;letter-spacing:0.01em;">{text}</span>'
+        f'<span style="display:inline-block;padding:0.2rem 0.65rem;border-radius:999px;'
+        f"background:{bg};color:{fg};border:1px solid {border};font-weight:700;"
+        f'font-size:0.8rem;line-height:1.3;white-space:nowrap;">{text}</span>'
+    )
+
+
+def render_kpi_card(
+    title: str,
+    value: str,
+    subtitle: str = "",
+    accent_color: str = "#0F172A",
+) -> str:
+    """Render a clean, fixed-proportion HTML KPI card that never clips values."""
+    sub_html = (
+        f'<div style="margin-top:0.35rem;font-size:0.8rem;color:#475569;line-height:1.35;">{subtitle}</div>'
+        if subtitle
+        else ""
+    )
+    return (
+        '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;'
+        'padding:0.95rem 1.1rem;height:100%;box-shadow:0 1px 2px rgba(15,23,42,0.04);">'
+        f'<div style="font-size:0.8rem;font-weight:600;color:#64748B;margin-bottom:0.3rem;">{title}</div>'
+        f'<div style="font-size:1.45rem;font-weight:700;color:{accent_color};line-height:1.2;">{value}</div>'
+        f"{sub_html}"
+        "</div>"
     )
 
 
@@ -67,7 +156,7 @@ def build_feature_row(
 ) -> pd.DataFrame:
     """Construct single-row input DataFrame matching the training Pipeline schema."""
     c_meta = metadata["counties"][county]
-    is_aggregate = 1 if area_choice == COUNTY_AVG_LABEL else 0
+    is_aggregate = 1 if area_choice == COUNTY_AVG_KEY else 0
     resolved_area = county if is_aggregate else area_choice
     if is_aggregate:
         is_city = int(c_meta["county_aggregate_is_city"])
@@ -114,8 +203,7 @@ def predict_fair_rent(
         year=year,
         half=half,
     )
-    pred = float(pipeline.predict(row)[0])
-    return max(pred, 0.0)
+    return max(float(pipeline.predict(row)[0]), 0.0)
 
 
 def compute_fair_band(
@@ -124,7 +212,7 @@ def compute_fair_band(
     active_model_key: str,
     metrics: dict[str, Any],
 ) -> tuple[float, float, float, float, str]:
-    """Compute realistic tolerance band: max(5% of prediction, segmented/model MAE)."""
+    """Compute adaptive tolerance band: max(5% prediction, segmented/model MAE)."""
     pct_band = 0.05 * pred_rent
     if active_model_key == metrics["best_model_key"]:
         by_dub = {
@@ -132,16 +220,11 @@ def compute_fair_band(
             for row in metrics["segmented_errors_best_model"]["by_dublin"]
         }
         base_mae = by_dub["Dublin"] if is_dublin else by_dub["Non-Dublin"]
-        mae_source = (
-            f"Segmented Test MAE {'Dublin' if is_dublin else 'Non-Dublin'} "
-            f"(€{base_mae:,.2f})"
-        )
+        region_txt = "Dublin" if is_dublin else "Non-Dublin"
+        mae_source = f"MAE Segmen {region_txt} ({fmt_eur(base_mae)})"
     else:
         base_mae = float(metrics["models"][active_model_key]["test_metrics"]["mae"])
-        mae_source = (
-            f"Test MAE {metrics['models'][active_model_key]['display_name'].split(' (')[0]} "
-            f"(€{base_mae:,.2f})"
-        )
+        mae_source = f"MAE Uji {MODEL_SHORT_LABELS[active_model_key]} ({fmt_eur(base_mae)})"
 
     tolerance = max(pct_band, base_mae)
     return pred_rent - tolerance, pred_rent + tolerance, tolerance, pct_band, mae_source
@@ -164,99 +247,110 @@ def classify_asking_rent(
 
 
 def inject_custom_css() -> None:
-    """Apply subtle spacing, card, and contrast styling."""
+    """Apply crisp canvas spacing, light minimalist header styling, and card utilities."""
     st.markdown(
         """
         <style>
-        .block-container { padding-top: 1.5rem; padding-bottom: 2.5rem; max-width: 1200px; }
-        div[data-testid="stMetric"] {
+        .block-container {
+            padding-top: 1.4rem;
+            padding-bottom: 2.5rem;
+            max-width: 1240px;
+        }
+        [data-testid="collapsedControl"] { display: none; }
+        .top-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+        .top-subtitle {
+            font-size: 0.96rem;
+            color: #475569;
+            margin: 0.25rem 0 0 0;
+        }
+        .top-facts {
+            font-size: 0.82rem;
+            color: #64748B;
+            margin-top: 0.35rem;
+        }
+        .verdict-banner {
+            border-radius: 12px;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.85rem;
+            border: 1px solid;
+        }
+        .diag-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 12px;
-            padding: 0.7rem 0.85rem;
+            padding: 1rem 1.05rem;
+            min-height: 225px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
-        div[data-testid="stMetricValue"] {
-            font-size: 1.35rem !important;
-            line-height: 1.25 !important;
+        div[data-testid="stTabs"] button[role="tab"] {
+            font-weight: 600;
+            font-size: 0.95rem;
         }
-        div[data-testid="stMetricLabel"] p {
-            font-size: 0.82rem !important;
-            white-space: normal !important;
-        }
-        section[data-testid="stSidebar"] div[data-testid="stMetricValue"] {
-            font-size: 1.1rem !important;
-        }
-        .info-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 1rem 1.15rem;
-            margin-bottom: 0.8rem;
-        }
-        .hero-box {
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-            color: #F8FAFC;
-            border-radius: 14px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-        .hero-box h1 { color: #FFFFFF; margin: 0 0 0.35rem 0; font-size: 1.75rem; }
-        .hero-box p { color: #E2E8F0; margin: 0; font-size: 0.96rem; line-height: 1.45; }
         </style>
         """,
         unsafe_allow_html=True,
     )
 
 
-def render_sidebar(
-    metrics: dict[str, Any],
-    metadata: dict[str, Any],
-) -> str:
-    """Render sidebar model switcher and dataset overview."""
-    st.sidebar.markdown("## FairRent IE")
-    st.sidebar.caption("Irish Rent Fairness & Housing Gap Intelligence (2020–2025)")
-
-    available_keys = [k for k in MODEL_ORDER if k in metrics["models"]]
-    active_key = st.sidebar.selectbox(
-        "Model Aktif (Live Switcher)",
-        options=available_keys,
-        index=0,
-        format_func=lambda k: (
-            f"{metrics['models'][k]['display_name']} — "
-            f"{metrics['models'][k]['fit_diagnosis']['status']}"
-        ),
-        help="Ubah model secara live untuk melihat perbedaan prediksi antara Underfit, Overfit, dan Good Fit.",
-    )
-
-    m = metrics["models"][active_key]
-    status = m["fit_diagnosis"]["status"]
-    st.sidebar.markdown(
-        f"**Kontributor:** {m['member']}  \n"
-        f"**Diagnosis:** {render_badge(status)}",
-        unsafe_allow_html=True,
-    )
-    col_a, col_b = st.sidebar.columns(2)
-    col_a.metric("Test R²", f"{m['test_metrics']['r2']:.4f}")
-    col_b.metric("Test MAE", f"€{m['test_metrics']['mae']:,.2f}")
-    st.sidebar.caption(
-        f"Train R²: {m['train_metrics']['r2']:.4f} | Test RMSE: €{m['test_metrics']['rmse']:,.2f} "
-        f"| CV5 R²: {m['cv_metrics']['r2_mean']:.4f}"
-    )
-
-    st.sidebar.divider()
+def render_top_header(metrics: dict[str, Any], metadata: dict[str, Any]) -> str:
+    """Render minimalist light header with compact top-right Model Aktif switcher."""
     stats = metadata["dataset_stats"]
-    st.sidebar.markdown("**Ringkasan Data Resmi RTB**")
-    st.sidebar.markdown(
-        f"- Observasi: **{stats['rows']:,}** baris (`irish_rent_specific.csv`)\n"
-        f"- Dublin vs Non-Dublin: **€{stats['dublin_mean_rent']:,.2f}** vs **€{stats['non_dublin_mean_rent']:,.2f}** (**+{stats['dublin_premium_pct']:.1f}%**)\n"
-        f"- Kenaikan 2020H1 → 2025H1: **€{stats['h1_2020_mean_rent']:,.2f}** → **€{stats['h1_2025_mean_rent']:,.2f}** (**+{stats['growth_2020_2025_pct']:.1f}%**)"
-    )
-    st.sidebar.caption(
-        "Sumber: RTB Ireland via Kaggle (Lisensi Irish Open Data). "
-        "Seluruh inferensi berjalan dari artefak terkompresi di `models/`."
-    )
+    col_title, col_model = st.columns([0.66, 0.34], gap="large")
+
+    with col_title:
+        st.markdown(
+            f'<h1 class="top-title">FairRent IE</h1>'
+            f'<p class="top-subtitle">Cek kewajaran harga sewa &amp; analisis pasar properti Irlandia (RTB 2020–2025)</p>'
+            f'<div class="top-facts">{stats["rows"]:,} observasi resmi RTB · '
+            f'Dublin {fmt_eur(stats["dublin_mean_rent"])}/bln vs Non-Dublin '
+            f'{fmt_eur(stats["non_dublin_mean_rent"])}/bln (+{fmt_dec(stats["dublin_premium_pct"], 1)}%)</div>',
+            unsafe_allow_html=True,
+        )
+
+    with col_model:
+        available_keys = [k for k in MODEL_ORDER if k in metrics["models"]]
+        active_key = st.selectbox(
+            "Model Aktif",
+            options=available_keys,
+            index=0,
+            format_func=lambda k: (
+                f"{MODEL_SHORT_LABELS[k]} — {metrics['models'][k]['fit_diagnosis']['status']}"
+            ),
+            help="Ganti model secara langsung untuk membandingkan prediksi antar algoritma.",
+        )
+        m = metrics["models"][active_key]
+        status = m["fit_diagnosis"]["status"]
+        st.markdown(
+            f'<div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;margin-top:-0.25rem;">'
+            f'{render_badge(status)}'
+            f'<span style="font-size:0.82rem;color:#475569;">'
+            f'Test R² <b>{fmt_dec(m["test_metrics"]["r2"], 4)}</b> · '
+            f'MAE <b>{fmt_eur(m["test_metrics"]["mae"])}</b></span></div>',
+            unsafe_allow_html=True,
+        )
+
+    st.divider()
     return active_key
+
+
+def build_period_options(metadata: dict[str, Any]) -> list[tuple[int, int, str]]:
+    """Build descending half-year period tuples matching RTB data availability."""
+    periods: list[tuple[int, int, str]] = []
+    for item in metadata["historical_half_year_overall"]:
+        yr = int(item["year"])
+        hf = int(item["half"])
+        periods.append((yr, hf, f"{yr} H{hf}"))
+    periods.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return periods
 
 
 def render_tab_checker(
@@ -264,89 +358,76 @@ def render_tab_checker(
     metrics: dict[str, Any],
     metadata: dict[str, Any],
 ) -> tuple[str, str, int, int]:
-    """Render Tab 1: Fair Rent Checker and return shared property settings."""
-    st.subheader("Detektor Kewajaran Harga Sewa (Fair Rent Checker)")
-    st.write(
-        "Masukkan spesifikasi properti dan tarif iklan opsional untuk mengevaluasi apakah "
-        "harga tawaran tergolong **Good Deal**, **Fair Price**, atau **Overpriced**."
-    )
+    """Render Tab 1: Cek Harga Sewa with 36% input panel and 64% instant results."""
+    col_in, col_out = st.columns([0.36, 0.64], gap="large")
 
     counties = metadata["county_list"]
     default_county_idx = counties.index("Dublin") if "Dublin" in counties else 0
+    periods = build_period_options(metadata)
+    period_labels = [p[2] for p in periods]
+    period_lookup = {p[2]: (p[0], p[1]) for p in periods}
 
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        county = st.selectbox("County", options=counties, index=default_county_idx)
-        county_meta = metadata["counties"][county]
-        area_options = [COUNTY_AVG_LABEL] + county_meta["areas"]
-        area_choice = st.selectbox(
-            "Area (Opsional, terfilter per County)",
-            options=area_options,
-            index=0,
-            help="Default 'County Average' memetakan ke rata-rata tingkat county (is_county_aggregate=1).",
-        )
+    with col_in:
+        with st.container(border=True):
+            st.markdown("#### Spesifikasi Properti")
 
-    with c2:
-        prop_types = metadata["property_types"]
-        default_prop_idx = prop_types.index("Apartment") if "Apartment" in prop_types else 0
-        property_type = st.selectbox("Tipe Properti", options=prop_types, index=default_prop_idx)
+            county = st.selectbox("County", options=counties, index=default_county_idx)
+            county_meta = metadata["counties"][county]
 
-        bed_options = metadata["bedrooms_options"]
-        default_bed_idx = bed_options.index("Two bed") if "Two bed" in bed_options else 0
-        bedrooms = st.selectbox("Kapasitas Kamar", options=bed_options, index=default_bed_idx)
+            area_options = [COUNTY_AVG_KEY] + county_meta["areas"]
+            area_choice = st.selectbox(
+                "Area (Opsional)",
+                options=area_options,
+                index=0,
+                format_func=lambda a: "Rata-rata County" if a == COUNTY_AVG_KEY else a,
+            )
 
-    with c3:
-        years = metadata["years"]
-        year = st.selectbox("Tahun", options=years, index=len(years) - 1)
-        half = st.selectbox(
-            "Periode Setengah Tahun",
-            options=metadata["halves"],
-            index=0,
-            format_func=lambda h: f"H{h} ({'Jan–Jun' if h == 1 else 'Jul–Des'})",
-        )
+            prop_types = metadata["property_types"]
+            default_prop_idx = prop_types.index("Apartment") if "Apartment" in prop_types else 0
+            property_type = st.selectbox(
+                "Tipe Properti",
+                options=prop_types,
+                index=default_prop_idx,
+                format_func=lambda p: PROPERTY_TYPE_LABELS.get(p, p),
+            )
 
-    if year == 2025 and half == 2:
-        st.info(
-            "Catatan: Dataset RTB 2020–2025 tersedia hingga **2025H1**. Pilihan **2025H2** menampilkan "
-            "proyeksi model pada periode setengah tahun berikutnya dan tidak memiliki data historis pembanding."
-        )
+            col_bed, col_per = st.columns(2)
+            with col_bed:
+                bed_options = metadata["bedrooms_options"]
+                default_bed_idx = bed_options.index("Two bed") if "Two bed" in bed_options else 0
+                bedrooms = st.selectbox(
+                    "Jumlah Kamar",
+                    options=bed_options,
+                    index=default_bed_idx,
+                    format_func=lambda b: BEDROOM_LABELS.get(b, b),
+                )
+            with col_per:
+                period_label = st.selectbox("Periode", options=period_labels, index=0)
+            year, half = period_lookup[period_label]
 
-    with st.expander("Metadata Otomatis dari Dataset", expanded=False):
-        resolved_area = county if area_choice == COUNTY_AVG_LABEL else area_choice
-        is_agg = 1 if area_choice == COUNTY_AVG_LABEL else 0
-        is_city = (
-            county_meta["county_aggregate_is_city"]
-            if is_agg
-            else (1 if resolved_area in county_meta["city_areas"] else 0)
-        )
-        st.code(
-            json.dumps(
-                {
-                    "province": county_meta["province"],
-                    "is_dublin": county_meta["is_dublin"],
-                    "is_city": is_city,
-                    "is_county_aggregate": is_agg,
-                    "area": resolved_area,
-                    "bedrooms_num": metadata["bedrooms_to_num"][bedrooms],
-                },
-                indent=2,
-            ),
-            language="json",
-        )
+            asking_rent = st.number_input(
+                "Harga Iklan (€/bln, opsional)",
+                min_value=0,
+                max_value=10000,
+                value=2350,
+                step=25,
+                key="asking_rent_input",
+                help="Isi 0 jika hanya ingin melihat estimasi tarif wajar tanpa membandingkan iklan.",
+            )
 
-    col_ask_toggle, col_ask_input = st.columns([1.0, 2.0])
-    with col_ask_toggle:
-        compare_asking = st.checkbox("Cek harga iklan", value=True)
-    with col_ask_input:
-        asking_rent = st.number_input(
-            "Harga Iklan (€/bulan)",
-            min_value=200.0,
-            max_value=10000.0,
-            value=2100.0,
-            step=25.0,
-            key="asking_rent",
-            disabled=not compare_asking,
-        )
+            resolved_area = county if area_choice == COUNTY_AVG_KEY else area_choice
+            is_agg = 1 if area_choice == COUNTY_AVG_KEY else 0
+            is_city = (
+                county_meta["county_aggregate_is_city"]
+                if is_agg
+                else (1 if resolved_area in county_meta["city_areas"] else 0)
+            )
+            st.caption(
+                f"Provinsi: {county_meta['province']} · "
+                f"{'Wilayah Dublin' if county_meta['is_dublin'] else 'Non-Dublin'} · "
+                f"{'Area Kota' if is_city else 'Non-Kota'} · "
+                f"{'Rata-rata County' if is_agg else resolved_area}"
+            )
 
     pred_rent = predict_fair_rent(
         model_key=active_key,
@@ -358,7 +439,6 @@ def render_tab_checker(
         year=year,
         half=half,
     )
-
     low_fair, high_fair, tolerance, pct_band, mae_source = compute_fair_band(
         pred_rent=pred_rent,
         is_dublin=int(county_meta["is_dublin"]),
@@ -369,171 +449,251 @@ def render_tab_checker(
     county_hist = metadata["historical_county_latest"][county]
     seg_key = f"{county}|{property_type}|{bedrooms}"
     seg_hist = metadata["historical_segment_benchmarks"].get(seg_key)
+    hist_value = seg_hist["latest_mean_rent"] if seg_hist else county_hist["latest_mean"]
+    hist_period = seg_hist["latest_half_year"] if seg_hist else county_hist["latest_half_year"]
+    hist_period_spaced = f"{hist_period[:4]} {hist_period[4:]}"
+    hist_label_prefix = "Segmen" if seg_hist else f"County {county}"
 
-    st.divider()
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Estimasi Wajar (/bln)", f"€{pred_rent:,.2f}")
-    m2.metric("Rentang Wajar", f"€{low_fair:,.0f}–€{high_fair:,.0f}")
-    if seg_hist:
-        delta_seg = pred_rent - seg_hist["latest_mean_rent"]
-        m3.metric(
-            f"Historis ({seg_hist['latest_half_year']})",
-            f"€{seg_hist['latest_mean_rent']:,.2f}",
-            delta=f"{delta_seg:+.0f}€ vs hist.",
-            delta_color="off",
-        )
-    else:
-        m3.metric(
-            f"County ({county_hist['latest_half_year']})",
-            f"€{county_hist['latest_mean']:,.2f}",
-        )
-
-    if compare_asking:
-        verdict, diff_eur, diff_pct = classify_asking_rent(
-            asking_rent=asking_rent,
-            pred_rent=pred_rent,
-            low_fair=low_fair,
-            high_fair=high_fair,
-        )
-        m4.metric(
-            "Harga Iklan",
-            f"€{asking_rent:,.2f}",
-            delta=f"{diff_pct:+.1f}% (€{diff_eur:+.0f})",
-            delta_color="inverse",
-        )
-        st.markdown(
-            f"**Status Penilaian Iklan:** {render_badge(verdict, f'({diff_pct:+.1f}%)')} &nbsp; "
-            f"Iklan **€{asking_rent:,.2f}** berada "
-            f"{'di bawah batas bawah wajar' if verdict == 'Good Deal' else ('di dalam rentang wajar' if verdict == 'Fair Price' else 'di atas batas atas wajar')} "
-            f"(**€{low_fair:,.0f} – €{high_fair:,.0f}**).",
-            unsafe_allow_html=True,
-        )
-    else:
-        m4.metric("Rata-rata County", f"€{county_hist['overall_mean']:,.2f}")
-
-    st.caption(
-        f"**Transparansi Ambang Batas:** Rentang wajar dihitung sebagai "
-        f"`max(±5% prediksi = €{pct_band:,.2f}, ±{mae_source})` = **±€{tolerance:,.2f}**. "
-        f"Pertumbuhan historis {county} ({county_hist['start_half_year']}→{county_hist['latest_half_year']}): "
-        f"**{county_hist['growth_pct']:+.1f}%**."
-    )
-
-    # Visual Bullet / Range Chart
-    fig = go.Figure()
-    x_min = max(0.0, min(low_fair, asking_rent if compare_asking else low_fair, county_hist["latest_mean"]) * 0.85)
-    x_max = max(high_fair, asking_rent if compare_asking else high_fair, county_hist["latest_mean"]) * 1.12
-
-    fig.add_vrect(
-        x0=low_fair,
-        x1=high_fair,
-        fillcolor="rgba(16, 185, 129, 0.16)",
-        line_width=1,
-        line_color="#059669",
-        annotation_text="Zona Fair Price",
-        annotation_position="top left",
-    )
-    fig.add_vline(
-        x=pred_rent,
-        line_width=3,
-        line_color="#1D4ED8",
-        annotation_text=f"Prediksi: €{pred_rent:,.0f}",
-        annotation_position="top",
-    )
-    fig.add_vline(
-        x=county_hist["latest_mean"],
-        line_width=2,
-        line_dash="dot",
-        line_color="#64748B",
-        annotation_text=f"Rata-rata {county}: €{county_hist['latest_mean']:,.0f}",
-        annotation_position="bottom left",
-        annotation_xshift=-8,
-    )
-    if compare_asking:
-        marker_color = "#059669" if verdict == "Good Deal" else ("#1D4ED8" if verdict == "Fair Price" else "#DC2626")
-        fig.add_trace(
-            go.Scatter(
-                x=[asking_rent],
-                y=[f"{county} ({area_choice})"],
-                mode="markers+text",
-                marker=dict(size=16, color=marker_color, symbol="diamond"),
-                text=[f"Iklan: €{asking_rent:,.0f} ({verdict})"],
-                textposition="top center",
-                name="Harga Iklan",
+    with col_out:
+        has_asking = asking_rent > 0
+        if has_asking:
+            verdict, diff_eur, diff_pct = classify_asking_rent(
+                asking_rent=float(asking_rent),
+                pred_rent=pred_rent,
+                low_fair=low_fair,
+                high_fair=high_fair,
             )
-        )
-    else:
-        fig.add_trace(
-            go.Scatter(
-                x=[pred_rent],
-                y=[f"{county} ({area_choice})"],
-                mode="markers",
-                marker=dict(size=14, color="#1D4ED8"),
-                name="Estimasi FairRent",
+            bg, fg, border = BADGE_STYLES[verdict]
+            if verdict == "Good Deal":
+                summary_line = (
+                    f"Tarif iklan <b>{fmt_eur(asking_rent)}/bln</b> lebih murah "
+                    f"<b>{fmt_eur(abs(diff_eur))}</b> ({fmt_dec(diff_pct, 1, show_sign=True)}%) "
+                    f"dari estimasi pasar dan berada di bawah batas bawah rentang wajar."
+                )
+            elif verdict == "Fair Price":
+                summary_line = (
+                    f"Tarif iklan <b>{fmt_eur(asking_rent)}/bln</b> tergolong wajar "
+                    f"(selisih {fmt_dec(diff_pct, 1, show_sign=True)}% terhadap estimasi) "
+                    f"dan masih berada di dalam rentang wajar pasar."
+                )
+            else:
+                summary_line = (
+                    f"Tarif iklan <b>{fmt_eur(asking_rent)}/bln</b> lebih mahal "
+                    f"<b>{fmt_eur(diff_eur)}</b> ({fmt_dec(diff_pct, 1, show_sign=True)}%) "
+                    f"dan melampaui batas atas kewajaran pasar."
+                )
+            st.markdown(
+                f'<div class="verdict-banner" style="background:{bg};border-color:{border};color:{fg};">'
+                f'<div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.35rem;flex-wrap:wrap;">'
+                f'{render_badge(verdict, f"({fmt_dec(diff_pct, 1, show_sign=True)}%)" if verdict == "Overpriced" else "")}'
+                f'<span style="font-weight:700;font-size:1rem;">Hasil Penilaian Harga Iklan</span></div>'
+                f'<div style="font-size:0.92rem;line-height:1.45;">{summary_line}</div>'
+                f"</div>",
+                unsafe_allow_html=True,
             )
+        else:
+            st.markdown(
+                '<div class="verdict-banner" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF;">'
+                '<div style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;">Estimasi Acuan Pasar Aktif</div>'
+                '<div style="font-size:0.92rem;">Masukkan harga iklan pada panel kiri untuk menilai status '
+                "<b>Good Deal</b>, <b>Fair Price</b>, atau <b>Overpriced</b>.</div></div>",
+                unsafe_allow_html=True,
+            )
+
+        k1, k2, k3 = st.columns(3, gap="medium")
+        with k1:
+            st.markdown(
+                render_kpi_card(
+                    "Estimasi Sewa Wajar",
+                    f"{fmt_eur(pred_rent)}/bln",
+                    f"Model: {MODEL_SHORT_LABELS[active_key]} · {period_label}",
+                    "#1D4ED8",
+                ),
+                unsafe_allow_html=True,
+            )
+        with k2:
+            st.markdown(
+                render_kpi_card(
+                    "Rentang Wajar",
+                    f"{fmt_eur(low_fair)} – {fmt_eur(high_fair)}",
+                    f"Toleransi ±{fmt_eur(tolerance)} per bulan",
+                    "#065F46",
+                ),
+                unsafe_allow_html=True,
+            )
+        with k3:
+            delta_hist = pred_rent - hist_value
+            st.markdown(
+                render_kpi_card(
+                    f"Rata-rata Historis {hist_period_spaced}",
+                    f"{fmt_eur(hist_value)}/bln",
+                    f"{hist_label_prefix} · {fmt_eur(delta_hist, show_sign=True)} vs prediksi",
+                ),
+                unsafe_allow_html=True,
+            )
+
+        st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
+
+        # Clean horizontal range chart with separated vertical lanes & explicit yshift
+        fig = go.Figure()
+        vals = [low_fair, high_fair, pred_rent, hist_value] + ([float(asking_rent)] if has_asking else [])
+        x_min = max(0.0, min(vals) * 0.85)
+        x_max = max(vals) * 1.12
+
+        fig.add_shape(
+            type="rect",
+            x0=low_fair,
+            x1=high_fair,
+            y0=0.18,
+            y1=0.82,
+            fillcolor="rgba(16, 185, 129, 0.16)",
+            line=dict(color="#059669", width=1.5),
+            layer="below",
+        )
+        fig.add_shape(
+            type="line",
+            x0=pred_rent,
+            x1=pred_rent,
+            y0=0.14,
+            y1=0.86,
+            line=dict(color="#1D4ED8", width=3),
+        )
+        fig.add_shape(
+            type="line",
+            x0=hist_value,
+            x1=hist_value,
+            y0=0.18,
+            y1=0.82,
+            line=dict(color="#64748B", width=2, dash="dot"),
         )
 
-    fig.update_layout(
-        title=f"Harga Iklan vs Zona Wajar — {property_type} ({bedrooms}), {county}",
-        xaxis_title="Harga Sewa Bulanan (EUR)",
-        xaxis_range=[x_min, x_max],
-        yaxis_title="",
-        height=290,
-        margin=dict(l=20, r=20, t=65, b=40),
-        showlegend=False,
-    )
-    st.plotly_chart(fig, width="stretch")
+        # Separated vertical annotations so zero text touches lines or shaded rect
+        fig.add_annotation(
+            x=(low_fair + high_fair) / 2,
+            y=0.96,
+            text=f"Zona Wajar: {fmt_eur(low_fair)}–{fmt_eur(high_fair)}",
+            showarrow=False,
+            font=dict(size=11, color="#065F46"),
+            yshift=8,
+        )
+        fig.add_annotation(
+            x=pred_rent,
+            y=0.84,
+            text=f"Prediksi: {fmt_eur(pred_rent)}",
+            showarrow=False,
+            font=dict(size=11, color="#1D4ED8"),
+            yshift=10,
+            xshift=-12 if abs(pred_rent - hist_value) < (x_max - x_min) * 0.14 else 0,
+        )
+        fig.add_annotation(
+            x=hist_value,
+            y=0.14,
+            text=f"Historis {hist_period_spaced}: {fmt_eur(hist_value)}",
+            showarrow=False,
+            font=dict(size=11, color="#475569"),
+            yshift=-16,
+            xshift=14 if abs(pred_rent - hist_value) < (x_max - x_min) * 0.14 else 0,
+        )
+
+        if has_asking:
+            dot_color = (
+                "#059669"
+                if verdict == "Good Deal"
+                else ("#1D4ED8" if verdict == "Fair Price" else "#DC2626")
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=[float(asking_rent)],
+                    y=[0.5],
+                    mode="markers+text",
+                    marker=dict(size=15, color=dot_color, symbol="diamond"),
+                    text=[f"Iklan: {fmt_eur(asking_rent)}"],
+                    textposition="top center",
+                    textfont=dict(size=12, color=dot_color),
+                    hovertemplate=f"Harga Iklan: {fmt_eur(asking_rent)}/bln<extra></extra>",
+                )
+            )
+
+        fig.update_layout(
+            title=dict(
+                text=f"Posisi Harga terhadap Zona Wajar — {PROPERTY_TYPE_LABELS.get(property_type, property_type)} ({BEDROOM_LABELS.get(bedrooms, bedrooms)}, {county})",
+                font=dict(size=14, color="#0F172A"),
+            ),
+            xaxis=dict(title="Harga Sewa Bulanan (€)", range=[x_min, x_max], tickprefix="€"),
+            yaxis=dict(range=[0.0, 1.05], showticklabels=False, showgrid=False, zeroline=False),
+            height=230,
+            margin=dict(l=20, r=20, t=58, b=46),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+            showlegend=False,
+        )
+        st.plotly_chart(fig, width="stretch")
+
+        st.caption(
+            f"**Ambang Toleransi Wajar:** `max(±5% prediksi = {fmt_eur(pct_band)}, ±{mae_source})` = "
+            f"**±{fmt_eur(tolerance)}** · Pertumbuhan {county} ({county_hist['start_half_year']}→{county_hist['latest_half_year']}): "
+            f"**{fmt_dec(county_hist['growth_pct'], 1, show_sign=True)}%**."
+        )
 
     return property_type, bedrooms, year, half
 
 
 def render_tab_commuter(
     active_key: str,
-    metrics: dict[str, Any],
     metadata: dict[str, Any],
     default_property_type: str,
     default_bedrooms: str,
     default_year: int,
     default_half: int,
 ) -> None:
-    """Render Tab 2: Commuter Savings & What-If Simulator."""
-    st.subheader("Simulator Penghematan Commuter Belt & Peta Pertumbuhan Wilayah")
-    st.write(
-        "Bandingkan estimasi biaya sewa antara **Dublin** dan **4 Commuter Counties** "
-        "(Wicklow, Kildare, Meath, Louth) atau county pilihan lain untuk tipe properti yang sama."
+    """Render Tab 2: Simulasi Hemat Commuter Belt."""
+    st.markdown(
+        f"Bandingkan estimasi sewa di **Dublin** dengan **4 County Penyangga** "
+        f"(Wicklow, Kildare, Meath, Louth) serta county pembanding lain untuk periode **{default_year} H{default_half}**."
     )
 
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        dub_areas = [COUNTY_AVG_LABEL] + metadata["counties"]["Dublin"]["areas"]
-        dub_area = st.selectbox("Area Referensi Dublin", options=dub_areas, index=0, key="sim_dub_area")
-    with c2:
-        non_dub_options = [c for c in metadata["county_list"] if c not in ["Dublin", *metadata["commuter_counties"]]]
-        default_other_idx = non_dub_options.index("Cork") if "Cork" in non_dub_options else 0
-        other_county = st.selectbox("County Pembanding Tambahan", options=non_dub_options, index=default_other_idx)
-    with c3:
+    f1, f2, f3, f4 = st.columns(4)
+    with f1:
+        dub_areas = [COUNTY_AVG_KEY] + metadata["counties"]["Dublin"]["areas"]
+        dub_area = st.selectbox(
+            "Area Referensi Dublin",
+            options=dub_areas,
+            index=0,
+            format_func=lambda a: "Rata-rata Dublin" if a == COUNTY_AVG_KEY else a,
+            key="sim_dub_area",
+        )
+    with f2:
+        other_options = [
+            c for c in metadata["county_list"] if c not in ["Dublin", *metadata["commuter_counties"]]
+        ]
+        default_other_idx = other_options.index("Cork") if "Cork" in other_options else 0
+        other_county = st.selectbox("County Pembanding Lain", options=other_options, index=default_other_idx)
+    with f3:
         prop_types = metadata["property_types"]
         sim_prop = st.selectbox(
             "Tipe Properti",
             options=prop_types,
             index=prop_types.index(default_property_type),
+            format_func=lambda p: PROPERTY_TYPE_LABELS.get(p, p),
             key="sim_prop",
         )
-    with c4:
+    with f4:
         bed_opts = metadata["bedrooms_options"]
         sim_bed = st.selectbox(
-            "Kamar",
+            "Jumlah Kamar",
             options=bed_opts,
             index=bed_opts.index(default_bedrooms),
+            format_func=lambda b: BEDROOM_LABELS.get(b, b),
             key="sim_bed",
         )
 
-    target_counties = [("Dublin", dub_area, "Dublin (Referensi)")]
+    targets = [("Dublin", dub_area, "Dublin (Referensi)")]
     for cc in metadata["commuter_counties"]:
-        target_counties.append((cc, COUNTY_AVG_LABEL, "Commuter Belt"))
-    target_counties.append((other_county, COUNTY_AVG_LABEL, "Pembanding Lain"))
+        targets.append((cc, COUNTY_AVG_KEY, "Commuter Belt"))
+    targets.append((other_county, COUNTY_AVG_KEY, "Pembanding Lain"))
 
     rows = []
-    for c_name, area_sel, tier in target_counties:
+    for c_name, area_sel, tier in targets:
         est = predict_fair_rent(
             model_key=active_key,
             metadata=metadata,
@@ -544,337 +704,493 @@ def render_tab_commuter(
             year=default_year,
             half=default_half,
         )
+        loc_label = (
+            f"Dublin ({area_sel})"
+            if c_name == "Dublin" and area_sel != COUNTY_AVG_KEY
+            else c_name
+        )
         rows.append(
             {
-                "Lokasi": f"{c_name} ({area_sel})" if c_name == "Dublin" and area_sel != COUNTY_AVG_LABEL else c_name,
+                "Lokasi": loc_label,
                 "County": c_name,
-                "Tier": tier,
-                "Estimasi Sewa (€/bln)": round(est, 2),
+                "Kategori": tier,
+                "est_raw": est,
             }
         )
 
     sim_df = pd.DataFrame(rows)
-    dublin_rent = float(sim_df.iloc[0]["Estimasi Sewa (€/bln)"])
-    sim_df["Hemat per Bulan (€)"] = (dublin_rent - sim_df["Estimasi Sewa (€/bln)"]).round(2)
-    sim_df["Hemat per Tahun (€)"] = (sim_df["Hemat per Bulan (€)"] * 12).round(2)
-    sim_df["Selisih (%)"] = ((sim_df["Estimasi Sewa (€/bln)"] / dublin_rent - 1.0) * 100).round(1)
+    dublin_rent = float(sim_df.iloc[0]["est_raw"])
+    sim_df["save_month_raw"] = dublin_rent - sim_df["est_raw"]
+    sim_df["save_year_raw"] = sim_df["save_month_raw"] * 12.0
+    sim_df["diff_pct_raw"] = (sim_df["est_raw"] / dublin_rent - 1.0) * 100.0
 
-    commuter_only = sim_df[sim_df["Tier"] == "Commuter Belt"].sort_values("Estimasi Sewa (€/bln)")
-    best_commuter = commuter_only.iloc[0]
+    best_commuter = sim_df[sim_df["Kategori"] == "Commuter Belt"].sort_values("est_raw").iloc[0]
+    save_pct_abs = abs(float(best_commuter["diff_pct_raw"]))
 
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Dublin (/bln)", f"€{dublin_rent:,.2f}")
-    k2.metric(f"Termurah: {best_commuter['County']}", f"€{best_commuter['Estimasi Sewa (€/bln)']:,.2f}")
-    k3.metric(
-        "Hemat / Bulan",
-        f"€{best_commuter['Hemat per Bulan (€)']:,.2f}",
-        delta=f"{best_commuter['Selisih (%)']:+.1f}% vs Dublin",
-        delta_color="inverse",
-    )
-    k4.metric("Hemat / Tahun", f"€{best_commuter['Hemat per Tahun (€)']:,.0f}")
+    k1, k2, k3 = st.columns(3, gap="medium")
+    with k1:
+        st.markdown(
+            render_kpi_card(
+                "Estimasi Sewa di Dublin",
+                f"{fmt_eur(dublin_rent)}/bln",
+                f"{PROPERTY_TYPE_LABELS.get(sim_prop, sim_prop)} · {BEDROOM_LABELS.get(sim_bed, sim_bed)}",
+                "#DC2626",
+            ),
+            unsafe_allow_html=True,
+        )
+    with k2:
+        st.markdown(
+            render_kpi_card(
+                f"Commuter Termurah ({best_commuter['County']})",
+                f"{fmt_eur(best_commuter['est_raw'])}/bln",
+                f"Lebih murah {fmt_dec(save_pct_abs, 1)}% dibanding Dublin",
+                "#D97706",
+            ),
+            unsafe_allow_html=True,
+        )
+    with k3:
+        st.markdown(
+            render_kpi_card(
+                "Potensi Penghematan",
+                f"{fmt_eur(best_commuter['save_month_raw'])}/bln",
+                f"≈ {fmt_eur(best_commuter['save_year_raw'])}/tahun · hemat {fmt_dec(save_pct_abs, 0)}% vs Dublin",
+                "#059669",
+            ),
+            unsafe_allow_html=True,
+        )
 
-    col_left, col_right = st.columns(2)
-    with col_left:
+    st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
+
+    c_left, c_right = st.columns(2, gap="large")
+    with c_left:
+        bar_df = sim_df.sort_values("est_raw", ascending=True).copy()
+        bar_df["label_eur"] = bar_df["est_raw"].apply(fmt_eur)
         fig_bar = px.bar(
-            sim_df.sort_values("Estimasi Sewa (€/bln)", ascending=True),
-            x="Estimasi Sewa (€/bln)",
+            bar_df,
+            x="est_raw",
             y="Lokasi",
-            color="Tier",
+            color="Kategori",
             orientation="h",
-            text_auto=",.0f",
+            text="label_eur",
             color_discrete_map={
                 "Dublin (Referensi)": "#DC2626",
                 "Commuter Belt": "#D97706",
                 "Pembanding Lain": "#0D9488",
             },
-            title=f"Perbandingan Estimasi Sewa ({sim_prop}, {sim_bed}, {default_year}H{default_half})",
+            title="Perbandingan Estimasi Sewa (€/bln)",
         )
-        fig_bar.update_layout(height=360, margin=dict(l=15, r=15, t=50, b=20))
+        fig_bar.update_traces(textposition="outside", cliponaxis=False)
+        fig_bar.update_xaxes(range=[0, float(bar_df["est_raw"].max()) * 1.22], tickprefix="€")
+        fig_bar.update_layout(
+            xaxis_title="Estimasi Sewa (€/bln)",
+            yaxis_title="",
+            height=350,
+            margin=dict(l=15, r=30, t=55, b=25),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+        )
         st.plotly_chart(fig_bar, width="stretch")
 
-    with col_right:
-        hist_series_rows = []
+    with c_right:
+        hist_rows = []
         for c_sel in ["Dublin", *metadata["commuter_counties"], other_county]:
             for pt in metadata["historical_county_series"][c_sel]:
-                hist_series_rows.append(
+                hy = pt["half_year"]
+                hist_rows.append(
                     {
                         "County": c_sel,
-                        "Periode": pt["half_year"],
+                        "Periode": f"{hy[:4]} {hy[4:]}",
                         "time_period": pt["time_period"],
                         "Rata-rata Sewa (€)": pt["mean_rent"],
                     }
                 )
-        hist_df = pd.DataFrame(hist_series_rows).sort_values("time_period")
+        hist_df = pd.DataFrame(hist_rows).sort_values("time_period")
         fig_line = px.line(
             hist_df,
             x="Periode",
             y="Rata-rata Sewa (€)",
             color="County",
             markers=True,
-            title="Tren Historis Rata-Rata Sewa County (2020H1–2025H1)",
+            title="Tren Historis Sewa County (2020 H1–2025 H1)",
         )
-        fig_line.update_layout(height=360, margin=dict(l=15, r=15, t=50, b=20))
+        fig_line.update_yaxes(tickprefix="€")
+        fig_line.update_layout(
+            xaxis_title="Periode",
+            yaxis_title="Rata-rata Sewa (€/bln)",
+            height=350,
+            margin=dict(l=15, r=20, t=55, b=25),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+        )
         st.plotly_chart(fig_line, width="stretch")
 
-    st.markdown("**Tabel Simulasi Penghematan Commuter Belt**")
-    st.dataframe(
-        sim_df[
-            [
-                "Lokasi",
-                "Tier",
-                "Estimasi Sewa (€/bln)",
-                "Hemat per Bulan (€)",
-                "Hemat per Tahun (€)",
-                "Selisih (%)",
-            ]
-        ],
-        width="stretch",
-        hide_index=True,
+    table_view = st.segmented_control(
+        "Tampilan Tabel Analisis Wilayah",
+        options=["Simulasi Penghematan Commuter", "Top 10 County Pertumbuhan Tertinggi"],
+        default="Simulasi Penghematan Commuter",
+        required=True,
     )
-    st.markdown("**Top 10 County dengan Kenaikan Sewa Tertinggi (2020H1 → 2025H1)**")
-    growth_rows = [
-        {
-            "County": c,
-            "2020H1 (€)": info["start_mean"],
-            "2025H1 (€)": info["latest_mean"],
-            "Kenaikan (%)": info["growth_pct"],
-        }
-        for c, info in metadata["historical_county_latest"].items()
-    ]
-    growth_df = pd.DataFrame(growth_rows).sort_values("Kenaikan (%)", ascending=False)
-    st.dataframe(growth_df.head(10), width="stretch", hide_index=True)
+
+    if table_view == "Simulasi Penghematan Commuter":
+        sim_display = pd.DataFrame(
+            {
+                "Lokasi": sim_df["Lokasi"],
+                "Kategori": sim_df["Kategori"],
+                "Estimasi Sewa": sim_df["est_raw"].apply(lambda v: f"{fmt_eur(v)}/bln"),
+                "Hemat per Bulan": sim_df["save_month_raw"].apply(fmt_eur),
+                "Hemat per Tahun": sim_df["save_year_raw"].apply(fmt_eur),
+                "Selisih vs Dublin": sim_df["diff_pct_raw"].apply(
+                    lambda v: f"{fmt_dec(v, 1, show_sign=True)}%"
+                ),
+            }
+        )
+        st.dataframe(sim_display, width="stretch", hide_index=True)
+    else:
+        growth_rows = [
+            {
+                "County": c,
+                "2020 H1": fmt_eur(info["start_mean"]),
+                "2025 H1": fmt_eur(info["latest_mean"]),
+                "Kenaikan (2020–2025)": f"{fmt_dec(info['growth_pct'], 1, show_sign=True)}%",
+                "_sort_growth": info["growth_pct"],
+            }
+            for c, info in metadata["historical_county_latest"].items()
+        ]
+        growth_df = (
+            pd.DataFrame(growth_rows)
+            .sort_values("_sort_growth", ascending=False)
+            .drop(columns=["_sort_growth"])
+            .head(10)
+        )
+        st.dataframe(growth_df, width="stretch", hide_index=True)
 
 
 def render_tab_arena(metrics: dict[str, Any]) -> None:
-    """Render Tab 3: Model Arena (IS388 Week 13 Evaluation & Fit Diagnosis)."""
-    st.subheader("Model Arena — Evaluasi & Diagnosis Bias–Variance (Week 13)")
-    st.write(
-        "Perbandingan 4 algoritma regresi pada split Train/Test identik (`80/20`, `random_state=42`, "
-        "`17.987` latih / `4.497` uji) menggunakan preprocessing zero-leakage di dalam `Pipeline`."
+    """Render Tab 3: Evaluasi Model (Week 13) cleanly in Bahasa Indonesia."""
+    st.markdown(
+        "Perbandingan 4 model regresi pada pemisahan **80% Latih (17.987 baris) / 20% Uji (4.497 baris)** "
+        "(`random_state=42`) dengan seluruh preprocessing di dalam `Pipeline` (*zero data leakage*)."
     )
 
-    table_rows = []
+    # 4 equal-height diagnosis cards
+    cols = st.columns(4, gap="medium")
+    for col, key in zip(cols, MODEL_ORDER):
+        m = metrics["models"][key]
+        status = m["fit_diagnosis"]["status"]
+        te = m["test_metrics"]
+        with col:
+            st.markdown(
+                f'<div class="diag-card">'
+                f'<div>'
+                f'<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">'
+                f'<strong style="font-size:1rem;color:#0F172A;">{MODEL_SHORT_LABELS[key]}</strong>'
+                f'{render_badge(status)}</div>'
+                f'<div style="font-size:0.78rem;color:#64748B;margin-bottom:0.55rem;">Kontributor: {m["member"]}</div>'
+                f'<div style="font-size:0.84rem;color:#334155;line-height:1.42;">{MODEL_DIAGNOSIS_ID[key]}</div>'
+                f'</div>'
+                f'<div style="border-top:1px solid #F1F5F9;padding-top:0.55rem;margin-top:0.65rem;'
+                f'display:flex;justify-content:space-between;font-size:0.8rem;color:#0F172A;">'
+                f'<span>R² <b>{fmt_dec(te["r2"], 4)}</b></span>'
+                f'<span>MAE <b>{fmt_eur(te["mae"])}</b></span>'
+                f'<span>RMSE <b>{fmt_eur(te["rmse"])}</b></span>'
+                f'</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+
+    st.markdown("<div style='height:0.75rem;'></div>", unsafe_allow_html=True)
+
+    # 2 side-by-side comparison charts with short horizontal labels & headroom
+    comp_rows = []
     for key in MODEL_ORDER:
         m = metrics["models"][key]
         tr = m["train_metrics"]
         te = m["test_metrics"]
         cv = m["cv_metrics"]
         fd = m["fit_diagnosis"]
-        table_rows.append(
+        comp_rows.append(
             {
-                "Model": m["display_name"],
+                "Model": MODEL_SHORT_LABELS[key],
                 "Anggota": m["member"],
                 "Diagnosis": fd["status"],
-                "Train MAE (€)": tr["mae"],
-                "Test MAE (€)": te["mae"],
-                "Test MSE": te["mse"],
-                "Train RMSE (€)": tr["rmse"],
-                "Test RMSE (€)": te["rmse"],
-                "Train R²": tr["r2"],
-                "Test R²": te["r2"],
-                "R² Gap": fd["r2_gap"],
-                "RMSE Ratio": f"{fd['rmse_ratio']:.2f}×",
-                "CV5 R²": f"{cv['r2_mean']:.4f} ± {cv['r2_std']:.4f}",
-                "Size (MB)": m["artifact_size_mb"],
+                "Train R2_num": tr["r2"],
+                "Test R2_num": te["r2"],
+                "Train RMSE_num": tr["rmse"],
+                "Test RMSE_num": te["rmse"],
+                "Train MAE": fmt_eur(tr["mae"]),
+                "Test MAE": fmt_eur(te["mae"]),
+                "Train RMSE": fmt_eur(tr["rmse"]),
+                "Test RMSE": fmt_eur(te["rmse"]),
+                "Test MSE": f"{te['mse']:,.2f}".replace(",", "X").replace(".", ",").replace("X", "."),
+                "Train R²": fmt_dec(tr["r2"], 4),
+                "Test R²": fmt_dec(te["r2"], 4),
+                "Gap R²": fmt_dec(fd["r2_gap"], 4, show_sign=True),
+                "Rasio RMSE": f"{fmt_dec(fd['rmse_ratio'], 2)}×",
+                "CV5 R²": f"{fmt_dec(cv['r2_mean'], 4)} ± {fmt_dec(cv['r2_std'], 4)}",
             }
         )
-    comp_df = pd.DataFrame(table_rows)
-    st.dataframe(comp_df, width="stretch", hide_index=True)
+    comp_df = pd.DataFrame(comp_rows)
 
-    # Diagnosis narrative cards
-    cols = st.columns(4)
-    for col, key in zip(cols, MODEL_ORDER):
-        m = metrics["models"][key]
-        fd = m["fit_diagnosis"]
-        with col:
-            st.markdown(
-                f'<div class="info-card">'
-                f'<div><strong>{m["display_name"].split(" (")[0]}</strong><br/>'
-                f'<span style="color:#475569;font-size:0.84rem;">{m["member"]}</span></div>'
-                f'<div style="margin:0.45rem 0;">{render_badge(fd["status"])}</div>'
-                f'<div style="font-size:0.84rem;color:#334155;line-height:1.4;">{fd["explanation"]}</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-
-    # Interactive comparison plots
-    p_left, p_right = st.columns(2)
+    p_left, p_right = st.columns(2, gap="large")
     with p_left:
         r2_melt = comp_df.melt(
-            id_vars=["Model", "Diagnosis"],
-            value_vars=["Train R²", "Test R²"],
-            var_name="Split",
-            value_name="R²",
+            id_vars=["Model"],
+            value_vars=["Train R2_num", "Test R2_num"],
+            var_name="Set",
+            value_name="Skor R²",
         )
+        r2_melt["Set"] = r2_melt["Set"].map({"Train R2_num": "Data Latih", "Test R2_num": "Data Uji"})
+        r2_melt["label"] = r2_melt["Skor R²"].apply(lambda v: fmt_dec(v, 3))
         fig_r2 = px.bar(
             r2_melt,
             x="Model",
-            y="R²",
-            color="Split",
+            y="Skor R²",
+            color="Set",
             barmode="group",
-            text_auto=".3f",
-            color_discrete_map={"Train R²": "#64748B", "Test R²": "#1D4ED8"},
-            title="Perbandingan Skor R² (Train vs Test)",
+            text="label",
+            color_discrete_map={"Data Latih": "#94A3B8", "Data Uji": "#1D4ED8"},
+            title="Perbandingan Skor R² (Latih vs Uji)",
         )
-        fig_r2.update_yaxes(range=[0.85, 1.03])
-        fig_r2.update_layout(height=360, margin=dict(l=15, r=15, t=50, b=20))
+        fig_r2.update_traces(textposition="outside", cliponaxis=False)
+        fig_r2.update_yaxes(range=[0.84, 1.055])
+        fig_r2.update_xaxes(tickangle=0)
+        fig_r2.update_layout(
+            xaxis_title="",
+            height=340,
+            margin=dict(l=15, r=15, t=55, b=25),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+        )
         st.plotly_chart(fig_r2, width="stretch")
 
     with p_right:
         rmse_melt = comp_df.melt(
-            id_vars=["Model", "Diagnosis"],
-            value_vars=["Train RMSE (€)", "Test RMSE (€)"],
-            var_name="Split",
+            id_vars=["Model"],
+            value_vars=["Train RMSE_num", "Test RMSE_num"],
+            var_name="Set",
             value_name="RMSE (€)",
         )
+        rmse_melt["Set"] = rmse_melt["Set"].map({"Train RMSE_num": "Data Latih", "Test RMSE_num": "Data Uji"})
+        rmse_melt["label"] = rmse_melt["RMSE (€)"].apply(lambda v: f"{round(v)}")
+        max_rmse = float(rmse_melt["RMSE (€)"].max())
         fig_rmse = px.bar(
             rmse_melt,
             x="Model",
             y="RMSE (€)",
-            color="Split",
+            color="Set",
             barmode="group",
-            text_auto=".0f",
-            color_discrete_map={"Train RMSE (€)": "#94A3B8", "Test RMSE (€)": "#DC2626"},
-            title="Train vs Test RMSE (€/bln)",
+            text="label",
+            color_discrete_map={"Data Latih": "#CBD5E1", "Data Uji": "#DC2626"},
+            title="Perbandingan Error RMSE (€/bln)",
         )
-        max_rmse = float(rmse_melt["RMSE (€)"].max())
-        fig_rmse.update_yaxes(range=[0, max_rmse * 1.18])
-        fig_rmse.update_layout(height=360, margin=dict(l=15, r=15, t=50, b=20))
+        fig_rmse.update_traces(textposition="outside", cliponaxis=False)
+        fig_rmse.update_yaxes(range=[0, max_rmse * 1.18], tickprefix="€")
+        fig_rmse.update_xaxes(tickangle=0)
+        fig_rmse.update_layout(
+            xaxis_title="",
+            height=340,
+            margin=dict(l=15, r=15, t=55, b=25),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+        )
         st.plotly_chart(fig_rmse, width="stretch")
 
-    # Learning Curve Explorer
-    st.markdown("### Learning Curve (5-Fold CV pada Training Split)")
-    lc_choice = st.selectbox(
-        "Pilih Model untuk Learning Curve",
-        options=MODEL_ORDER,
-        format_func=lambda k: f"{metrics['models'][k]['display_name']} [{metrics['models'][k]['fit_diagnosis']['status']}]",
-    )
-    lc = metrics["learning_curves"][lc_choice]
-    fig_lc = go.Figure()
-    fig_lc.add_trace(
-        go.Scatter(
-            x=lc["train_sizes"],
-            y=lc["train_rmse_mean"],
-            mode="lines+markers",
-            name="Train RMSE (€)",
-            line=dict(color="#1D4ED8", width=2.5),
-            error_y=dict(type="data", array=lc["train_rmse_std"], visible=True),
+    with st.expander("Tabel Metrik Lengkap 4 Model (MAE, MSE, RMSE, R², CV 5-Fold)", expanded=False):
+        st.dataframe(
+            comp_df[
+                [
+                    "Model",
+                    "Anggota",
+                    "Diagnosis",
+                    "Train MAE",
+                    "Test MAE",
+                    "Train RMSE",
+                    "Test RMSE",
+                    "Test MSE",
+                    "Train R²",
+                    "Test R²",
+                    "Gap R²",
+                    "Rasio RMSE",
+                    "CV5 R²",
+                ]
+            ],
+            width="stretch",
+            hide_index=True,
         )
-    )
-    fig_lc.add_trace(
-        go.Scatter(
-            x=lc["train_sizes"],
-            y=lc["val_rmse_mean"],
-            mode="lines+markers",
-            name="5-Fold CV RMSE (€)",
-            line=dict(color="#DC2626", width=2.5),
-            error_y=dict(type="data", array=lc["val_rmse_std"], visible=True),
-        )
-    )
-    fig_lc.update_layout(
-        title=f"Learning Curve — {metrics['models'][lc_choice]['display_name']} ({metrics['models'][lc_choice]['fit_diagnosis']['status']})",
-        xaxis_title="Jumlah Sampel Latih",
-        yaxis_title="RMSE (EUR / bulan)",
-        height=340,
-        margin=dict(l=20, r=20, t=50, b=25),
-    )
-    st.plotly_chart(fig_lc, width="stretch")
 
-    # Permutation Importance & Segmented Error Analysis
-    st.markdown("### Permutation Importance & Segmented Error Analysis (Champion: XGBoost)")
-    col_pi, col_seg = st.columns(2)
-    with col_pi:
-        best_key = metrics["best_model_key"]
-        perm_df = pd.DataFrame(metrics["models"][best_key]["permutation_importance"]).sort_values(
-            "rmse_increase_mean", ascending=True
+    st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
+
+    detail_view = st.segmented_control(
+        "Analisis Mendalam Evaluasi",
+        options=["Learning Curve", "Faktor Penentu Harga", "Error per Segmen & Catatan Q&A"],
+        default="Learning Curve",
+        required=True,
+    )
+
+    if detail_view == "Learning Curve":
+        lc_choice = st.selectbox(
+            "Pilih Model",
+            options=MODEL_ORDER,
+            format_func=lambda k: (
+                f"{MODEL_SHORT_LABELS[k]} — {metrics['models'][k]['fit_diagnosis']['status']}"
+            ),
         )
+        lc = metrics["learning_curves"][lc_choice]
+        fig_lc = go.Figure()
+        fig_lc.add_trace(
+            go.Scatter(
+                x=lc["train_sizes"],
+                y=lc["train_rmse_mean"],
+                mode="lines+markers",
+                name="RMSE Data Latih (€)",
+                line=dict(color="#1D4ED8", width=2.5),
+                error_y=dict(type="data", array=lc["train_rmse_std"], visible=True),
+            )
+        )
+        fig_lc.add_trace(
+            go.Scatter(
+                x=lc["train_sizes"],
+                y=lc["val_rmse_mean"],
+                mode="lines+markers",
+                name="RMSE Validasi CV 5-Fold (€)",
+                line=dict(color="#DC2626", width=2.5),
+                error_y=dict(type="data", array=lc["val_rmse_std"], visible=True),
+            )
+        )
+        fig_lc.update_yaxes(tickprefix="€")
+        fig_lc.update_layout(
+            title=f"Learning Curve — {MODEL_SHORT_LABELS[lc_choice]} ({metrics['models'][lc_choice]['fit_diagnosis']['status']})",
+            xaxis_title="Jumlah Sampel Latih",
+            yaxis_title="RMSE (€/bln)",
+            height=340,
+            margin=dict(l=20, r=20, t=55, b=30),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+        )
+        st.plotly_chart(fig_lc, width="stretch")
+
+    elif detail_view == "Faktor Penentu Harga":
+        best_key = metrics["best_model_key"]
+        perm_df = pd.DataFrame(metrics["models"][best_key]["permutation_importance"]).copy()
+        perm_df["Fitur"] = perm_df["feature"].map(lambda f: FEATURE_HUMAN_LABELS.get(f, f))
+        perm_df = perm_df.sort_values("rmse_increase_mean", ascending=True)
+        perm_df["label_eur"] = perm_df["rmse_increase_mean"].apply(
+            lambda v: f"+{fmt_eur(v)}"
+        )
+
         fig_perm = px.bar(
             perm_df,
             x="rmse_increase_mean",
-            y="feature",
+            y="Fitur",
             orientation="h",
             error_x="rmse_increase_std",
-            text_auto=".1f",
+            text="label_eur",
             color_discrete_sequence=["#1D4ED8"],
-            title="Permutation Importance (Kenaikan RMSE €)",
+            title="Faktor Penentu Harga — Dampak Kenaikan Error RMSE saat Fitur Diacak (XGBoost)",
+        )
+        fig_perm.update_traces(textposition="outside", cliponaxis=False)
+        fig_perm.update_xaxes(
+            range=[0, float(perm_df["rmse_increase_mean"].max()) * 1.18],
+            tickprefix="€",
         )
         fig_perm.update_layout(
-            xaxis_title="Kenaikan RMSE (€/bulan)",
+            xaxis_title="Kenaikan Error RMSE (€/bln)",
             yaxis_title="",
-            height=360,
-            margin=dict(l=15, r=15, t=50, b=20),
+            height=410,
+            margin=dict(l=20, r=35, t=55, b=30),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
         )
         st.plotly_chart(fig_perm, width="stretch")
 
-    with col_seg:
+    else:
         seg_choice = st.selectbox(
-            "Dimensi Segmentasi Error",
+            "Dimensi Segmentasi Error (Champion: XGBoost)",
             options=["by_dublin", "by_property_type", "by_bedrooms", "by_county_aggregate"],
             format_func=lambda s: {
-                "by_dublin": "Dublin vs Non-Dublin",
-                "by_property_type": "Property Type",
-                "by_bedrooms": "Bedrooms",
-                "by_county_aggregate": "County Aggregate vs Sub-Area",
+                "by_dublin": "Wilayah: Dublin vs Non-Dublin",
+                "by_property_type": "Tipe Properti",
+                "by_bedrooms": "Kapasitas Kamar",
+                "by_county_aggregate": "Agregat County vs Sub-Area",
             }[s],
         )
-        seg_df = pd.DataFrame(metrics["segmented_errors_best_model"][seg_choice])
+        seg_raw = pd.DataFrame(metrics["segmented_errors_best_model"][seg_choice]).copy()
+        segment_id_map = {
+            "County Average (Aggregate)": "Rata-rata County",
+            "Specific Sub-Area": "Sub-Area Spesifik",
+            **PROPERTY_TYPE_LABELS,
+            **BEDROOM_LABELS,
+        }
+        seg_raw["Segmen"] = seg_raw["segment"].map(lambda x: segment_id_map.get(x, x))
+        seg_plot = seg_raw.sort_values("mae", ascending=True).copy()
+        seg_plot["label_mae"] = seg_plot["mae"].apply(fmt_eur)
+
+        chart_height = max(210, 48 * len(seg_plot) + 75)
         fig_seg = px.bar(
-            seg_df.sort_values("mae", ascending=True),
+            seg_plot,
             x="mae",
-            y="segment",
+            y="Segmen",
             orientation="h",
-            text_auto=".1f",
+            text="label_mae",
             color_discrete_sequence=["#0D9488"],
-            title="Test MAE (€/bulan) per Segmen",
+            title="Rata-rata Error Uji (MAE) per Segmen",
         )
+        fig_seg.update_traces(textposition="outside", cliponaxis=False)
+        fig_seg.update_xaxes(range=[0, float(seg_plot["mae"].max()) * 1.22], tickprefix="€")
         fig_seg.update_layout(
-            xaxis_title="Test MAE (€/bulan)",
+            xaxis_title="Test MAE (€/bln)",
             yaxis_title="",
-            height=300,
-            margin=dict(l=15, r=15, t=45, b=15),
+            bargap=0.45,
+            height=chart_height,
+            margin=dict(l=20, r=30, t=50, b=25),
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
         )
         st.plotly_chart(fig_seg, width="stretch")
 
-    with st.expander("Catatan Q&A Akademik: Validitas Skor R² = 0,9869 & Keterbatasan Data", expanded=False):
-        st.markdown(
-            "- **Mengapa Test R² mencapai 0,9869 tanpa data leakage?** Data RTB (`irish_rent_specific.csv`) "
-            "berisi tarif rata-rata resmi per sel segmen `(area, property_type, bedrooms, half_year)`, "
-            "sehingga noise acak per unit iklan sudah diratakan di sumber. Seluruh encoding & scaling "
-            "berada di dalam `sklearn.pipeline.Pipeline` yang hanya di-`fit` pada `X_train`.\n"
-            "- **Random Split 80/20 vs Temporal Forecasting:** Random split cocok untuk *fair rent benchmarking* "
-            "antar segmen dalam periode 2020–2025H1, namun algoritma tree tidak mengekstrapolasi tren linier "
-            "di luar tahun pelatihan maksimum (`2025`).\n"
-            "- **Anomali Data Sumber:** Terdapat `38` baris `area == 'Cork Street'` yang tercatat pada "
-            "`county == 'Cork'` (`is_city=True`) pada rilis RTB/Kaggle dan tetap dipertahankan secara transparan."
+        seg_table = pd.DataFrame(
+            {
+                "Segmen": seg_raw["Segmen"],
+                "Sampel Uji": seg_raw["n"],
+                "Rata-rata Sewa": seg_raw["mean_rent"].apply(fmt_eur),
+                "Test MAE": seg_raw["mae"].apply(fmt_eur),
+                "Test RMSE": seg_raw["rmse"].apply(fmt_eur),
+                "Bias Rata-rata": seg_raw["mean_bias"].apply(lambda v: fmt_eur(v, show_sign=True)),
+            }
+        )
+        st.dataframe(seg_table, width="stretch", hide_index=True)
+
+        st.info(
+            "**Catatan Q&A & Keterbatasan:**\n"
+            "- **Mengapa Test R² XGBoost mencapai 0,9869 tanpa kebocoran data?** Data resmi RTB adalah tarif rata-rata per sel segmen "
+            "`(area, property_type, bedrooms, half_year)` sehingga varians unit individual telah diratakan di sumber, sementara seluruh "
+            "preprocessing (`OneHotEncoder`, `StandardScaler`, `SimpleImputer`) di-`fit` ketat hanya pada data latih.\n"
+            "- **Random Split 80/20 vs Peramalan Masa Depan:** Evaluasi random split optimal untuk *benchmarking* kewajaran harga pada periode 2020–2025 H1; "
+            "untuk proyeksi di luar 2025 H1, model berbasis pohon memerlukan pembaruan data RTB berkala.\n"
+            "- **Anomali Data Sumber:** Ditemukan 38 baris `area == 'Cork Street'` yang tercatat di `county == 'Cork'` pada dataset asli dan dipertahankan secara transparan."
         )
 
 
 def main() -> None:
-    """Entrypoint for the FairRent IE Streamlit dashboard."""
+    """Entrypoint aplikasi FairRent IE."""
     st.set_page_config(
-        page_title="FairRent IE — Deteksi Sewa Wajar Irlandia",
+        page_title="FairRent IE — Cek Kewajaran Sewa Irlandia",
         page_icon="🏠",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
     inject_custom_css()
     metrics, metadata = load_json_artifacts()
-    active_key = render_sidebar(metrics, metadata)
-
-    st.markdown(
-        '<div class="hero-box">'
-        '<h1>FairRent IE — Sistem Deteksi Harga Sewa Wajar & Pemetaan Kesenjangan Hunian</h1>'
-        '<p>Analisis data resmi Residential Tenancies Board (RTB) Ireland (2020–2025, 22.484 observasi). '
-        'Cek kewajaran harga iklan sewa, simulasi penghematan commuter belt Dublin, dan evaluasi 4 model ML secara interaktif.</p>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
+    active_key = render_top_header(metrics, metadata)
 
     tab1, tab2, tab3 = st.tabs(
         [
-            "1. Fair Rent Checker",
-            "2. Commuter Savings & What-If",
-            "3. Model Arena (Evaluasi Week 13)",
+            "1. Cek Harga Sewa",
+            "2. Simulasi Hemat Commuter Belt",
+            "3. Evaluasi Model (Week 13)",
         ]
     )
 
@@ -887,7 +1203,6 @@ def main() -> None:
     with tab2:
         render_tab_commuter(
             active_key=active_key,
-            metrics=metrics,
             metadata=metadata,
             default_property_type=sel_prop,
             default_bedrooms=sel_bed,
