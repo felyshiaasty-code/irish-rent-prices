@@ -31,6 +31,9 @@ from irish_rent_prices.modeling import (
     MODEL_SPECS,
     build_model_pipeline,
     train_all_models,
+    train_sub_area_only_models,
+    train_temporal_holdout_models,
+    tune_pruned_decision_tree,
 )
 from irish_rent_prices.preprocessing import (
     FEATURE_COLUMNS,
@@ -72,6 +75,7 @@ def diagnose_fit(
     train_metrics: dict[str, float],
     test_metrics: dict[str, float],
     cv_r2_mean: float,
+    best_rmse: float | None = None,
 ) -> dict[str, Any]:
     """Classify Underfit, Overfit, or Good Fit from train vs test metrics."""
     r2_train = train_metrics["r2"]
@@ -87,10 +91,15 @@ def diagnose_fit(
 
     if r2_train < 0.94 and r2_test < 0.94:
         status = "Underfit"
+        if best_rmse and best_rmse > 0:
+            vs_best = rmse_test / best_rmse
+            comp_txt = f"masih ~{vs_best:.1f}x lebih besar dibanding XGBoost (EUR {best_rmse:.2f})"
+        else:
+            comp_txt = "tetap jauh di atas kapasitas non-linear"
         explanation = (
-            f"High Bias: both Train R2 ({r2_train:.4f}) and Test R2 ({r2_test:.4f}) remain "
-            f"well below non-linear capacity (RMSE train EUR {rmse_train:.2f} vs test EUR {rmse_test:.2f}). "
-            "Additive linear weights miss interactions between area, property type, bedrooms, and time."
+            f"Relative High Bias (Linear Baseline): meskipun Test R2 mencapai {r2_test:.4f}, "
+            f"error RMSE (EUR {rmse_test:.2f}) {comp_txt} karena model linear aditif "
+            "tidak menangkap interaksi non-linear antar fitur."
         )
     elif r2_gap >= 0.020 or rmse_ratio >= 2.5:
         status = "Overfit"
@@ -277,16 +286,31 @@ def compute_segmented_errors(
     }
 
 
+def _compute_dataset_summary_stats(df: pd.DataFrame) -> dict[str, Any]:
+    """Compute core rent summary statistics for full or sub-area datasets."""
+    dublin_mean = float(df.loc[df["is_dublin"] == 1, "rent_euro"].mean())
+    non_dublin_mean = float(df.loc[df["is_dublin"] == 0, "rent_euro"].mean())
+    h1_2020_mean = float(df.loc[df["half_year"] == "2020H1", "rent_euro"].mean())
+    h1_2025_mean = float(df.loc[df["half_year"] == "2025H1", "rent_euro"].mean())
+    return {
+        "rows": int(len(df)),
+        "columns": int(df.shape[1]),
+        "overall_mean_rent": round(float(df["rent_euro"].mean()), 2),
+        "overall_median_rent": round(float(df["rent_euro"].median()), 2),
+        "dublin_mean_rent": round(dublin_mean, 2),
+        "non_dublin_mean_rent": round(non_dublin_mean, 2),
+        "dublin_premium_pct": round((dublin_mean / non_dublin_mean - 1.0) * 100, 1),
+        "h1_2020_mean_rent": round(h1_2020_mean, 2),
+        "h1_2025_mean_rent": round(h1_2025_mean, 2),
+        "growth_2020_2025_pct": round((h1_2025_mean / h1_2020_mean - 1.0) * 100, 1),
+    }
+
+
 def build_app_metadata(df_clean: pd.DataFrame) -> dict[str, Any]:
     """Create lightweight aggregate lookup metadata for Streamlit Cloud deployment."""
-    dublin_mean = float(df_clean.loc[df_clean["is_dublin"] == 1, "rent_euro"].mean())
-    non_dublin_mean = float(df_clean.loc[df_clean["is_dublin"] == 0, "rent_euro"].mean())
-    h1_2020_mean = float(
-        df_clean.loc[df_clean["half_year"] == "2020H1", "rent_euro"].mean()
-    )
-    h1_2025_mean = float(
-        df_clean.loc[df_clean["half_year"] == "2025H1", "rent_euro"].mean()
-    )
+    dataset_stats = _compute_dataset_summary_stats(df_clean)
+    df_sub = df_clean[df_clean["is_county_aggregate"] == 0]
+    sub_area_stats = _compute_dataset_summary_stats(df_sub)
 
     counties_meta: dict[str, dict[str, Any]] = {}
     for county, grp in df_clean.groupby("county"):
@@ -382,19 +406,33 @@ def build_app_metadata(df_clean: pd.DataFrame) -> dict[str, Any]:
             "count": int(len(grp)),
         }
 
+    valid_combinations: dict[str, int] = {}
+    sub_area_segment_benchmarks: dict[str, dict[str, Any]] = {}
+    for (county, area, ptype, bed), grp in df_clean.groupby(
+        ["county", "area", "property_type", "bedrooms"]
+    ):
+        combo_key = f"{county}|{area}|{ptype}|{bed}"
+        valid_combinations[combo_key] = int(len(grp))
+        if int(grp["is_county_aggregate"].iloc[0]) == 0:
+            latest_tp = int(grp["time_period"].max())
+            latest_grp = grp[grp["time_period"] == latest_tp]
+            sub_area_segment_benchmarks[combo_key] = {
+                "mean_rent": round(float(grp["rent_euro"].mean()), 2),
+                "latest_half_year": str(latest_grp["half_year"].iloc[0]),
+                "latest_mean_rent": round(float(latest_grp["rent_euro"].mean()), 2),
+                "count": int(len(grp)),
+            }
+
+    commuter_primary_towns: dict[str, list[str]] = {}
+    for cc in COMMUTER_COUNTIES:
+        sub_counts = (
+            df_sub[df_sub["county"] == cc]["area"].value_counts().head(5).index.tolist()
+        )
+        commuter_primary_towns[cc] = [str(a) for a in sub_counts]
+
     return {
-        "dataset_stats": {
-            "rows": int(len(df_clean)),
-            "columns": int(df_clean.shape[1]),
-            "overall_mean_rent": round(float(df_clean["rent_euro"].mean()), 2),
-            "overall_median_rent": round(float(df_clean["rent_euro"].median()), 2),
-            "dublin_mean_rent": round(dublin_mean, 2),
-            "non_dublin_mean_rent": round(non_dublin_mean, 2),
-            "dublin_premium_pct": round((dublin_mean / non_dublin_mean - 1.0) * 100, 1),
-            "h1_2020_mean_rent": round(h1_2020_mean, 2),
-            "h1_2025_mean_rent": round(h1_2025_mean, 2),
-            "growth_2020_2025_pct": round((h1_2025_mean / h1_2020_mean - 1.0) * 100, 1),
-        },
+        "dataset_stats": dataset_stats,
+        "sub_area_stats": sub_area_stats,
         "counties": counties_meta,
         "county_list": sorted(counties_meta.keys()),
         "property_types": sorted(df_clean["property_type"].unique().tolist()),
@@ -403,10 +441,13 @@ def build_app_metadata(df_clean: pd.DataFrame) -> dict[str, Any]:
         "years": sorted(int(y) for y in df_clean["year"].unique()),
         "halves": sorted(int(h) for h in df_clean["half"].unique()),
         "commuter_counties": COMMUTER_COUNTIES,
+        "commuter_primary_towns": commuter_primary_towns,
         "historical_half_year_overall": overall_trend,
         "historical_county_latest": county_latest,
         "historical_county_series": county_series,
         "historical_segment_benchmarks": segment_benchmarks,
+        "sub_area_segment_benchmarks": sub_area_segment_benchmarks,
+        "valid_combinations": valid_combinations,
     }
 
 
@@ -644,7 +685,7 @@ def generate_figures(
             va="center",
             fontsize=8.5,
         )
-    axes[1].set_xlim(0, seg_prop["mae"].max() * 1.65)
+    axes[1].set_xlim(0, max(72.0, seg_prop["mae"].max() * 1.95))
     axes[1].set_title("Segmented Test Error by Property Type (Champion Model)")
     axes[1].set_xlabel("Test MAE (EUR / month)")
 
@@ -706,6 +747,105 @@ def generate_figures(
     return saved_paths
 
 
+def evaluate_temporal_holdout(df_clean: pd.DataFrame) -> dict[str, Any]:
+    """Evaluate all 4 models chronologically: train 2020-2024 -> test 2025H1."""
+    temp_bundle = train_temporal_holdout_models(df_clean, cutoff_year=2024)
+    X_tr, X_te = temp_bundle["X_train"], temp_bundle["X_test"]
+    y_tr, y_te = temp_bundle["y_train"], temp_bundle["y_test"]
+
+    models_out: dict[str, Any] = {}
+    for spec in MODEL_SPECS:
+        pipe = temp_bundle["pipelines"][spec.key]
+        pred_tr = pipe.predict(X_tr)
+        pred_te = pipe.predict(X_te)
+        tr_m = compute_regression_metrics(y_tr, pred_tr)
+        te_m = compute_regression_metrics(y_te, pred_te)
+        models_out[spec.key] = {
+            "display_name": spec.display_name,
+            "train_metrics": tr_m,
+            "test_metrics": te_m,
+            "mean_bias_test": round(float(np.mean(pred_te - y_te.values)), 2),
+        }
+
+    return {
+        "train_period": "2020H1-2024H2",
+        "test_period": "2025H1",
+        "train_rows": int(len(X_tr)),
+        "test_rows": int(len(X_te)),
+        "models": models_out,
+    }
+
+
+def evaluate_sub_area_only(df_clean: pd.DataFrame) -> dict[str, Any]:
+    """Evaluate all 4 models strictly on sub-area observations (is_county_aggregate == 0)."""
+    sub_bundle = train_sub_area_only_models(df_clean)
+    df_sub = sub_bundle["df_sub"]
+    X_tr, X_te = sub_bundle["X_train"], sub_bundle["X_test"]
+    y_tr, y_te = sub_bundle["y_train"], sub_bundle["y_test"]
+
+    models_out: dict[str, Any] = {}
+    for spec in MODEL_SPECS:
+        pipe = sub_bundle["pipelines"][spec.key]
+        tr_m = compute_regression_metrics(y_tr, pipe.predict(X_tr))
+        te_m = compute_regression_metrics(y_te, pipe.predict(X_te))
+        models_out[spec.key] = {
+            "display_name": spec.display_name,
+            "train_metrics": tr_m,
+            "test_metrics": te_m,
+        }
+
+    return {
+        "eda_summary": _compute_dataset_summary_stats(df_sub),
+        "train_rows": int(len(X_tr)),
+        "test_rows": int(len(X_te)),
+        "models": models_out,
+    }
+
+
+def evaluate_decision_tree_pruning(
+    X_train: pd.DataFrame,
+    X_test: pd.DataFrame,
+    y_train: pd.Series,
+    y_test: pd.Series,
+    before_summary: dict[str, Any],
+) -> dict[str, Any]:
+    """Compare unconstrained Decision Tree vs CV-tuned Pruned Decision Tree."""
+    tuned = tune_pruned_decision_tree(X_train, y_train, cv_splits=5)
+    pruned_pipe: Pipeline = tuned["pipeline"]
+    tr_m = compute_regression_metrics(y_train, pruned_pipe.predict(X_train))
+    te_m = compute_regression_metrics(y_test, pruned_pipe.predict(X_test))
+    diag = diagnose_fit(tr_m, te_m, cv_r2_mean=tuned["cv_r2_mean"])
+
+    return {
+        "before_pruning": {
+            "label": "Decision Tree (Unconstrained)",
+            "params": "max_depth=None, min_samples_leaf=1",
+            "train_metrics": before_summary["train_metrics"],
+            "test_metrics": before_summary["test_metrics"],
+            "cv_r2_mean": before_summary["cv_metrics"]["r2_mean"],
+            "r2_gap": before_summary["fit_diagnosis"]["r2_gap"],
+            "rmse_ratio": before_summary["fit_diagnosis"]["rmse_ratio"],
+            "status": before_summary["fit_diagnosis"]["status"],
+        },
+        "after_pruning": {
+            "label": "Decision Tree (Pruned via 5-Fold CV)",
+            "params": (
+                f"max_depth={tuned['best_params']['max_depth']}, "
+                f"min_samples_leaf={tuned['best_params']['min_samples_leaf']}, "
+                f"ccp_alpha={tuned['best_params']['ccp_alpha']}"
+            ),
+            "best_params": tuned["best_params"],
+            "train_metrics": tr_m,
+            "test_metrics": te_m,
+            "cv_r2_mean": round(tuned["cv_r2_mean"], 4),
+            "cv_rmse_mean": round(tuned["cv_rmse_mean"], 2),
+            "r2_gap": diag["r2_gap"],
+            "rmse_ratio": diag["rmse_ratio"],
+            "status": diag["status"],
+        },
+    }
+
+
 def run_full_evaluation(
     models_dir: Path = MODELS_DIR,
     figures_dir: Path = FIGURES_DIR,
@@ -719,6 +859,7 @@ def run_full_evaluation(
     y_test = bundle["y_test"]
 
     model_summaries: dict[str, dict[str, Any]] = {}
+    raw_evals: dict[str, tuple[dict[str, float], dict[str, float], dict[str, Any]]] = {}
     best_key = ""
     best_test_rmse = float("inf")
 
@@ -730,16 +871,23 @@ def run_full_evaluation(
 
         train_metrics = compute_regression_metrics(y_train, y_train_pred)
         test_metrics = compute_regression_metrics(y_test, y_test_pred)
+        if test_metrics["rmse"] < best_test_rmse:
+            best_test_rmse = test_metrics["rmse"]
+            best_key = spec.key
+        raw_evals[spec.key] = (train_metrics, test_metrics, {"trained": trained, "y_test_pred": y_test_pred})
+
+    for spec in MODEL_SPECS:
+        train_metrics, test_metrics, extra = raw_evals[spec.key]
+        trained = extra["trained"]
+        y_test_pred = extra["y_test_pred"]
+        pipeline = trained["pipeline"]
         fit_diag = diagnose_fit(
             train_metrics=train_metrics,
             test_metrics=test_metrics,
             cv_r2_mean=trained["cv_r2_mean"],
+            best_rmse=best_test_rmse,
         )
         fi = extract_feature_importance(pipeline)
-
-        if test_metrics["rmse"] < best_test_rmse:
-            best_test_rmse = test_metrics["rmse"]
-            best_key = spec.key
 
         model_summaries[spec.key] = {
             "key": spec.key,
@@ -776,6 +924,16 @@ def run_full_evaluation(
         y_pred=model_summaries[best_key]["_y_test_pred"],
     )
 
+    temporal_holdout = evaluate_temporal_holdout(df_clean)
+    sub_area_only = evaluate_sub_area_only(df_clean)
+    dt_pruning = evaluate_decision_tree_pruning(
+        X_train=X_train,
+        X_test=X_test,
+        y_train=y_train,
+        y_test=y_test,
+        before_summary=model_summaries["decision_tree"],
+    )
+
     figure_paths = generate_figures(
         df_clean=df_clean,
         X_test=X_test,
@@ -809,6 +967,9 @@ def run_full_evaluation(
         "models": serializable_models,
         "learning_curves": learning_curves,
         "segmented_errors_best_model": segmented_errors,
+        "temporal_holdout_validation": temporal_holdout,
+        "sub_area_only_validation": sub_area_only,
+        "decision_tree_pruning_experiment": dt_pruning,
         "figures": [str(p.relative_to(PROJECT_ROOT)) for p in figure_paths],
     }
 

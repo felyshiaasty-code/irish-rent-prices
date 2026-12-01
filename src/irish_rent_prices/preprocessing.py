@@ -68,6 +68,15 @@ def clean_rent_data(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
         if col in cleaned.columns:
             cleaned[col] = cleaned[col].astype(int)
 
+    # Fix known source anomaly: 38 rows for "Cork Street, Dublin 8" were mislabeled as Cork/Munster
+    cork_street_mask = (cleaned["area"] == "Cork Street") & (cleaned["county"] == "Cork")
+    reassigned_cork_street = int(cork_street_mask.sum())
+    if reassigned_cork_street > 0:
+        cleaned.loc[cork_street_mask, "county"] = "Dublin"
+        cleaned.loc[cork_street_mask, "province"] = "Leinster"
+        cleaned.loc[cork_street_mask, "is_dublin"] = 1
+        cleaned.loc[cork_street_mask, "is_city"] = 1
+
     missing_target = int(cleaned[TARGET_COL].isna().sum())
     non_positive_target = int((cleaned[TARGET_COL] <= 0).sum())
     cleaned = cleaned[cleaned[TARGET_COL].notna() & (cleaned[TARGET_COL] > 0)]
@@ -90,6 +99,11 @@ def clean_rent_data(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     summary: dict[str, Any] = {
         "initial_rows": initial_rows,
         "final_rows": len(cleaned),
+        "reassigned_cork_street_rows": reassigned_cork_street,
+        "cork_street_fix_note": (
+            f"Remapped {reassigned_cork_street} 'Cork Street, Dublin 8' rows from "
+            "Cork/Munster to Dublin/Leinster (is_dublin=1, is_city=1)."
+        ),
         "dropped_missing_target": missing_target,
         "dropped_non_positive_target": non_positive_target,
         "dropped_exact_duplicates": exact_duplicates,
@@ -122,6 +136,18 @@ def create_train_test_split(
         test_size=test_size,
         random_state=random_state,
     )
+
+
+def create_temporal_split(
+    df: pd.DataFrame,
+    cutoff_year: int = 2024,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+    """Split dataset chronologically into train (year <= cutoff_year) and test (year > cutoff_year)."""
+    train_df = df[df["year"] <= cutoff_year]
+    test_df = df[df["year"] > cutoff_year]
+    X_train, y_train = split_features_target(train_df)
+    X_test, y_test = split_features_target(test_df)
+    return X_train, X_test, y_train, y_test
 
 
 def build_preprocessor(

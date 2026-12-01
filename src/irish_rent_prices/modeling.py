@@ -12,7 +12,7 @@ import pandas as pd
 from sklearn.base import BaseEstimator
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import KFold, cross_validate
+from sklearn.model_selection import GridSearchCV, KFold, cross_validate
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeRegressor
 from xgboost import XGBRegressor
@@ -22,6 +22,7 @@ from irish_rent_prices.preprocessing import (
     RANDOM_STATE,
     build_preprocessor,
     clean_rent_data,
+    create_temporal_split,
     create_train_test_split,
     load_raw_data,
 )
@@ -55,7 +56,7 @@ MODEL_SPECS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="decision_tree",
         display_name="Decision Tree (Unconstrained)",
-        member="-",
+        member="Pangeran Natanael Napitupulu",
         algorithm_family="Single Regression Tree",
         expected_fit_role="Overfit (High Variance)",
         builder=lambda: DecisionTreeRegressor(
@@ -67,7 +68,7 @@ MODEL_SPECS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="random_forest",
         display_name="Random Forest (Tuned)",
-        member="-",
+        member="Pangeran Natanael Napitupulu",
         algorithm_family="Bagging Tree Ensemble",
         expected_fit_role="Good Fit",
         builder=lambda: RandomForestRegressor(
@@ -84,7 +85,7 @@ MODEL_SPECS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="xgboost",
         display_name="XGBoost Regressor (Tuned)",
-        member="-",
+        member="Pangeran Natanael Napitupulu",
         algorithm_family="Gradient Boosted Trees",
         expected_fit_role="Good Fit (Champion)",
         builder=lambda: XGBRegressor(
@@ -217,6 +218,97 @@ def train_all_models(
         "y_test": y_test,
         "models": results,
         "total_artifact_size_mb": round(total_size_mb, 3),
+    }
+
+
+def fit_models_on_split(
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+) -> dict[str, Pipeline]:
+    """Fit all 4 ``MODEL_SPECS`` pipelines on a given training split."""
+    fitted: dict[str, Pipeline] = {}
+    for spec in MODEL_SPECS:
+        pipe = build_model_pipeline(spec)
+        pipe.fit(X_train, y_train)
+        fitted[spec.key] = pipe
+    return fitted
+
+
+def train_temporal_holdout_models(
+    df_clean: pd.DataFrame,
+    cutoff_year: int = 2024,
+) -> dict[str, Any]:
+    """Train all 4 pipelines on ``year <= cutoff_year`` and return ``year > cutoff_year`` split."""
+    X_train, X_test, y_train, y_test = create_temporal_split(
+        df_clean, cutoff_year=cutoff_year
+    )
+    return {
+        "X_train": X_train,
+        "X_test": X_test,
+        "y_train": y_train,
+        "y_test": y_test,
+        "pipelines": fit_models_on_split(X_train, y_train),
+    }
+
+
+def train_sub_area_only_models(df_clean: pd.DataFrame) -> dict[str, Any]:
+    """Train all 4 pipelines strictly on sub-area rows (``is_county_aggregate == 0``)."""
+    df_sub = df_clean[df_clean["is_county_aggregate"] == 0].reset_index(drop=True)
+    X_train, X_test, y_train, y_test = create_train_test_split(df_sub)
+    return {
+        "df_sub": df_sub,
+        "X_train": X_train,
+        "X_test": X_test,
+        "y_train": y_train,
+        "y_test": y_test,
+        "pipelines": fit_models_on_split(X_train, y_train),
+    }
+
+
+def tune_pruned_decision_tree(
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+    cv_splits: int = 5,
+) -> dict[str, Any]:
+    """Tune pruned Decision Tree hyperparameters via 5-fold CV strictly inside ``X_train``."""
+    base_pipe = Pipeline(
+        steps=[
+            ("preprocessor", build_preprocessor(area_encoding="onehot", dense_output=False)),
+            ("model", DecisionTreeRegressor(random_state=RANDOM_STATE)),
+        ]
+    )
+    param_grid = {
+        "model__max_depth": [16, 24, 32, None],
+        "model__min_samples_leaf": [1, 2, 4],
+        "model__ccp_alpha": [0.5, 1.0, 2.0],
+    }
+    cv = KFold(n_splits=cv_splits, shuffle=True, random_state=RANDOM_STATE)
+    search = GridSearchCV(
+        base_pipe,
+        param_grid=param_grid,
+        cv=cv,
+        scoring={
+            "r2": "r2",
+            "neg_mae": "neg_mean_absolute_error",
+            "neg_rmse": "neg_root_mean_squared_error",
+        },
+        refit="neg_rmse",
+        n_jobs=1,
+    )
+    search.fit(X_train, y_train)
+    best_idx = int(search.best_index_)
+    cv_res = search.cv_results_
+    return {
+        "pipeline": search.best_estimator_,
+        "best_params": {
+            "max_depth": search.best_params_["model__max_depth"],
+            "min_samples_leaf": search.best_params_["model__min_samples_leaf"],
+            "ccp_alpha": search.best_params_["model__ccp_alpha"],
+        },
+        "cv_r2_mean": float(cv_res["mean_test_r2"][best_idx]),
+        "cv_r2_std": float(cv_res["std_test_r2"][best_idx]),
+        "cv_mae_mean": float(-cv_res["mean_test_neg_mae"][best_idx]),
+        "cv_rmse_mean": float(-cv_res["mean_test_neg_rmse"][best_idx]),
     }
 
 
