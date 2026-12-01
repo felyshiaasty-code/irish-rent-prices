@@ -137,9 +137,12 @@ def render_kpi_card(
     )
     return (
         '<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;'
-        'padding:0.95rem 1.1rem;height:100%;box-shadow:0 1px 2px rgba(15,23,42,0.04);">'
-        f'<div style="font-size:0.8rem;font-weight:600;color:#64748B;margin-bottom:0.3rem;">{title}</div>'
-        f'<div style="font-size:1.45rem;font-weight:700;color:{accent_color};line-height:1.2;">{value}</div>'
+        'padding:0.95rem 1.05rem;min-height:118px;display:flex;flex-direction:column;'
+        'justify-content:space-between;box-shadow:0 1px 2px rgba(15,23,42,0.04);">'
+        '<div>'
+        f'<div style="font-size:0.8rem;font-weight:600;color:#64748B;margin-bottom:0.35rem;">{title}</div>'
+        f'<div style="font-size:1.3rem;font-weight:700;color:{accent_color};line-height:1.25;white-space:nowrap;">{value}</div>'
+        '</div>'
         f"{sub_html}"
         "</div>"
     )
@@ -285,7 +288,7 @@ def inject_custom_css() -> None:
             border: 1px solid #E2E8F0;
             border-radius: 12px;
             padding: 1rem 1.05rem;
-            min-height: 225px;
+            min-height: 268px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -307,10 +310,11 @@ def render_top_header(metrics: dict[str, Any], metadata: dict[str, Any]) -> str:
     col_title, col_model = st.columns([0.66, 0.34], gap="large")
 
     with col_title:
+        rows_fmt = f"{stats['rows']:,}".replace(",", ".")
         st.markdown(
             f'<h1 class="top-title">FairRent IE</h1>'
             f'<p class="top-subtitle">Cek kewajaran harga sewa &amp; analisis pasar properti Irlandia (RTB 2020–2025)</p>'
-            f'<div class="top-facts">{stats["rows"]:,} observasi resmi RTB · '
+            f'<div class="top-facts">{rows_fmt} observasi resmi RTB · '
             f'Dublin {fmt_eur(stats["dublin_mean_rent"])}/bln vs Non-Dublin '
             f'{fmt_eur(stats["non_dublin_mean_rent"])}/bln (+{fmt_dec(stats["dublin_premium_pct"], 1)}%)</div>',
             unsafe_allow_html=True,
@@ -570,19 +574,19 @@ def render_tab_checker(
         # Separated vertical annotations so zero text touches lines or shaded rect
         fig.add_annotation(
             x=(low_fair + high_fair) / 2,
-            y=0.96,
+            y=1.02,
             text=f"Zona Wajar: {fmt_eur(low_fair)}–{fmt_eur(high_fair)}",
             showarrow=False,
             font=dict(size=11, color="#065F46"),
-            yshift=8,
+            yshift=10,
         )
         fig.add_annotation(
             x=pred_rent,
-            y=0.84,
+            y=0.86,
             text=f"Prediksi: {fmt_eur(pred_rent)}",
             showarrow=False,
             font=dict(size=11, color="#1D4ED8"),
-            yshift=10,
+            yshift=2,
             xshift=-12 if abs(pred_rent - hist_value) < (x_max - x_min) * 0.14 else 0,
         )
         fig.add_annotation(
@@ -620,18 +624,20 @@ def render_tab_checker(
                 font=dict(size=14, color="#0F172A"),
             ),
             xaxis=dict(title="Harga Sewa Bulanan (€)", range=[x_min, x_max], tickprefix="€"),
-            yaxis=dict(range=[0.0, 1.05], showticklabels=False, showgrid=False, zeroline=False),
-            height=230,
-            margin=dict(l=20, r=20, t=58, b=46),
+            yaxis=dict(range=[0.0, 1.18], showticklabels=False, showgrid=False, zeroline=False),
+            height=235,
+            margin=dict(l=20, r=20, t=65, b=46),
             paper_bgcolor="#FFFFFF",
             plot_bgcolor="#FFFFFF",
             showlegend=False,
         )
         st.plotly_chart(fig, width="stretch")
 
+        start_hy_spaced = f"{county_hist['start_half_year'][:4]} {county_hist['start_half_year'][4:]}"
+        latest_hy_spaced = f"{county_hist['latest_half_year'][:4]} {county_hist['latest_half_year'][4:]}"
         st.caption(
             f"**Ambang Toleransi Wajar:** `max(±5% prediksi = {fmt_eur(pct_band)}, ±{mae_source})` = "
-            f"**±{fmt_eur(tolerance)}** · Pertumbuhan {county} ({county_hist['start_half_year']}→{county_hist['latest_half_year']}): "
+            f"**±{fmt_eur(tolerance)}** · Pertumbuhan {county} ({start_hy_spaced}→{latest_hy_spaced}): "
             f"**{fmt_dec(county_hist['growth_pct'], 1, show_sign=True)}%**."
         )
 
@@ -782,11 +788,12 @@ def render_tab_commuter(
         fig_bar.update_traces(textposition="outside", cliponaxis=False)
         fig_bar.update_xaxes(range=[0, float(bar_df["est_raw"].max()) * 1.22], tickprefix="€")
         fig_bar.update_layout(
+            title=dict(text="Perbandingan Estimasi Sewa (€/bln)", y=0.96, x=0, xanchor="left"),
             xaxis_title="Estimasi Sewa (€/bln)",
             yaxis_title="",
-            height=350,
-            margin=dict(l=15, r=30, t=55, b=25),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+            height=360,
+            margin=dict(l=15, r=30, t=82, b=25),
+            legend=dict(orientation="h", title_text="", yanchor="bottom", y=1.02, x=0),
             paper_bgcolor="#FFFFFF",
             plot_bgcolor="#FFFFFF",
         )
@@ -886,11 +893,11 @@ def render_tab_arena(metrics: dict[str, Any]) -> None:
                 f'<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">'
                 f'<strong style="font-size:1rem;color:#0F172A;">{MODEL_SHORT_LABELS[key]}</strong>'
                 f'{render_badge(status)}</div>'
-                f'<div style="font-size:0.78rem;color:#64748B;margin-bottom:0.55rem;">Kontributor: {m["member"]}</div>'
+                f'<div style="font-size:0.78rem;color:#64748B;margin-bottom:0.5rem;min-height:2.1em;">Kontributor: {m["member"]}</div>'
                 f'<div style="font-size:0.84rem;color:#334155;line-height:1.42;">{MODEL_DIAGNOSIS_ID[key]}</div>'
                 f'</div>'
                 f'<div style="border-top:1px solid #F1F5F9;padding-top:0.55rem;margin-top:0.65rem;'
-                f'display:flex;justify-content:space-between;font-size:0.8rem;color:#0F172A;">'
+                f'display:flex;justify-content:space-between;gap:0.25rem;font-size:0.75rem;color:#0F172A;white-space:nowrap;">'
                 f'<span>R² <b>{fmt_dec(te["r2"], 4)}</b></span>'
                 f'<span>MAE <b>{fmt_eur(te["mae"])}</b></span>'
                 f'<span>RMSE <b>{fmt_eur(te["rmse"])}</b></span>'
@@ -956,10 +963,11 @@ def render_tab_arena(metrics: dict[str, Any]) -> None:
         fig_r2.update_yaxes(range=[0.84, 1.055])
         fig_r2.update_xaxes(tickangle=0)
         fig_r2.update_layout(
+            title=dict(text="Perbandingan Skor R² (Latih vs Uji)", y=0.96, x=0, xanchor="left"),
             xaxis_title="",
-            height=340,
-            margin=dict(l=15, r=15, t=55, b=25),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+            height=355,
+            margin=dict(l=15, r=15, t=82, b=25),
+            legend=dict(orientation="h", title_text="", yanchor="bottom", y=1.02, x=0),
             paper_bgcolor="#FFFFFF",
             plot_bgcolor="#FFFFFF",
         )
@@ -989,10 +997,11 @@ def render_tab_arena(metrics: dict[str, Any]) -> None:
         fig_rmse.update_yaxes(range=[0, max_rmse * 1.18], tickprefix="€")
         fig_rmse.update_xaxes(tickangle=0)
         fig_rmse.update_layout(
+            title=dict(text="Perbandingan Error RMSE (€/bln)", y=0.96, x=0, xanchor="left"),
             xaxis_title="",
-            height=340,
-            margin=dict(l=15, r=15, t=55, b=25),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+            height=355,
+            margin=dict(l=15, r=15, t=82, b=25),
+            legend=dict(orientation="h", title_text="", yanchor="bottom", y=1.02, x=0),
             paper_bgcolor="#FFFFFF",
             plot_bgcolor="#FFFFFF",
         )
