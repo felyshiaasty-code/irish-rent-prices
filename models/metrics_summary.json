@@ -1,0 +1,1354 @@
+{
+  "dataset_file": "irish_rent_specific.csv",
+  "cleaning_summary": {
+    "initial_rows": 22484,
+    "final_rows": 22484,
+    "dropped_missing_target": 0,
+    "dropped_non_positive_target": 0,
+    "dropped_exact_duplicates": 0,
+    "missing_values_total": 0,
+    "iqr_lower_bound": -223.39,
+    "iqr_upper_bound": 2715.32,
+    "iqr_outlier_count_retained": 244,
+    "iqr_outlier_pct_retained": 1.09
+  },
+  "split": {
+    "train_rows": 17987,
+    "test_rows": 4497,
+    "test_size": 0.2,
+    "random_state": 42,
+    "feature_count": 11,
+    "features": [
+      "year",
+      "half",
+      "bedrooms_num",
+      "is_dublin",
+      "is_city",
+      "is_county_aggregate",
+      "county",
+      "province",
+      "property_type",
+      "bedrooms",
+      "area"
+    ]
+  },
+  "best_model_key": "xgboost",
+  "total_artifact_size_mb": 10.561,
+  "models": {
+    "ridge_baseline": {
+      "key": "ridge_baseline",
+      "display_name": "Ridge Regression (Linear Baseline)",
+      "member": "Pangeran Natanael Napitupulu",
+      "algorithm_family": "Regularized Linear Model",
+      "expected_fit_role": "Underfit (High Bias)",
+      "hyperparameters_summary": "alpha=10.0",
+      "train_seconds": 0.046,
+      "artifact_size_mb": 0.007,
+      "train_metrics": {
+        "mae": 103.62,
+        "mse": 24235.41,
+        "rmse": 155.68,
+        "r2": 0.9066
+      },
+      "test_metrics": {
+        "mae": 104.11,
+        "mse": 24306.72,
+        "rmse": 155.91,
+        "r2": 0.9052
+      },
+      "cv_metrics": {
+        "folds": 5,
+        "r2_mean": 0.902,
+        "r2_std": 0.0068,
+        "mae_mean": 106.49,
+        "mae_std": 2.96,
+        "rmse_mean": 159.43,
+        "rmse_std": 7.52
+      },
+      "fit_diagnosis": {
+        "status": "Underfit",
+        "r2_gap": 0.0014,
+        "rmse_ratio": 1.0,
+        "mae_ratio": 1.0,
+        "explanation": "High Bias: both Train R2 (0.9066) and Test R2 (0.9052) remain well below non-linear capacity (RMSE train EUR 155.68 vs test EUR 155.91). Additive linear weights miss interactions between area, property type, bedrooms, and time."
+      },
+      "feature_importance": {
+        "metric_type": "normalized_abs_coefficient",
+        "grouped": [
+          {
+            "feature": "area",
+            "importance": 0.87252
+          },
+          {
+            "feature": "county",
+            "importance": 0.07882
+          },
+          {
+            "feature": "property_type",
+            "importance": 0.01471
+          },
+          {
+            "feature": "province",
+            "importance": 0.0082
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.00703
+          },
+          {
+            "feature": "is_dublin",
+            "importance": 0.00662
+          },
+          {
+            "feature": "bedrooms",
+            "importance": 0.00505
+          },
+          {
+            "feature": "bedrooms_num",
+            "importance": 0.00369
+          },
+          {
+            "feature": "year",
+            "importance": 0.00282
+          },
+          {
+            "feature": "half",
+            "importance": 0.00036
+          },
+          {
+            "feature": "is_county_aggregate",
+            "importance": 0.00018
+          }
+        ],
+        "top_encoded": [
+          {
+            "feature": "area_Ballsbridge",
+            "importance": 0.01508
+          },
+          {
+            "feature": "area_Dublin 4",
+            "importance": 0.01445
+          },
+          {
+            "feature": "area_Foxrock",
+            "importance": 0.01356
+          },
+          {
+            "feature": "area_Blackrock",
+            "importance": 0.01029
+          },
+          {
+            "feature": "area_Greystones",
+            "importance": 0.00996
+          },
+          {
+            "feature": "area_Dalkey",
+            "importance": 0.00977
+          },
+          {
+            "feature": "area_Balbriggan",
+            "importance": 0.00929
+          },
+          {
+            "feature": "area_Churchtown",
+            "importance": 0.00921
+          },
+          {
+            "feature": "area_Dublin 2",
+            "importance": 0.00843
+          },
+          {
+            "feature": "area_Grand Canal Dock",
+            "importance": 0.00829
+          },
+          {
+            "feature": "area_Sandymount",
+            "importance": 0.00799
+          },
+          {
+            "feature": "area_Spencer Dock",
+            "importance": 0.00783
+          },
+          {
+            "feature": "county_Wicklow",
+            "importance": 0.00754
+          },
+          {
+            "feature": "area_Cork Street",
+            "importance": 0.00741
+          },
+          {
+            "feature": "area_Maynooth",
+            "importance": 0.0074
+          },
+          {
+            "feature": "property_type_Other flats",
+            "importance": 0.00736
+          },
+          {
+            "feature": "area_Phibsboro",
+            "importance": 0.00729
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.00703
+          },
+          {
+            "feature": "area_Pembroke",
+            "importance": 0.00703
+          },
+          {
+            "feature": "area_Skerries",
+            "importance": 0.00692
+          }
+        ]
+      }
+    },
+    "decision_tree": {
+      "key": "decision_tree",
+      "display_name": "Decision Tree (Unconstrained)",
+      "member": "-",
+      "algorithm_family": "Single Regression Tree",
+      "expected_fit_role": "Overfit (High Variance)",
+      "hyperparameters_summary": "max_depth=None, min_samples_leaf=1",
+      "train_seconds": 1.403,
+      "artifact_size_mb": 0.461,
+      "train_metrics": {
+        "mae": 0.44,
+        "mse": 26.37,
+        "rmse": 5.14,
+        "r2": 0.9999
+      },
+      "test_metrics": {
+        "mae": 54.74,
+        "mse": 7698.93,
+        "rmse": 87.74,
+        "r2": 0.97
+      },
+      "cv_metrics": {
+        "folds": 5,
+        "r2_mean": 0.9595,
+        "r2_std": 0.0063,
+        "mae_mean": 62.66,
+        "mae_std": 3.0,
+        "rmse_mean": 102.33,
+        "rmse_std": 8.75
+      },
+      "fit_diagnosis": {
+        "status": "Overfit",
+        "r2_gap": 0.0299,
+        "rmse_ratio": 17.07,
+        "mae_ratio": 124.41,
+        "explanation": "High Variance: model nearly memorizes training rows (Train R2=0.9999, RMSE=EUR 5.14, MAE=EUR 0.44), then degrades sharply on unseen test data (Test R2=0.9700, gap=+0.0299, Test/Train RMSE ratio=17.07x)."
+      },
+      "feature_importance": {
+        "metric_type": "impurity_or_gain_importance",
+        "grouped": [
+          {
+            "feature": "is_dublin",
+            "importance": 0.51598
+          },
+          {
+            "feature": "area",
+            "importance": 0.1198
+          },
+          {
+            "feature": "county",
+            "importance": 0.09214
+          },
+          {
+            "feature": "bedrooms_num",
+            "importance": 0.07598
+          },
+          {
+            "feature": "property_type",
+            "importance": 0.07104
+          },
+          {
+            "feature": "year",
+            "importance": 0.05194
+          },
+          {
+            "feature": "bedrooms",
+            "importance": 0.05086
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.01194
+          },
+          {
+            "feature": "province",
+            "importance": 0.00648
+          },
+          {
+            "feature": "half",
+            "importance": 0.00225
+          },
+          {
+            "feature": "is_county_aggregate",
+            "importance": 0.00159
+          }
+        ],
+        "top_encoded": [
+          {
+            "feature": "is_dublin",
+            "importance": 0.51598
+          },
+          {
+            "feature": "bedrooms_num",
+            "importance": 0.07598
+          },
+          {
+            "feature": "year",
+            "importance": 0.05194
+          },
+          {
+            "feature": "property_type_Other flats",
+            "importance": 0.05173
+          },
+          {
+            "feature": "county_Kildare",
+            "importance": 0.02357
+          },
+          {
+            "feature": "bedrooms_Three bed",
+            "importance": 0.0189
+          },
+          {
+            "feature": "county_Wicklow",
+            "importance": 0.01687
+          },
+          {
+            "feature": "county_Meath",
+            "importance": 0.01349
+          },
+          {
+            "feature": "county_Cork",
+            "importance": 0.01327
+          },
+          {
+            "feature": "bedrooms_Four plus bed",
+            "importance": 0.01292
+          },
+          {
+            "feature": "area_Ballsbridge",
+            "importance": 0.01254
+          },
+          {
+            "feature": "bedrooms_One bed",
+            "importance": 0.0122
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.01194
+          },
+          {
+            "feature": "property_type_Apartment",
+            "importance": 0.00768
+          },
+          {
+            "feature": "property_type_Detached house",
+            "importance": 0.00721
+          },
+          {
+            "feature": "county_Louth",
+            "importance": 0.00704
+          },
+          {
+            "feature": "county_Limerick",
+            "importance": 0.00632
+          },
+          {
+            "feature": "county_Galway",
+            "importance": 0.00588
+          },
+          {
+            "feature": "area_Dublin 4",
+            "importance": 0.00585
+          },
+          {
+            "feature": "area_Ranelagh",
+            "importance": 0.00515
+          }
+        ]
+      }
+    },
+    "random_forest": {
+      "key": "random_forest",
+      "display_name": "Random Forest (Tuned)",
+      "member": "-",
+      "algorithm_family": "Bagging Tree Ensemble",
+      "expected_fit_role": "Good Fit",
+      "hyperparameters_summary": "n_estimators=40, min_samples_split=5, max_features=0.6",
+      "train_seconds": 0.797,
+      "artifact_size_mb": 7.478,
+      "train_metrics": {
+        "mae": 28.89,
+        "mse": 1911.89,
+        "rmse": 43.73,
+        "r2": 0.9926
+      },
+      "test_metrics": {
+        "mae": 51.47,
+        "mse": 5946.4,
+        "rmse": 77.11,
+        "r2": 0.9768
+      },
+      "cv_metrics": {
+        "folds": 5,
+        "r2_mean": 0.9699,
+        "r2_std": 0.0026,
+        "mae_mean": 57.23,
+        "mae_std": 1.21,
+        "rmse_mean": 88.37,
+        "rmse_std": 4.72
+      },
+      "fit_diagnosis": {
+        "status": "Good Fit",
+        "r2_gap": 0.0158,
+        "rmse_ratio": 1.76,
+        "mae_ratio": 1.78,
+        "explanation": "Balanced Bias-Variance: strong generalization on unseen test data (Test R2=0.9768, 5-Fold CV R2=0.9699, Test RMSE=EUR 77.11) with a controlled Train-Test R2 gap (+0.0158) and RMSE ratio (1.76x)."
+      },
+      "feature_importance": {
+        "metric_type": "impurity_or_gain_importance",
+        "grouped": [
+          {
+            "feature": "county",
+            "importance": 0.31765
+          },
+          {
+            "feature": "is_dublin",
+            "importance": 0.22771
+          },
+          {
+            "feature": "area",
+            "importance": 0.12244
+          },
+          {
+            "feature": "bedrooms_num",
+            "importance": 0.07507
+          },
+          {
+            "feature": "property_type",
+            "importance": 0.06883
+          },
+          {
+            "feature": "year",
+            "importance": 0.0519
+          },
+          {
+            "feature": "bedrooms",
+            "importance": 0.05159
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.04915
+          },
+          {
+            "feature": "province",
+            "importance": 0.0331
+          },
+          {
+            "feature": "is_county_aggregate",
+            "importance": 0.00149
+          },
+          {
+            "feature": "half",
+            "importance": 0.00107
+          }
+        ],
+        "top_encoded": [
+          {
+            "feature": "county_Dublin",
+            "importance": 0.23345
+          },
+          {
+            "feature": "is_dublin",
+            "importance": 0.22771
+          },
+          {
+            "feature": "bedrooms_num",
+            "importance": 0.07507
+          },
+          {
+            "feature": "year",
+            "importance": 0.0519
+          },
+          {
+            "feature": "property_type_Other flats",
+            "importance": 0.05117
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.04915
+          },
+          {
+            "feature": "bedrooms_Four plus bed",
+            "importance": 0.02686
+          },
+          {
+            "feature": "province_Leinster",
+            "importance": 0.02463
+          },
+          {
+            "feature": "county_Kildare",
+            "importance": 0.02185
+          },
+          {
+            "feature": "county_Wicklow",
+            "importance": 0.01569
+          },
+          {
+            "feature": "county_Meath",
+            "importance": 0.01265
+          },
+          {
+            "feature": "area_Ballsbridge",
+            "importance": 0.01243
+          },
+          {
+            "feature": "county_Cork",
+            "importance": 0.01117
+          },
+          {
+            "feature": "bedrooms_One bed",
+            "importance": 0.01073
+          },
+          {
+            "feature": "bedrooms_Three bed",
+            "importance": 0.00818
+          },
+          {
+            "feature": "property_type_Apartment",
+            "importance": 0.00696
+          },
+          {
+            "feature": "province_Ulster",
+            "importance": 0.00689
+          },
+          {
+            "feature": "county_Limerick",
+            "importance": 0.00604
+          },
+          {
+            "feature": "county_Louth",
+            "importance": 0.00578
+          },
+          {
+            "feature": "area_Dublin 4",
+            "importance": 0.00572
+          }
+        ]
+      }
+    },
+    "xgboost": {
+      "key": "xgboost",
+      "display_name": "XGBoost Regressor (Tuned)",
+      "member": "-",
+      "algorithm_family": "Gradient Boosted Trees",
+      "expected_fit_role": "Good Fit (Champion)",
+      "hyperparameters_summary": "n_estimators=1200, lr=0.06, max_depth=11, min_child_weight=2, subsample=0.85, colsample_bytree=0.95, reg_lambda=3.0",
+      "train_seconds": 4.143,
+      "artifact_size_mb": 2.615,
+      "train_metrics": {
+        "mae": 24.21,
+        "mse": 1271.3,
+        "rmse": 35.66,
+        "r2": 0.9951
+      },
+      "test_metrics": {
+        "mae": 37.27,
+        "mse": 3348.7,
+        "rmse": 57.87,
+        "r2": 0.9869
+      },
+      "cv_metrics": {
+        "folds": 5,
+        "r2_mean": 0.9851,
+        "r2_std": 0.0012,
+        "mae_mean": 39.5,
+        "mae_std": 0.83,
+        "rmse_mean": 62.08,
+        "rmse_std": 3.17
+      },
+      "fit_diagnosis": {
+        "status": "Good Fit",
+        "r2_gap": 0.0082,
+        "rmse_ratio": 1.62,
+        "mae_ratio": 1.54,
+        "explanation": "Balanced Bias-Variance: strong generalization on unseen test data (Test R2=0.9869, 5-Fold CV R2=0.9851, Test RMSE=EUR 57.87) with a controlled Train-Test R2 gap (+0.0082) and RMSE ratio (1.62x)."
+      },
+      "feature_importance": {
+        "metric_type": "impurity_or_gain_importance",
+        "grouped": [
+          {
+            "feature": "county",
+            "importance": 0.74736
+          },
+          {
+            "feature": "is_dublin",
+            "importance": 0.15684
+          },
+          {
+            "feature": "area",
+            "importance": 0.081
+          },
+          {
+            "feature": "province",
+            "importance": 0.00734
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.00408
+          },
+          {
+            "feature": "property_type",
+            "importance": 0.00211
+          },
+          {
+            "feature": "bedrooms_num",
+            "importance": 0.00074
+          },
+          {
+            "feature": "bedrooms",
+            "importance": 0.0002
+          },
+          {
+            "feature": "year",
+            "importance": 0.00016
+          },
+          {
+            "feature": "is_county_aggregate",
+            "importance": 0.00015
+          },
+          {
+            "feature": "half",
+            "importance": 2e-05
+          }
+        ],
+        "top_encoded": [
+          {
+            "feature": "county_Dublin",
+            "importance": 0.718
+          },
+          {
+            "feature": "is_dublin",
+            "importance": 0.15684
+          },
+          {
+            "feature": "county_Kildare",
+            "importance": 0.00682
+          },
+          {
+            "feature": "county_Wicklow",
+            "importance": 0.00446
+          },
+          {
+            "feature": "county_Meath",
+            "importance": 0.00425
+          },
+          {
+            "feature": "is_city",
+            "importance": 0.00408
+          },
+          {
+            "feature": "province_Ulster",
+            "importance": 0.00393
+          },
+          {
+            "feature": "county_Cork",
+            "importance": 0.00332
+          },
+          {
+            "feature": "area_Ballsbridge",
+            "importance": 0.00262
+          },
+          {
+            "feature": "province_Leinster",
+            "importance": 0.00192
+          },
+          {
+            "feature": "county_Galway",
+            "importance": 0.00181
+          },
+          {
+            "feature": "property_type_Other flats",
+            "importance": 0.00178
+          },
+          {
+            "feature": "county_Louth",
+            "importance": 0.00171
+          },
+          {
+            "feature": "area_Dublin 4",
+            "importance": 0.00156
+          },
+          {
+            "feature": "county_Limerick",
+            "importance": 0.00155
+          },
+          {
+            "feature": "area_Sandymount",
+            "importance": 0.00153
+          },
+          {
+            "feature": "area_Galway",
+            "importance": 0.00144
+          },
+          {
+            "feature": "area_Blackrock",
+            "importance": 0.00138
+          },
+          {
+            "feature": "area_Greystones",
+            "importance": 0.00137
+          },
+          {
+            "feature": "area_Ranelagh",
+            "importance": 0.00126
+          }
+        ]
+      },
+      "permutation_importance": [
+        {
+          "feature": "is_dublin",
+          "rmse_increase_mean": 459.68,
+          "rmse_increase_std": 2.84
+        },
+        {
+          "feature": "bedrooms_num",
+          "rmse_increase_mean": 248.79,
+          "rmse_increase_std": 6.3
+        },
+        {
+          "feature": "area",
+          "rmse_increase_mean": 156.64,
+          "rmse_increase_std": 1.44
+        },
+        {
+          "feature": "county",
+          "rmse_increase_mean": 136.04,
+          "rmse_increase_std": 1.41
+        },
+        {
+          "feature": "property_type",
+          "rmse_increase_mean": 127.95,
+          "rmse_increase_std": 1.26
+        },
+        {
+          "feature": "year",
+          "rmse_increase_mean": 125.92,
+          "rmse_increase_std": 1.67
+        },
+        {
+          "feature": "is_city",
+          "rmse_increase_mean": 85.86,
+          "rmse_increase_std": 1.27
+        },
+        {
+          "feature": "province",
+          "rmse_increase_mean": 26.76,
+          "rmse_increase_std": 0.77
+        },
+        {
+          "feature": "bedrooms",
+          "rmse_increase_mean": 23.65,
+          "rmse_increase_std": 0.54
+        },
+        {
+          "feature": "half",
+          "rmse_increase_mean": 5.54,
+          "rmse_increase_std": 0.71
+        },
+        {
+          "feature": "is_county_aggregate",
+          "rmse_increase_mean": 2.05,
+          "rmse_increase_std": 0.17
+        }
+      ]
+    }
+  },
+  "learning_curves": {
+    "ridge_baseline": {
+      "train_sizes": [
+        1438,
+        3597,
+        7194,
+        10791,
+        14389
+      ],
+      "train_rmse_mean": [
+        182.95,
+        169.95,
+        160.03,
+        158.88,
+        156.75
+      ],
+      "train_rmse_std": [
+        3.14,
+        1.74,
+        1.2,
+        1.73,
+        1.84
+      ],
+      "val_rmse_mean": [
+        193.8,
+        176.61,
+        166.97,
+        162.24,
+        159.43
+      ],
+      "val_rmse_std": [
+        6.78,
+        7.63,
+        7.77,
+        7.38,
+        7.52
+      ]
+    },
+    "decision_tree": {
+      "train_sizes": [
+        1438,
+        3597,
+        7194,
+        10791,
+        14389
+      ],
+      "train_rmse_mean": [
+        1.48,
+        1.35,
+        3.32,
+        4.19,
+        4.51
+      ],
+      "train_rmse_std": [
+        1.21,
+        0.58,
+        0.51,
+        0.33,
+        0.22
+      ],
+      "val_rmse_mean": [
+        215.31,
+        166.68,
+        139.77,
+        116.0,
+        102.57
+      ],
+      "val_rmse_std": [
+        8.82,
+        4.67,
+        6.07,
+        5.03,
+        8.81
+      ]
+    },
+    "random_forest": {
+      "train_sizes": [
+        1438,
+        3597,
+        7194,
+        10791,
+        14389
+      ],
+      "train_rmse_mean": [
+        84.45,
+        67.0,
+        56.11,
+        49.84,
+        46.21
+      ],
+      "train_rmse_std": [
+        1.4,
+        0.42,
+        0.23,
+        0.7,
+        0.52
+      ],
+      "val_rmse_mean": [
+        170.27,
+        138.17,
+        115.91,
+        98.63,
+        88.22
+      ],
+      "val_rmse_std": [
+        7.12,
+        6.01,
+        6.87,
+        3.75,
+        4.75
+      ]
+    },
+    "xgboost": {
+      "train_sizes": [
+        1438,
+        3597,
+        7194,
+        10791,
+        14389
+      ],
+      "train_rmse_mean": [
+        34.53,
+        41.08,
+        39.23,
+        37.65,
+        36.7
+      ],
+      "train_rmse_std": [
+        0.93,
+        0.86,
+        0.97,
+        0.57,
+        0.59
+      ],
+      "val_rmse_mean": [
+        138.91,
+        99.44,
+        77.83,
+        67.68,
+        62.03
+      ],
+      "val_rmse_std": [
+        6.97,
+        4.96,
+        3.89,
+        3.99,
+        3.22
+      ]
+    }
+  },
+  "segmented_errors_best_model": {
+    "by_dublin": [
+      {
+        "segment": "Non-Dublin",
+        "n": 2925,
+        "mean_rent": 1020.52,
+        "mae": 30.84,
+        "rmse": 45.5,
+        "mean_bias": 1.48
+      },
+      {
+        "segment": "Dublin",
+        "n": 1572,
+        "mean_rent": 1779.02,
+        "mae": 49.23,
+        "rmse": 75.68,
+        "mean_bias": 2.23
+      }
+    ],
+    "by_property_type": [
+      {
+        "segment": "Other flats",
+        "n": 355,
+        "mean_rent": 986.5,
+        "mae": 29.63,
+        "rmse": 42.91,
+        "mean_bias": 2.71
+      },
+      {
+        "segment": "Apartment",
+        "n": 1945,
+        "mean_rent": 1342.98,
+        "mae": 34.43,
+        "rmse": 50.26,
+        "mean_bias": 1.41
+      },
+      {
+        "segment": "Detached house",
+        "n": 440,
+        "mean_rent": 1098.22,
+        "mae": 37.77,
+        "rmse": 67.84,
+        "mean_bias": -1.03
+      },
+      {
+        "segment": "Terrace house",
+        "n": 844,
+        "mean_rent": 1361.4,
+        "mae": 41.54,
+        "rmse": 67.41,
+        "mean_bias": -0.42
+      },
+      {
+        "segment": "Semi detached house",
+        "n": 913,
+        "mean_rent": 1300.25,
+        "mae": 42.11,
+        "rmse": 63.07,
+        "mean_bias": 5.4
+      }
+    ],
+    "by_bedrooms": [
+      {
+        "segment": "One bed",
+        "n": 384,
+        "mean_rent": 1081.13,
+        "mae": 28.03,
+        "rmse": 36.9,
+        "mean_bias": 0.36
+      },
+      {
+        "segment": "1 to 2 bed",
+        "n": 913,
+        "mean_rent": 1207.59,
+        "mae": 28.98,
+        "rmse": 40.34,
+        "mean_bias": 0.34
+      },
+      {
+        "segment": "Two bed",
+        "n": 757,
+        "mean_rent": 1300.72,
+        "mae": 31.96,
+        "rmse": 46.02,
+        "mean_bias": 3.09
+      },
+      {
+        "segment": "1 to 3 bed",
+        "n": 1410,
+        "mean_rent": 1279.93,
+        "mae": 38.17,
+        "rmse": 61.42,
+        "mean_bias": 0.49
+      },
+      {
+        "segment": "Three bed",
+        "n": 689,
+        "mean_rent": 1350.71,
+        "mae": 42.41,
+        "rmse": 63.34,
+        "mean_bias": 1.52
+      },
+      {
+        "segment": "Four plus bed",
+        "n": 344,
+        "mean_rent": 1581.34,
+        "mae": 67.31,
+        "rmse": 98.88,
+        "mean_bias": 9.59
+      }
+    ],
+    "by_county_aggregate": [
+      {
+        "segment": "County Average (Aggregate)",
+        "n": 1190,
+        "mean_rent": 1008.43,
+        "mae": 28.13,
+        "rmse": 41.6,
+        "mean_bias": 3.57
+      },
+      {
+        "segment": "Specific Sub-Area",
+        "n": 3307,
+        "mean_rent": 1385.43,
+        "mae": 40.56,
+        "rmse": 62.7,
+        "mean_bias": 1.08
+      }
+    ],
+    "by_county": [
+      {
+        "segment": "Wexford",
+        "n": 115,
+        "mean_rent": 878.09,
+        "mae": 18.68,
+        "rmse": 23.7,
+        "mean_bias": -2.54
+      },
+      {
+        "segment": "Mayo",
+        "n": 117,
+        "mean_rent": 787.72,
+        "mae": 21.99,
+        "rmse": 30.87,
+        "mean_bias": 3.9
+      },
+      {
+        "segment": "Leitrim",
+        "n": 39,
+        "mean_rent": 696.28,
+        "mae": 22.79,
+        "rmse": 27.35,
+        "mean_bias": 5.72
+      },
+      {
+        "segment": "Louth",
+        "n": 118,
+        "mean_rent": 1138.13,
+        "mae": 23.1,
+        "rmse": 32.13,
+        "mean_bias": -3.64
+      },
+      {
+        "segment": "Clare",
+        "n": 118,
+        "mean_rent": 811.92,
+        "mae": 23.2,
+        "rmse": 31.75,
+        "mean_bias": 2.12
+      },
+      {
+        "segment": "Longford",
+        "n": 60,
+        "mean_rent": 758.44,
+        "mae": 24.66,
+        "rmse": 35.74,
+        "mean_bias": 6.69
+      },
+      {
+        "segment": "Sligo",
+        "n": 74,
+        "mean_rent": 835.79,
+        "mae": 26.03,
+        "rmse": 37.06,
+        "mean_bias": 11.24
+      },
+      {
+        "segment": "Meath",
+        "n": 116,
+        "mean_rent": 1247.9,
+        "mae": 27.14,
+        "rmse": 35.37,
+        "mean_bias": 2.66
+      },
+      {
+        "segment": "Monaghan",
+        "n": 60,
+        "mean_rent": 772.51,
+        "mae": 27.62,
+        "rmse": 36.64,
+        "mean_bias": 4.28
+      },
+      {
+        "segment": "Tipperary",
+        "n": 153,
+        "mean_rent": 790.01,
+        "mae": 27.8,
+        "rmse": 40.68,
+        "mean_bias": 2.39
+      },
+      {
+        "segment": "Offaly",
+        "n": 84,
+        "mean_rent": 874.91,
+        "mae": 27.87,
+        "rmse": 45.35,
+        "mean_bias": 0.7
+      },
+      {
+        "segment": "Roscommon",
+        "n": 61,
+        "mean_rent": 761.56,
+        "mae": 28.2,
+        "rmse": 40.95,
+        "mean_bias": 5.54
+      },
+      {
+        "segment": "Waterford",
+        "n": 114,
+        "mean_rent": 965.59,
+        "mae": 28.26,
+        "rmse": 41.6,
+        "mean_bias": -0.92
+      },
+      {
+        "segment": "Cavan",
+        "n": 67,
+        "mean_rent": 810.34,
+        "mae": 28.37,
+        "rmse": 36.02,
+        "mean_bias": -0.07
+      },
+      {
+        "segment": "Donegal",
+        "n": 77,
+        "mean_rent": 673.32,
+        "mae": 29.26,
+        "rmse": 43.05,
+        "mean_bias": 11.7
+      },
+      {
+        "segment": "Westmeath",
+        "n": 108,
+        "mean_rent": 947.03,
+        "mae": 29.63,
+        "rmse": 39.7,
+        "mean_bias": 2.67
+      },
+      {
+        "segment": "Kerry",
+        "n": 119,
+        "mean_rent": 892.11,
+        "mae": 31.21,
+        "rmse": 42.15,
+        "mean_bias": 4.3
+      },
+      {
+        "segment": "Laois",
+        "n": 68,
+        "mean_rent": 932.11,
+        "mae": 31.48,
+        "rmse": 42.0,
+        "mean_bias": -2.23
+      },
+      {
+        "segment": "Carlow",
+        "n": 84,
+        "mean_rent": 964.67,
+        "mae": 33.31,
+        "rmse": 49.93,
+        "mean_bias": 0.69
+      },
+      {
+        "segment": "Cork",
+        "n": 373,
+        "mean_rent": 1163.15,
+        "mae": 33.87,
+        "rmse": 48.87,
+        "mean_bias": -2.58
+      },
+      {
+        "segment": "Kilkenny",
+        "n": 42,
+        "mean_rent": 902.93,
+        "mae": 35.46,
+        "rmse": 55.27,
+        "mean_bias": 8.66
+      },
+      {
+        "segment": "Kildare",
+        "n": 219,
+        "mean_rent": 1367.07,
+        "mae": 36.65,
+        "rmse": 51.45,
+        "mean_bias": -3.45
+      },
+      {
+        "segment": "Galway",
+        "n": 223,
+        "mean_rent": 1163.4,
+        "mae": 36.77,
+        "rmse": 51.95,
+        "mean_bias": 5.36
+      },
+      {
+        "segment": "Wicklow",
+        "n": 139,
+        "mean_rent": 1368.49,
+        "mae": 40.9,
+        "rmse": 63.2,
+        "mean_bias": 0.26
+      },
+      {
+        "segment": "Limerick",
+        "n": 177,
+        "mean_rent": 1160.72,
+        "mae": 41.55,
+        "rmse": 66.48,
+        "mean_bias": 0.97
+      },
+      {
+        "segment": "Dublin",
+        "n": 1572,
+        "mean_rent": 1779.02,
+        "mae": 49.23,
+        "rmse": 75.68,
+        "mean_bias": 2.23
+      }
+    ],
+    "top_5_accurate_counties": [
+      {
+        "segment": "Wexford",
+        "n": 115,
+        "mean_rent": 878.09,
+        "mae": 18.68,
+        "rmse": 23.7,
+        "mean_bias": -2.54
+      },
+      {
+        "segment": "Mayo",
+        "n": 117,
+        "mean_rent": 787.72,
+        "mae": 21.99,
+        "rmse": 30.87,
+        "mean_bias": 3.9
+      },
+      {
+        "segment": "Leitrim",
+        "n": 39,
+        "mean_rent": 696.28,
+        "mae": 22.79,
+        "rmse": 27.35,
+        "mean_bias": 5.72
+      },
+      {
+        "segment": "Louth",
+        "n": 118,
+        "mean_rent": 1138.13,
+        "mae": 23.1,
+        "rmse": 32.13,
+        "mean_bias": -3.64
+      },
+      {
+        "segment": "Clare",
+        "n": 118,
+        "mean_rent": 811.92,
+        "mae": 23.2,
+        "rmse": 31.75,
+        "mean_bias": 2.12
+      }
+    ],
+    "top_5_highest_error_counties": [
+      {
+        "segment": "Dublin",
+        "n": 1572,
+        "mean_rent": 1779.02,
+        "mae": 49.23,
+        "rmse": 75.68,
+        "mean_bias": 2.23
+      },
+      {
+        "segment": "Limerick",
+        "n": 177,
+        "mean_rent": 1160.72,
+        "mae": 41.55,
+        "rmse": 66.48,
+        "mean_bias": 0.97
+      },
+      {
+        "segment": "Wicklow",
+        "n": 139,
+        "mean_rent": 1368.49,
+        "mae": 40.9,
+        "rmse": 63.2,
+        "mean_bias": 0.26
+      },
+      {
+        "segment": "Galway",
+        "n": 223,
+        "mean_rent": 1163.4,
+        "mae": 36.77,
+        "rmse": 51.95,
+        "mean_bias": 5.36
+      },
+      {
+        "segment": "Kildare",
+        "n": 219,
+        "mean_rent": 1367.07,
+        "mae": 36.65,
+        "rmse": 51.45,
+        "mean_bias": -3.45
+      }
+    ]
+  },
+  "figures": [
+    "reports/figures/01_eda_rent_distribution_and_dublin_gap.png",
+    "reports/figures/02_eda_rent_trend_2020_2025.png",
+    "reports/figures/03_model_comparison_train_vs_test.png",
+    "reports/figures/04_learning_curves.png",
+    "reports/figures/05_residual_and_segmented_error.png",
+    "reports/figures/06_feature_importance.png"
+  ]
+}

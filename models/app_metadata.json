@@ -1,0 +1,6502 @@
+{
+  "dataset_stats": {
+    "rows": 22484,
+    "columns": 15,
+    "overall_mean_rent": 1278.22,
+    "overall_median_rent": 1170.44,
+    "dublin_mean_rent": 1785.62,
+    "non_dublin_mean_rent": 1015.56,
+    "dublin_premium_pct": 75.8,
+    "h1_2020_mean_rent": 1209.0,
+    "h1_2025_mean_rent": 1497.05,
+    "growth_2020_2025_pct": 23.8
+  },
+  "counties": {
+    "Carlow": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Carlow Town",
+        "Tullow"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Cavan": {
+      "province": "Ulster",
+      "is_dublin": 0,
+      "areas": [
+        "Ballyconnell",
+        "Ballyjamesduff",
+        "Belturbet",
+        "Cavan Town",
+        "Virginia"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Clare": {
+      "province": "Munster",
+      "is_dublin": 0,
+      "areas": [
+        "Claremorris",
+        "Ennis",
+        "Killaloe",
+        "Kilrush",
+        "Shannon"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Cork": {
+      "province": "Munster",
+      "is_dublin": 0,
+      "areas": [
+        "Ballincollig",
+        "Ballintemple",
+        "Bandon",
+        "Bantry",
+        "Bishopstown",
+        "Blackpool",
+        "Blackrock",
+        "Blarney",
+        "Carrigaline",
+        "Carrigtwohill",
+        "Charleville",
+        "Clonakilty",
+        "Cobh",
+        "Cork City",
+        "Cork Street",
+        "Douglas",
+        "Dunmanway",
+        "Fermoy",
+        "Glanmire",
+        "Kanturk",
+        "Kinsale",
+        "Macroom",
+        "Mallow",
+        "Midleton",
+        "Mitchelstown",
+        "Passage West",
+        "Rochestown",
+        "Skibbereen",
+        "Wilton",
+        "Youghal"
+      ],
+      "city_areas": [
+        "Cork City",
+        "Cork Street"
+      ],
+      "county_aggregate_is_city": 0
+    },
+    "Donegal": {
+      "province": "Ulster",
+      "is_dublin": 0,
+      "areas": [
+        "Ballybofey",
+        "Buncrana",
+        "Carndonagh",
+        "Letterkenny",
+        "Stranorlar"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Dublin": {
+      "province": "Leinster",
+      "is_dublin": 1,
+      "areas": [
+        "Arbour Hill",
+        "Artane",
+        "Ashtown",
+        "Balbriggan",
+        "Baldoyle",
+        "Balgriffin",
+        "Ballinteer",
+        "Ballsbridge",
+        "Ballycullen",
+        "Ballyfermot",
+        "Ballymun",
+        "Beaumont",
+        "Blackrock",
+        "Blanchardstown",
+        "Booterstown",
+        "Cabinteely",
+        "Cabra",
+        "Carrickmines",
+        "Castleknock",
+        "Chapelizod",
+        "Charlemont Street",
+        "Cherry Orchard",
+        "Christchurch",
+        "Churchtown",
+        "Citywest",
+        "Clondalkin",
+        "Clonee",
+        "Clongriffin",
+        "Clonliffe",
+        "Clonsilla",
+        "Clonskeagh",
+        "Clontarf",
+        "Crumlin",
+        "Dalkey",
+        "Donabate",
+        "Donnybrook",
+        "Drimnagh",
+        "Drumcondra",
+        "Dublin 1",
+        "Dublin 10",
+        "Dublin 11",
+        "Dublin 12",
+        "Dublin 13",
+        "Dublin 14",
+        "Dublin 15",
+        "Dublin 16",
+        "Dublin 17",
+        "Dublin 18",
+        "Dublin 2",
+        "Dublin 20",
+        "Dublin 24",
+        "Dublin 3",
+        "Dublin 4",
+        "Dublin 5",
+        "Dublin 6",
+        "Dublin 6W",
+        "Dublin 7",
+        "Dublin 8",
+        "Dublin 9",
+        "Dun Laoghaire",
+        "Dundrum",
+        "East Wall",
+        "Fairview",
+        "Finglas",
+        "Firhouse",
+        "Foxrock",
+        "Glasnevin",
+        "Glenageary",
+        "Goatstown",
+        "Grand Canal Dock",
+        "Hanover Quay",
+        "Harolds Cross",
+        "Howth",
+        "I.F.S.C.",
+        "Inchicore",
+        "Irishtown",
+        "Islandbridge",
+        "Killester",
+        "Killiney",
+        "Kilmainham",
+        "Kimmage",
+        "Kinsealy",
+        "Knocklyon",
+        "Leopardstown",
+        "Lucan",
+        "Lusk",
+        "Malahide",
+        "Malahide Road",
+        "Marino",
+        "Meakstown",
+        "Merrion",
+        "Milltown",
+        "Monkstown",
+        "Mulhuddart",
+        "Navan Road",
+        "North Circular Road",
+        "North Strand",
+        "Ongar",
+        "Palmerstown",
+        "Parnell Street",
+        "Pearse Street",
+        "Pembroke",
+        "Phibsboro",
+        "Porterstown",
+        "Portmarnock",
+        "Portobello",
+        "Raheny",
+        "Ranelagh",
+        "Rathcoole",
+        "Rathfarnham",
+        "Rathgar",
+        "Rathmines",
+        "Rialto",
+        "Ringsend",
+        "Royal Canal Park",
+        "Rush",
+        "Saggart",
+        "Sandycove",
+        "Sandyford",
+        "Sandymount",
+        "Santry",
+        "Shankill",
+        "Skerries",
+        "Smithfield",
+        "South Circular Road",
+        "Spencer Dock",
+        "Stepaside",
+        "Stillorgan",
+        "Stoneybatter",
+        "Summerhill",
+        "Sutton",
+        "Swords",
+        "Tallaght",
+        "Tara Street",
+        "Temple Bar",
+        "Templeogue",
+        "Terenure",
+        "Townsend Street",
+        "Tyrrelstown",
+        "Walkinstown",
+        "Whitehall"
+      ],
+      "city_areas": [
+        "Arbour Hill",
+        "Artane",
+        "Ashtown",
+        "Balbriggan",
+        "Baldoyle",
+        "Balgriffin",
+        "Ballinteer",
+        "Ballsbridge",
+        "Ballycullen",
+        "Ballyfermot",
+        "Ballymun",
+        "Beaumont",
+        "Blackrock",
+        "Blanchardstown",
+        "Booterstown",
+        "Cabinteely",
+        "Cabra",
+        "Carrickmines",
+        "Castleknock",
+        "Chapelizod",
+        "Charlemont Street",
+        "Cherry Orchard",
+        "Christchurch",
+        "Churchtown",
+        "Citywest",
+        "Clondalkin",
+        "Clonee",
+        "Clongriffin",
+        "Clonliffe",
+        "Clonsilla",
+        "Clonskeagh",
+        "Clontarf",
+        "Crumlin",
+        "Dalkey",
+        "Donabate",
+        "Donnybrook",
+        "Drimnagh",
+        "Drumcondra",
+        "Dublin 1",
+        "Dublin 10",
+        "Dublin 11",
+        "Dublin 12",
+        "Dublin 13",
+        "Dublin 14",
+        "Dublin 15",
+        "Dublin 16",
+        "Dublin 17",
+        "Dublin 18",
+        "Dublin 2",
+        "Dublin 20",
+        "Dublin 24",
+        "Dublin 3",
+        "Dublin 4",
+        "Dublin 5",
+        "Dublin 6",
+        "Dublin 6W",
+        "Dublin 7",
+        "Dublin 8",
+        "Dublin 9",
+        "Dun Laoghaire",
+        "Dundrum",
+        "East Wall",
+        "Fairview",
+        "Finglas",
+        "Firhouse",
+        "Foxrock",
+        "Glasnevin",
+        "Glenageary",
+        "Goatstown",
+        "Grand Canal Dock",
+        "Hanover Quay",
+        "Harolds Cross",
+        "Howth",
+        "I.F.S.C.",
+        "Inchicore",
+        "Irishtown",
+        "Islandbridge",
+        "Killester",
+        "Killiney",
+        "Kilmainham",
+        "Kimmage",
+        "Kinsealy",
+        "Knocklyon",
+        "Leopardstown",
+        "Lucan",
+        "Lusk",
+        "Malahide",
+        "Malahide Road",
+        "Marino",
+        "Meakstown",
+        "Merrion",
+        "Milltown",
+        "Monkstown",
+        "Mulhuddart",
+        "Navan Road",
+        "North Circular Road",
+        "North Strand",
+        "Ongar",
+        "Palmerstown",
+        "Parnell Street",
+        "Pearse Street",
+        "Pembroke",
+        "Phibsboro",
+        "Porterstown",
+        "Portmarnock",
+        "Portobello",
+        "Raheny",
+        "Ranelagh",
+        "Rathcoole",
+        "Rathfarnham",
+        "Rathgar",
+        "Rathmines",
+        "Rialto",
+        "Ringsend",
+        "Royal Canal Park",
+        "Rush",
+        "Saggart",
+        "Sandycove",
+        "Sandyford",
+        "Sandymount",
+        "Santry",
+        "Shankill",
+        "Skerries",
+        "Smithfield",
+        "South Circular Road",
+        "Spencer Dock",
+        "Stepaside",
+        "Stillorgan",
+        "Stoneybatter",
+        "Summerhill",
+        "Sutton",
+        "Swords",
+        "Tallaght",
+        "Tara Street",
+        "Temple Bar",
+        "Templeogue",
+        "Terenure",
+        "Townsend Street",
+        "Tyrrelstown",
+        "Walkinstown",
+        "Whitehall"
+      ],
+      "county_aggregate_is_city": 1
+    },
+    "Galway": {
+      "province": "Connacht",
+      "is_dublin": 0,
+      "areas": [
+        "Athenry",
+        "Ballinasloe",
+        "Ballybane",
+        "Ballybrit",
+        "Barna",
+        "Bohermore",
+        "Clifden",
+        "Doughiska",
+        "Galway City",
+        "Gort",
+        "Headford",
+        "Knocknacarra",
+        "Loughrea",
+        "Moycullen",
+        "Newcastle",
+        "Oranmore",
+        "Portumna",
+        "Rahoon",
+        "Salthill",
+        "Tuam"
+      ],
+      "city_areas": [
+        "Galway City"
+      ],
+      "county_aggregate_is_city": 0
+    },
+    "Kerry": {
+      "province": "Munster",
+      "is_dublin": 0,
+      "areas": [
+        "Castleisland",
+        "Kenmare",
+        "Killarney",
+        "Killorglin",
+        "Listowel",
+        "Tralee"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Kildare": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Athy",
+        "Celbridge",
+        "Clane",
+        "Kilcock",
+        "Kilcullen",
+        "Kildare Town",
+        "Kill",
+        "Leixlip",
+        "Maynooth",
+        "Monasterevin",
+        "Naas",
+        "Newbridge",
+        "Rathangan",
+        "Sallins"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Kilkenny": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Kilkenny City"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Laois": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Mountmellick",
+        "Portarlington",
+        "Portlaoise"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Leitrim": {
+      "province": "Connacht",
+      "is_dublin": 0,
+      "areas": [
+        "Carrick-On-Shannon"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Limerick": {
+      "province": "Munster",
+      "is_dublin": 0,
+      "areas": [
+        "Abbeyfeale",
+        "Annacotty",
+        "Castleconnell",
+        "Castletroy",
+        "Corbally",
+        "Dock Road",
+        "Dooradoyle",
+        "Kilmallock",
+        "Limerick City",
+        "Newcastle West",
+        "Raheen"
+      ],
+      "city_areas": [
+        "Limerick City"
+      ],
+      "county_aggregate_is_city": 0
+    },
+    "Longford": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Ballymahon",
+        "Edgeworthstown",
+        "Longford Town"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Louth": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Ardee",
+        "Drogheda",
+        "Dundalk"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Mayo": {
+      "province": "Connacht",
+      "is_dublin": 0,
+      "areas": [
+        "Ballina",
+        "Ballinrobe",
+        "Ballyhaunis",
+        "Castlebar",
+        "Westport"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Meath": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Ashbourne",
+        "Athboy",
+        "Bettystown",
+        "Clonee",
+        "Drogheda",
+        "Duleek",
+        "Dunboyne",
+        "Dunshaughlin",
+        "Kells",
+        "Navan",
+        "Ratoath",
+        "Trim"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Monaghan": {
+      "province": "Ulster",
+      "is_dublin": 0,
+      "areas": [
+        "Carrickmacross",
+        "Castleblayney",
+        "Monaghan Town"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Offaly": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Birr",
+        "Clara",
+        "Edenderry",
+        "Tullamore"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Roscommon": {
+      "province": "Connacht",
+      "is_dublin": 0,
+      "areas": [
+        "Athlone",
+        "Ballaghaderreen",
+        "Boyle",
+        "Castlerea",
+        "Roscommon Town"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Sligo": {
+      "province": "Connacht",
+      "is_dublin": 0,
+      "areas": [
+        "Ballinode",
+        "Ballisodare",
+        "Collooney",
+        "Sligo Town",
+        "Tubbercurry"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Tipperary": {
+      "province": "Munster",
+      "is_dublin": 0,
+      "areas": [
+        "Ballina",
+        "Cahir",
+        "Carrick-On-Suir",
+        "Cashel",
+        "Clonmel",
+        "Nenagh",
+        "Roscrea",
+        "Thurles",
+        "Tipperary Town"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Waterford": {
+      "province": "Munster",
+      "is_dublin": 0,
+      "areas": [
+        "Canada Street",
+        "Castle Place",
+        "Dungarvan",
+        "Dunmore Road",
+        "Ferrybank",
+        "Inner Ring Road",
+        "Johns Hill",
+        "Mary Street",
+        "Penrose Lane",
+        "Poleberry",
+        "Templars Hall",
+        "Tramore",
+        "Waterford City"
+      ],
+      "city_areas": [
+        "Waterford City"
+      ],
+      "county_aggregate_is_city": 0
+    },
+    "Westmeath": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Athlone",
+        "Kilbeggan",
+        "Kinnegad",
+        "Moate",
+        "Mullingar"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Wexford": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Bunclody",
+        "Clonard",
+        "Enniscorthy",
+        "Gorey",
+        "New Ross"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    },
+    "Wicklow": {
+      "province": "Leinster",
+      "is_dublin": 0,
+      "areas": [
+        "Arklow",
+        "Baltinglass",
+        "Blessington",
+        "Bray",
+        "Delgany",
+        "Greystones",
+        "Rathnew",
+        "Wicklow Town"
+      ],
+      "city_areas": [],
+      "county_aggregate_is_city": 0
+    }
+  },
+  "county_list": [
+    "Carlow",
+    "Cavan",
+    "Clare",
+    "Cork",
+    "Donegal",
+    "Dublin",
+    "Galway",
+    "Kerry",
+    "Kildare",
+    "Kilkenny",
+    "Laois",
+    "Leitrim",
+    "Limerick",
+    "Longford",
+    "Louth",
+    "Mayo",
+    "Meath",
+    "Monaghan",
+    "Offaly",
+    "Roscommon",
+    "Sligo",
+    "Tipperary",
+    "Waterford",
+    "Westmeath",
+    "Wexford",
+    "Wicklow"
+  ],
+  "property_types": [
+    "Apartment",
+    "Detached house",
+    "Other flats",
+    "Semi detached house",
+    "Terrace house"
+  ],
+  "bedrooms_options": [
+    "One bed",
+    "1 to 2 bed",
+    "1 to 3 bed",
+    "Two bed",
+    "Three bed",
+    "Four plus bed"
+  ],
+  "bedrooms_to_num": {
+    "One bed": 1.0,
+    "Two bed": 2.0,
+    "Three bed": 3.0,
+    "1 to 2 bed": 1.5,
+    "1 to 3 bed": 2.0,
+    "Four plus bed": 4.0
+  },
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "halves": [
+    1,
+    2
+  ],
+  "commuter_counties": [
+    "Wicklow",
+    "Kildare",
+    "Meath",
+    "Louth"
+  ],
+  "historical_half_year_overall": [
+    {
+      "time_period": 1,
+      "half_year": "2020H1",
+      "year": 2020,
+      "half": 1,
+      "mean_rent": 1209.0,
+      "median_rent": 1112.64,
+      "dublin_mean": 1703.98,
+      "non_dublin_mean": 885.45
+    },
+    {
+      "time_period": 2,
+      "half_year": "2020H2",
+      "year": 2020,
+      "half": 2,
+      "mean_rent": 1230.34,
+      "median_rent": 1124.63,
+      "dublin_mean": 1723.2,
+      "non_dublin_mean": 899.35
+    },
+    {
+      "time_period": 3,
+      "half_year": "2021H1",
+      "year": 2021,
+      "half": 1,
+      "mean_rent": 1251.38,
+      "median_rent": 1152.82,
+      "dublin_mean": 1727.55,
+      "non_dublin_mean": 918.31
+    },
+    {
+      "time_period": 4,
+      "half_year": "2021H2",
+      "year": 2021,
+      "half": 2,
+      "mean_rent": 1212.0,
+      "median_rent": 1094.43,
+      "dublin_mean": 1727.17,
+      "non_dublin_mean": 942.69
+    },
+    {
+      "time_period": 5,
+      "half_year": "2022H1",
+      "year": 2022,
+      "half": 1,
+      "mean_rent": 1220.01,
+      "median_rent": 1101.99,
+      "dublin_mean": 1757.84,
+      "non_dublin_mean": 977.02
+    },
+    {
+      "time_period": 6,
+      "half_year": "2022H2",
+      "year": 2022,
+      "half": 2,
+      "mean_rent": 1246.78,
+      "median_rent": 1122.82,
+      "dublin_mean": 1796.32,
+      "non_dublin_mean": 1011.63
+    },
+    {
+      "time_period": 7,
+      "half_year": "2023H1",
+      "year": 2023,
+      "half": 1,
+      "mean_rent": 1270.75,
+      "median_rent": 1146.64,
+      "dublin_mean": 1820.85,
+      "non_dublin_mean": 1040.25
+    },
+    {
+      "time_period": 8,
+      "half_year": "2023H2",
+      "year": 2023,
+      "half": 2,
+      "mean_rent": 1319.5,
+      "median_rent": 1190.12,
+      "dublin_mean": 1877.27,
+      "non_dublin_mean": 1094.43
+    },
+    {
+      "time_period": 9,
+      "half_year": "2024H1",
+      "year": 2024,
+      "half": 1,
+      "mean_rent": 1378.82,
+      "median_rent": 1265.66,
+      "dublin_mean": 1898.85,
+      "non_dublin_mean": 1156.54
+    },
+    {
+      "time_period": 10,
+      "half_year": "2024H2",
+      "year": 2024,
+      "half": 2,
+      "mean_rent": 1430.26,
+      "median_rent": 1311.98,
+      "dublin_mean": 1947.25,
+      "non_dublin_mean": 1209.15
+    },
+    {
+      "time_period": 11,
+      "half_year": "2025H1",
+      "year": 2025,
+      "half": 1,
+      "mean_rent": 1497.05,
+      "median_rent": 1401.07,
+      "dublin_mean": 1993.8,
+      "non_dublin_mean": 1276.28
+    }
+  ],
+  "historical_county_latest": {
+    "Carlow": {
+      "overall_mean": 956.29,
+      "overall_median": 911.58,
+      "start_half_year": "2020H1",
+      "start_mean": 791.52,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1192.2,
+      "growth_pct": 50.6,
+      "n_rows": 380
+    },
+    "Cavan": {
+      "overall_mean": 781.92,
+      "overall_median": 757.5,
+      "start_half_year": "2020H1",
+      "start_mean": 627.78,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1092.99,
+      "growth_pct": 74.1,
+      "n_rows": 341
+    },
+    "Clare": {
+      "overall_mean": 824.93,
+      "overall_median": 818.74,
+      "start_half_year": "2020H1",
+      "start_mean": 698.59,
+      "latest_half_year": "2025H1",
+      "latest_mean": 992.65,
+      "growth_pct": 42.1,
+      "n_rows": 529
+    },
+    "Cork": {
+      "overall_mean": 1144.07,
+      "overall_median": 1099.99,
+      "start_half_year": "2020H1",
+      "start_mean": 1020.76,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1440.14,
+      "growth_pct": 41.1,
+      "n_rows": 1833
+    },
+    "Donegal": {
+      "overall_mean": 700.73,
+      "overall_median": 666.06,
+      "start_half_year": "2020H1",
+      "start_mean": 560.17,
+      "latest_half_year": "2025H1",
+      "latest_mean": 935.88,
+      "growth_pct": 67.1,
+      "n_rows": 429
+    },
+    "Dublin": {
+      "overall_mean": 1785.62,
+      "overall_median": 1732.19,
+      "start_half_year": "2020H1",
+      "start_mean": 1703.98,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1993.8,
+      "growth_pct": 17.0,
+      "n_rows": 7669
+    },
+    "Galway": {
+      "overall_mean": 1145.02,
+      "overall_median": 1091.6,
+      "start_half_year": "2020H1",
+      "start_mean": 1012.39,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1505.53,
+      "growth_pct": 48.7,
+      "n_rows": 1066
+    },
+    "Kerry": {
+      "overall_mean": 890.11,
+      "overall_median": 868.87,
+      "start_half_year": "2020H1",
+      "start_mean": 740.64,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1158.41,
+      "growth_pct": 56.4,
+      "n_rows": 649
+    },
+    "Kildare": {
+      "overall_mean": 1355.05,
+      "overall_median": 1314.7,
+      "start_half_year": "2020H1",
+      "start_mean": 1230.98,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1576.81,
+      "growth_pct": 28.1,
+      "n_rows": 1070
+    },
+    "Kilkenny": {
+      "overall_mean": 914.76,
+      "overall_median": 898.03,
+      "start_half_year": "2020H1",
+      "start_mean": 838.08,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1149.28,
+      "growth_pct": 37.1,
+      "n_rows": 195
+    },
+    "Laois": {
+      "overall_mean": 931.84,
+      "overall_median": 924.75,
+      "start_half_year": "2020H1",
+      "start_mean": 839.62,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1202.69,
+      "growth_pct": 43.2,
+      "n_rows": 406
+    },
+    "Leitrim": {
+      "overall_mean": 713.69,
+      "overall_median": 685.38,
+      "start_half_year": "2020H1",
+      "start_mean": 563.11,
+      "latest_half_year": "2025H1",
+      "latest_mean": 992.45,
+      "growth_pct": 76.2,
+      "n_rows": 176
+    },
+    "Limerick": {
+      "overall_mean": 1141.16,
+      "overall_median": 1102.17,
+      "start_half_year": "2020H1",
+      "start_mean": 966.74,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1477.93,
+      "growth_pct": 52.9,
+      "n_rows": 822
+    },
+    "Longford": {
+      "overall_mean": 782.61,
+      "overall_median": 745.46,
+      "start_half_year": "2020H1",
+      "start_mean": 639.03,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1076.24,
+      "growth_pct": 68.4,
+      "n_rows": 308
+    },
+    "Louth": {
+      "overall_mean": 1148.67,
+      "overall_median": 1129.83,
+      "start_half_year": "2020H1",
+      "start_mean": 1032.94,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1359.16,
+      "growth_pct": 31.6,
+      "n_rows": 605
+    },
+    "Mayo": {
+      "overall_mean": 807.7,
+      "overall_median": 780.14,
+      "start_half_year": "2020H1",
+      "start_mean": 670.73,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1070.93,
+      "growth_pct": 59.7,
+      "n_rows": 609
+    },
+    "Meath": {
+      "overall_mean": 1256.31,
+      "overall_median": 1266.28,
+      "start_half_year": "2020H1",
+      "start_mean": 1136.77,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1479.96,
+      "growth_pct": 30.2,
+      "n_rows": 739
+    },
+    "Monaghan": {
+      "overall_mean": 760.05,
+      "overall_median": 742.84,
+      "start_half_year": "2020H1",
+      "start_mean": 650.07,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1002.83,
+      "growth_pct": 54.3,
+      "n_rows": 366
+    },
+    "Offaly": {
+      "overall_mean": 875.91,
+      "overall_median": 869.95,
+      "start_half_year": "2020H1",
+      "start_mean": 760.13,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1162.01,
+      "growth_pct": 52.9,
+      "n_rows": 433
+    },
+    "Roscommon": {
+      "overall_mean": 788.75,
+      "overall_median": 742.61,
+      "start_half_year": "2020H1",
+      "start_mean": 623.11,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1017.01,
+      "growth_pct": 63.2,
+      "n_rows": 325
+    },
+    "Sligo": {
+      "overall_mean": 871.56,
+      "overall_median": 843.41,
+      "start_half_year": "2020H1",
+      "start_mean": 710.22,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1098.03,
+      "growth_pct": 54.6,
+      "n_rows": 383
+    },
+    "Tipperary": {
+      "overall_mean": 795.24,
+      "overall_median": 770.22,
+      "start_half_year": "2020H1",
+      "start_mean": 680.8,
+      "latest_half_year": "2025H1",
+      "latest_mean": 998.94,
+      "growth_pct": 46.7,
+      "n_rows": 740
+    },
+    "Waterford": {
+      "overall_mean": 940.12,
+      "overall_median": 897.83,
+      "start_half_year": "2020H1",
+      "start_mean": 794.75,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1150.57,
+      "growth_pct": 44.8,
+      "n_rows": 580
+    },
+    "Westmeath": {
+      "overall_mean": 940.65,
+      "overall_median": 918.76,
+      "start_half_year": "2020H1",
+      "start_mean": 798.18,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1224.08,
+      "growth_pct": 53.4,
+      "n_rows": 534
+    },
+    "Wexford": {
+      "overall_mean": 877.41,
+      "overall_median": 858.77,
+      "start_half_year": "2020H1",
+      "start_mean": 745.46,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1121.96,
+      "growth_pct": 50.5,
+      "n_rows": 593
+    },
+    "Wicklow": {
+      "overall_mean": 1353.18,
+      "overall_median": 1329.34,
+      "start_half_year": "2020H1",
+      "start_mean": 1205.68,
+      "latest_half_year": "2025H1",
+      "latest_mean": 1601.63,
+      "growth_pct": 32.8,
+      "n_rows": 704
+    }
+  },
+  "historical_county_series": {
+    "Carlow": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 791.52,
+        "median_rent": 792.46
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 825.5,
+        "median_rent": 815.25
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 838.1,
+        "median_rent": 834.04
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 905.17,
+        "median_rent": 879.21
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 906.97,
+        "median_rent": 897.14
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1018.13,
+        "median_rent": 931.16
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 982.66,
+        "median_rent": 936.35
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1068.98,
+        "median_rent": 996.93
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1076.35,
+        "median_rent": 1057.96
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1181.82,
+        "median_rent": 1115.58
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1192.2,
+        "median_rent": 1151.3
+      }
+    ],
+    "Cavan": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 627.78,
+        "median_rent": 613.06
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 637.74,
+        "median_rent": 641.02
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 651.33,
+        "median_rent": 646.47
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 670.62,
+        "median_rent": 655.51
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 725.17,
+        "median_rent": 714.64
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 768.26,
+        "median_rent": 754.54
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 828.04,
+        "median_rent": 802.26
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 874.7,
+        "median_rent": 871.89
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 940.68,
+        "median_rent": 941.1
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 975.58,
+        "median_rent": 1002.48
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1092.99,
+        "median_rent": 1108.62
+      }
+    ],
+    "Clare": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 698.59,
+        "median_rent": 707.83
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 707.83,
+        "median_rent": 727.23
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 732.3,
+        "median_rent": 743.76
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 753.01,
+        "median_rent": 767.91
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 791.25,
+        "median_rent": 791.44
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 820.45,
+        "median_rent": 818.74
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 861.08,
+        "median_rent": 869.85
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 922.23,
+        "median_rent": 929.2
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 948.07,
+        "median_rent": 971.21
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 998.11,
+        "median_rent": 1013.46
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 992.65,
+        "median_rent": 1034.54
+      }
+    ],
+    "Cork": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1020.76,
+        "median_rent": 996.59
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1036.4,
+        "median_rent": 1016.52
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1055.69,
+        "median_rent": 1021.43
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1079.46,
+        "median_rent": 1043.8
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1117.95,
+        "median_rent": 1098.77
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1144.99,
+        "median_rent": 1110.45
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1170.81,
+        "median_rent": 1116.29
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1231.19,
+        "median_rent": 1155.37
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1288.19,
+        "median_rent": 1272.77
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1343.03,
+        "median_rent": 1313.94
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1440.14,
+        "median_rent": 1441.01
+      }
+    ],
+    "Donegal": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 560.17,
+        "median_rent": 543.04
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 565.59,
+        "median_rent": 552.68
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 581.85,
+        "median_rent": 575.23
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 607.3,
+        "median_rent": 591.11
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 657.91,
+        "median_rent": 657.31
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 686.11,
+        "median_rent": 673.61
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 728.96,
+        "median_rent": 712.96
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 768.99,
+        "median_rent": 762.75
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 839.06,
+        "median_rent": 826.34
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 888.47,
+        "median_rent": 868.05
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 935.88,
+        "median_rent": 920.64
+      }
+    ],
+    "Dublin": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1703.98,
+        "median_rent": 1637.93
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1723.2,
+        "median_rent": 1653.73
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1727.55,
+        "median_rent": 1667.3
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1727.17,
+        "median_rent": 1674.93
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1757.84,
+        "median_rent": 1706.94
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1796.32,
+        "median_rent": 1741.29
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1820.85,
+        "median_rent": 1785.55
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1877.27,
+        "median_rent": 1838.01
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1898.85,
+        "median_rent": 1874.28
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1947.25,
+        "median_rent": 1919.85
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1993.8,
+        "median_rent": 1970.97
+      }
+    ],
+    "Galway": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1012.39,
+        "median_rent": 1015.07
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1019.85,
+        "median_rent": 1023.49
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1041.75,
+        "median_rent": 1035.3
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1056.41,
+        "median_rent": 1049.26
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1084.06,
+        "median_rent": 1045.15
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1111.39,
+        "median_rent": 1047.78
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1170.64,
+        "median_rent": 1124.57
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1235.31,
+        "median_rent": 1174.97
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1332.72,
+        "median_rent": 1288.15
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1396.29,
+        "median_rent": 1356.14
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1505.53,
+        "median_rent": 1489.34
+      }
+    ],
+    "Kerry": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 740.64,
+        "median_rent": 734.9
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 760.86,
+        "median_rent": 751.0
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 775.26,
+        "median_rent": 784.23
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 803.51,
+        "median_rent": 807.03
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 845.63,
+        "median_rent": 844.72
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 896.37,
+        "median_rent": 875.42
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 928.52,
+        "median_rent": 929.93
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 977.09,
+        "median_rent": 979.93
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1042.26,
+        "median_rent": 1047.35
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1104.29,
+        "median_rent": 1101.32
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1158.41,
+        "median_rent": 1170.32
+      }
+    ],
+    "Kildare": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1230.98,
+        "median_rent": 1194.61
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1252.44,
+        "median_rent": 1220.87
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1264.47,
+        "median_rent": 1239.83
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1295.59,
+        "median_rent": 1272.63
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1310.14,
+        "median_rent": 1279.09
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1358.61,
+        "median_rent": 1322.63
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1364.49,
+        "median_rent": 1317.39
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1419.41,
+        "median_rent": 1371.18
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1491.29,
+        "median_rent": 1436.12
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1537.39,
+        "median_rent": 1500.28
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1576.81,
+        "median_rent": 1554.39
+      }
+    ],
+    "Kilkenny": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 838.08,
+        "median_rent": 838.64
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 859.81,
+        "median_rent": 861.45
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 848.01,
+        "median_rent": 833.35
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 859.39,
+        "median_rent": 841.61
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 878.34,
+        "median_rent": 859.99
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 864.15,
+        "median_rent": 831.2
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 926.25,
+        "median_rent": 898.09
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 980.18,
+        "median_rent": 933.02
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1042.36,
+        "median_rent": 1025.28
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1089.46,
+        "median_rent": 1082.22
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1149.28,
+        "median_rent": 1112.13
+      }
+    ],
+    "Laois": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 839.62,
+        "median_rent": 836.65
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 840.11,
+        "median_rent": 841.78
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 858.62,
+        "median_rent": 866.56
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 878.89,
+        "median_rent": 888.63
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 905.59,
+        "median_rent": 924.93
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 919.26,
+        "median_rent": 928.11
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 937.23,
+        "median_rent": 941.82
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 977.64,
+        "median_rent": 1009.65
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1045.95,
+        "median_rent": 1053.36
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1099.51,
+        "median_rent": 1128.3
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1202.69,
+        "median_rent": 1219.69
+      }
+    ],
+    "Leitrim": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 563.11,
+        "median_rent": 561.78
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 575.35,
+        "median_rent": 566.82
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 610.58,
+        "median_rent": 596.19
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 628.28,
+        "median_rent": 625.95
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 668.62,
+        "median_rent": 672.98
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 706.33,
+        "median_rent": 717.72
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 740.03,
+        "median_rent": 748.39
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 773.82,
+        "median_rent": 785.62
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 868.35,
+        "median_rent": 859.42
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 929.72,
+        "median_rent": 915.04
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 992.45,
+        "median_rent": 979.96
+      }
+    ],
+    "Limerick": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 966.74,
+        "median_rent": 995.28
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 982.14,
+        "median_rent": 998.1
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 997.2,
+        "median_rent": 1021.34
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1035.09,
+        "median_rent": 1039.58
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1073.3,
+        "median_rent": 1075.76
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1133.05,
+        "median_rent": 1113.74
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1152.69,
+        "median_rent": 1163.74
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1250.03,
+        "median_rent": 1207.47
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1288.29,
+        "median_rent": 1282.32
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1381.44,
+        "median_rent": 1372.78
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1477.93,
+        "median_rent": 1484.65
+      }
+    ],
+    "Longford": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 639.03,
+        "median_rent": 633.21
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 644.03,
+        "median_rent": 643.68
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 674.51,
+        "median_rent": 670.6
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 698.0,
+        "median_rent": 698.97
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 732.29,
+        "median_rent": 726.96
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 775.6,
+        "median_rent": 768.03
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 813.89,
+        "median_rent": 804.11
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 865.15,
+        "median_rent": 852.67
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 947.2,
+        "median_rent": 967.25
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1017.18,
+        "median_rent": 1026.6
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1076.24,
+        "median_rent": 1089.46
+      }
+    ],
+    "Louth": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1032.94,
+        "median_rent": 1019.01
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1050.56,
+        "median_rent": 1030.6
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1069.06,
+        "median_rent": 1054.97
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1084.01,
+        "median_rent": 1064.24
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1119.71,
+        "median_rent": 1129.17
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1140.59,
+        "median_rent": 1138.76
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1166.01,
+        "median_rent": 1170.55
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1201.0,
+        "median_rent": 1217.09
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1257.03,
+        "median_rent": 1258.29
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1295.98,
+        "median_rent": 1279.28
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1359.16,
+        "median_rent": 1334.89
+      }
+    ],
+    "Mayo": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 670.73,
+        "median_rent": 662.84
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 678.67,
+        "median_rent": 671.83
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 700.12,
+        "median_rent": 699.97
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 717.4,
+        "median_rent": 715.72
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 765.95,
+        "median_rent": 772.0
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 805.86,
+        "median_rent": 806.72
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 847.23,
+        "median_rent": 828.69
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 900.49,
+        "median_rent": 887.41
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 957.05,
+        "median_rent": 942.82
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1004.97,
+        "median_rent": 994.11
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1070.93,
+        "median_rent": 1059.16
+      }
+    ],
+    "Meath": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1136.77,
+        "median_rent": 1154.72
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1155.12,
+        "median_rent": 1173.01
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1179.45,
+        "median_rent": 1201.08
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1198.17,
+        "median_rent": 1202.05
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1218.92,
+        "median_rent": 1223.28
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1243.34,
+        "median_rent": 1271.03
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1292.91,
+        "median_rent": 1341.67
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1335.85,
+        "median_rent": 1365.91
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1371.51,
+        "median_rent": 1385.07
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1395.39,
+        "median_rent": 1423.28
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1479.96,
+        "median_rent": 1494.45
+      }
+    ],
+    "Monaghan": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 650.07,
+        "median_rent": 656.83
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 657.47,
+        "median_rent": 668.94
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 667.59,
+        "median_rent": 662.49
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 677.14,
+        "median_rent": 681.74
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 718.51,
+        "median_rent": 711.45
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 765.94,
+        "median_rent": 746.22
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 796.4,
+        "median_rent": 778.64
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 839.0,
+        "median_rent": 824.96
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 886.45,
+        "median_rent": 855.65
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 910.0,
+        "median_rent": 901.89
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1002.83,
+        "median_rent": 960.99
+      }
+    ],
+    "Offaly": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 760.13,
+        "median_rent": 756.38
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 768.41,
+        "median_rent": 771.53
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 783.89,
+        "median_rent": 769.45
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 808.34,
+        "median_rent": 796.84
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 862.01,
+        "median_rent": 852.37
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 898.11,
+        "median_rent": 887.79
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 910.69,
+        "median_rent": 902.28
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 954.63,
+        "median_rent": 967.66
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1032.35,
+        "median_rent": 1043.38
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1064.3,
+        "median_rent": 1091.67
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1162.01,
+        "median_rent": 1120.85
+      }
+    ],
+    "Roscommon": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 623.11,
+        "median_rent": 599.54
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 662.25,
+        "median_rent": 646.0
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 677.98,
+        "median_rent": 658.95
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 724.91,
+        "median_rent": 692.09
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 768.95,
+        "median_rent": 722.25
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 779.27,
+        "median_rent": 739.87
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 822.86,
+        "median_rent": 802.74
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 888.74,
+        "median_rent": 870.12
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 954.66,
+        "median_rent": 940.45
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1045.08,
+        "median_rent": 970.54
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1017.01,
+        "median_rent": 1022.33
+      }
+    ],
+    "Sligo": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 710.22,
+        "median_rent": 720.43
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 749.09,
+        "median_rent": 736.52
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 749.59,
+        "median_rent": 758.27
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 780.97,
+        "median_rent": 776.43
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 817.62,
+        "median_rent": 828.89
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 883.86,
+        "median_rent": 853.77
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 902.54,
+        "median_rent": 914.91
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 967.77,
+        "median_rent": 974.22
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 998.94,
+        "median_rent": 1010.05
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1053.04,
+        "median_rent": 1050.67
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1098.03,
+        "median_rent": 1120.55
+      }
+    ],
+    "Tipperary": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 680.8,
+        "median_rent": 664.06
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 694.21,
+        "median_rent": 675.84
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 700.02,
+        "median_rent": 694.32
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 714.98,
+        "median_rent": 713.8
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 762.78,
+        "median_rent": 761.94
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 795.18,
+        "median_rent": 782.83
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 836.3,
+        "median_rent": 838.17
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 855.91,
+        "median_rent": 841.54
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 908.54,
+        "median_rent": 888.98
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 955.08,
+        "median_rent": 950.23
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 998.94,
+        "median_rent": 997.83
+      }
+    ],
+    "Waterford": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 794.75,
+        "median_rent": 780.51
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 812.16,
+        "median_rent": 778.78
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 839.5,
+        "median_rent": 806.48
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 902.97,
+        "median_rent": 856.18
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 862.26,
+        "median_rent": 862.82
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1002.38,
+        "median_rent": 930.52
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 982.9,
+        "median_rent": 953.27
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1095.02,
+        "median_rent": 998.85
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1047.51,
+        "median_rent": 1010.72
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1147.93,
+        "median_rent": 1098.83
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1150.57,
+        "median_rent": 1130.45
+      }
+    ],
+    "Westmeath": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 798.18,
+        "median_rent": 816.99
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 821.08,
+        "median_rent": 842.58
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 840.43,
+        "median_rent": 851.64
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 871.75,
+        "median_rent": 881.2
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 897.56,
+        "median_rent": 901.57
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 940.73,
+        "median_rent": 940.01
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 963.39,
+        "median_rent": 964.43
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1028.14,
+        "median_rent": 1045.08
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1104.52,
+        "median_rent": 1130.95
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1126.09,
+        "median_rent": 1131.67
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1224.08,
+        "median_rent": 1233.27
+      }
+    ],
+    "Wexford": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 745.46,
+        "median_rent": 729.49
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 761.07,
+        "median_rent": 738.16
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 769.49,
+        "median_rent": 743.0
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 785.59,
+        "median_rent": 760.38
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 827.48,
+        "median_rent": 794.25
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 867.05,
+        "median_rent": 860.85
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 910.96,
+        "median_rent": 882.48
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 967.83,
+        "median_rent": 938.56
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1033.34,
+        "median_rent": 1004.68
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1078.12,
+        "median_rent": 1049.18
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1121.96,
+        "median_rent": 1101.93
+      }
+    ],
+    "Wicklow": [
+      {
+        "time_period": 1,
+        "half_year": "2020H1",
+        "mean_rent": 1205.68,
+        "median_rent": 1206.45
+      },
+      {
+        "time_period": 2,
+        "half_year": "2020H2",
+        "mean_rent": 1241.2,
+        "median_rent": 1233.04
+      },
+      {
+        "time_period": 3,
+        "half_year": "2021H1",
+        "mean_rent": 1259.12,
+        "median_rent": 1254.59
+      },
+      {
+        "time_period": 4,
+        "half_year": "2021H2",
+        "mean_rent": 1279.12,
+        "median_rent": 1274.88
+      },
+      {
+        "time_period": 5,
+        "half_year": "2022H1",
+        "mean_rent": 1330.95,
+        "median_rent": 1318.83
+      },
+      {
+        "time_period": 6,
+        "half_year": "2022H2",
+        "mean_rent": 1327.46,
+        "median_rent": 1315.95
+      },
+      {
+        "time_period": 7,
+        "half_year": "2023H1",
+        "mean_rent": 1374.64,
+        "median_rent": 1370.93
+      },
+      {
+        "time_period": 8,
+        "half_year": "2023H2",
+        "mean_rent": 1404.26,
+        "median_rent": 1373.45
+      },
+      {
+        "time_period": 9,
+        "half_year": "2024H1",
+        "mean_rent": 1498.37,
+        "median_rent": 1507.98
+      },
+      {
+        "time_period": 10,
+        "half_year": "2024H2",
+        "mean_rent": 1562.56,
+        "median_rent": 1540.5
+      },
+      {
+        "time_period": 11,
+        "half_year": "2025H1",
+        "mean_rent": 1601.63,
+        "median_rent": 1581.32
+      }
+    ]
+  },
+  "historical_segment_benchmarks": {
+    "Carlow|Apartment|1 to 2 bed": {
+      "mean_rent": 881.28,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1044.61,
+      "count": 25
+    },
+    "Carlow|Apartment|1 to 3 bed": {
+      "mean_rent": 906.08,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1064.69,
+      "count": 28
+    },
+    "Carlow|Apartment|Four plus bed": {
+      "mean_rent": 1356.69,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 1388.76,
+      "count": 4
+    },
+    "Carlow|Apartment|One bed": {
+      "mean_rent": 828.03,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1004.89,
+      "count": 21
+    },
+    "Carlow|Apartment|Three bed": {
+      "mean_rent": 986.04,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1283.68,
+      "count": 17
+    },
+    "Carlow|Apartment|Two bed": {
+      "mean_rent": 903.44,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1054.52,
+      "count": 24
+    },
+    "Carlow|Detached house|1 to 2 bed": {
+      "mean_rent": 683.71,
+      "latest_half_year": "2021H1",
+      "latest_mean_rent": 704.31,
+      "count": 3
+    },
+    "Carlow|Detached house|1 to 3 bed": {
+      "mean_rent": 905.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1170.83,
+      "count": 15
+    },
+    "Carlow|Detached house|Four plus bed": {
+      "mean_rent": 1425.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1690.4,
+      "count": 20
+    },
+    "Carlow|Detached house|Three bed": {
+      "mean_rent": 971.19,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1220.78,
+      "count": 11
+    },
+    "Carlow|Detached house|Two bed": {
+      "mean_rent": 694.38,
+      "latest_half_year": "2021H1",
+      "latest_mean_rent": 709.6,
+      "count": 3
+    },
+    "Carlow|Other flats|1 to 2 bed": {
+      "mean_rent": 759.61,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1249.0,
+      "count": 17
+    },
+    "Carlow|Other flats|1 to 3 bed": {
+      "mean_rent": 774.21,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1250.49,
+      "count": 18
+    },
+    "Carlow|Other flats|One bed": {
+      "mean_rent": 705.32,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 844.59,
+      "count": 8
+    },
+    "Carlow|Semi detached house|1 to 2 bed": {
+      "mean_rent": 822.43,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 959.7,
+      "count": 7
+    },
+    "Carlow|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1004.47,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1242.91,
+      "count": 31
+    },
+    "Carlow|Semi detached house|Four plus bed": {
+      "mean_rent": 1219.4,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1433.62,
+      "count": 22
+    },
+    "Carlow|Semi detached house|Three bed": {
+      "mean_rent": 1014.16,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1248.22,
+      "count": 29
+    },
+    "Carlow|Semi detached house|Two bed": {
+      "mean_rent": 849.85,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 976.2,
+      "count": 3
+    },
+    "Carlow|Terrace house|1 to 2 bed": {
+      "mean_rent": 836.18,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1031.86,
+      "count": 14
+    },
+    "Carlow|Terrace house|1 to 3 bed": {
+      "mean_rent": 933.41,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1118.24,
+      "count": 24
+    },
+    "Carlow|Terrace house|Four plus bed": {
+      "mean_rent": 1291.58,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 1433.61,
+      "count": 6
+    },
+    "Carlow|Terrace house|Three bed": {
+      "mean_rent": 966.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1151.3,
+      "count": 21
+    },
+    "Carlow|Terrace house|Two bed": {
+      "mean_rent": 829.91,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 940.68,
+      "count": 9
+    },
+    "Cavan|Apartment|1 to 2 bed": {
+      "mean_rent": 752.95,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1071.18,
+      "count": 35
+    },
+    "Cavan|Apartment|1 to 3 bed": {
+      "mean_rent": 752.91,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1073.55,
+      "count": 36
+    },
+    "Cavan|Apartment|One bed": {
+      "mean_rent": 678.99,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 802.83,
+      "count": 21
+    },
+    "Cavan|Apartment|Two bed": {
+      "mean_rent": 848.91,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1142.33,
+      "count": 24
+    },
+    "Cavan|Detached house|1 to 2 bed": {
+      "mean_rent": 691.09,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 773.78,
+      "count": 10
+    },
+    "Cavan|Detached house|1 to 3 bed": {
+      "mean_rent": 770.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 963.32,
+      "count": 11
+    },
+    "Cavan|Detached house|Four plus bed": {
+      "mean_rent": 961.23,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1255.51,
+      "count": 21
+    },
+    "Cavan|Detached house|Three bed": {
+      "mean_rent": 800.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1025.12,
+      "count": 11
+    },
+    "Cavan|Detached house|Two bed": {
+      "mean_rent": 710.26,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 801.1,
+      "count": 5
+    },
+    "Cavan|Other flats|1 to 2 bed": {
+      "mean_rent": 560.72,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 713.89,
+      "count": 10
+    },
+    "Cavan|Other flats|1 to 3 bed": {
+      "mean_rent": 571.25,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 735.83,
+      "count": 10
+    },
+    "Cavan|Other flats|One bed": {
+      "mean_rent": 514.73,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 642.94,
+      "count": 10
+    },
+    "Cavan|Semi detached house|1 to 2 bed": {
+      "mean_rent": 687.19,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 823.32,
+      "count": 10
+    },
+    "Cavan|Semi detached house|1 to 3 bed": {
+      "mean_rent": 884.17,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1165.73,
+      "count": 23
+    },
+    "Cavan|Semi detached house|Four plus bed": {
+      "mean_rent": 971.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1354.49,
+      "count": 20
+    },
+    "Cavan|Semi detached house|Three bed": {
+      "mean_rent": 908.74,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1201.2,
+      "count": 22
+    },
+    "Cavan|Semi detached house|Two bed": {
+      "mean_rent": 691.23,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 830.92,
+      "count": 10
+    },
+    "Cavan|Terrace house|1 to 2 bed": {
+      "mean_rent": 711.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 915.0,
+      "count": 11
+    },
+    "Cavan|Terrace house|1 to 3 bed": {
+      "mean_rent": 812.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1063.13,
+      "count": 18
+    },
+    "Cavan|Terrace house|Three bed": {
+      "mean_rent": 844.52,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1147.77,
+      "count": 12
+    },
+    "Cavan|Terrace house|Two bed": {
+      "mean_rent": 728.75,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 931.61,
+      "count": 11
+    },
+    "Clare|Apartment|1 to 2 bed": {
+      "mean_rent": 809.0,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1021.99,
+      "count": 50
+    },
+    "Clare|Apartment|1 to 3 bed": {
+      "mean_rent": 835.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1041.84,
+      "count": 56
+    },
+    "Clare|Apartment|One bed": {
+      "mean_rent": 650.66,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 828.83,
+      "count": 22
+    },
+    "Clare|Apartment|Three bed": {
+      "mean_rent": 1087.34,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1292.43,
+      "count": 14
+    },
+    "Clare|Apartment|Two bed": {
+      "mean_rent": 856.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1069.45,
+      "count": 44
+    },
+    "Clare|Detached house|1 to 2 bed": {
+      "mean_rent": 720.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 860.41,
+      "count": 11
+    },
+    "Clare|Detached house|1 to 3 bed": {
+      "mean_rent": 817.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1045.39,
+      "count": 27
+    },
+    "Clare|Detached house|Four plus bed": {
+      "mean_rent": 1081.38,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1305.87,
+      "count": 24
+    },
+    "Clare|Detached house|Three bed": {
+      "mean_rent": 850.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1126.07,
+      "count": 16
+    },
+    "Clare|Detached house|Two bed": {
+      "mean_rent": 736.65,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 895.52,
+      "count": 11
+    },
+    "Clare|Other flats|1 to 2 bed": {
+      "mean_rent": 464.83,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 473.37,
+      "count": 22
+    },
+    "Clare|Other flats|1 to 3 bed": {
+      "mean_rent": 474.76,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 473.37,
+      "count": 22
+    },
+    "Clare|Other flats|One bed": {
+      "mean_rent": 445.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 456.36,
+      "count": 22
+    },
+    "Clare|Semi detached house|1 to 2 bed": {
+      "mean_rent": 774.84,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 862.56,
+      "count": 8
+    },
+    "Clare|Semi detached house|1 to 3 bed": {
+      "mean_rent": 944.77,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1308.89,
+      "count": 32
+    },
+    "Clare|Semi detached house|Four plus bed": {
+      "mean_rent": 1091.76,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1344.17,
+      "count": 24
+    },
+    "Clare|Semi detached house|Three bed": {
+      "mean_rent": 966.2,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1330.3,
+      "count": 30
+    },
+    "Clare|Semi detached house|Two bed": {
+      "mean_rent": 815.92,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 917.29,
+      "count": 8
+    },
+    "Clare|Terrace house|1 to 2 bed": {
+      "mean_rent": 810.32,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 948.29,
+      "count": 11
+    },
+    "Clare|Terrace house|1 to 3 bed": {
+      "mean_rent": 871.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1166.04,
+      "count": 36
+    },
+    "Clare|Terrace house|Four plus bed": {
+      "mean_rent": 1050.52,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1305.63,
+      "count": 2
+    },
+    "Clare|Terrace house|Three bed": {
+      "mean_rent": 932.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1258.52,
+      "count": 26
+    },
+    "Clare|Terrace house|Two bed": {
+      "mean_rent": 820.23,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 949.9,
+      "count": 11
+    },
+    "Cork|Apartment|1 to 2 bed": {
+      "mean_rent": 1043.34,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1338.91,
+      "count": 232
+    },
+    "Cork|Apartment|1 to 3 bed": {
+      "mean_rent": 1065.3,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1313.98,
+      "count": 248
+    },
+    "Cork|Apartment|Four plus bed": {
+      "mean_rent": 1787.6,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2343.7,
+      "count": 20
+    },
+    "Cork|Apartment|One bed": {
+      "mean_rent": 962.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1176.39,
+      "count": 84
+    },
+    "Cork|Apartment|Three bed": {
+      "mean_rent": 1484.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1737.03,
+      "count": 26
+    },
+    "Cork|Apartment|Two bed": {
+      "mean_rent": 1151.53,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1477.57,
+      "count": 173
+    },
+    "Cork|Detached house|1 to 2 bed": {
+      "mean_rent": 1124.78,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1314.12,
+      "count": 22
+    },
+    "Cork|Detached house|1 to 3 bed": {
+      "mean_rent": 1041.85,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1463.83,
+      "count": 66
+    },
+    "Cork|Detached house|Four plus bed": {
+      "mean_rent": 1599.74,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2317.8,
+      "count": 29
+    },
+    "Cork|Detached house|One bed": {
+      "mean_rent": 841.29,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 910.16,
+      "count": 12
+    },
+    "Cork|Detached house|Three bed": {
+      "mean_rent": 1204.2,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1551.28,
+      "count": 31
+    },
+    "Cork|Detached house|Two bed": {
+      "mean_rent": 1153.52,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1204.08,
+      "count": 21
+    },
+    "Cork|Other flats|1 to 2 bed": {
+      "mean_rent": 889.18,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1012.43,
+      "count": 22
+    },
+    "Cork|Other flats|1 to 3 bed": {
+      "mean_rent": 911.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1051.88,
+      "count": 22
+    },
+    "Cork|Other flats|One bed": {
+      "mean_rent": 831.52,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 950.93,
+      "count": 22
+    },
+    "Cork|Other flats|Two bed": {
+      "mean_rent": 1038.75,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1129.54,
+      "count": 18
+    },
+    "Cork|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1197.15,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1412.87,
+      "count": 22
+    },
+    "Cork|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1166.94,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1519.47,
+      "count": 183
+    },
+    "Cork|Semi detached house|Four plus bed": {
+      "mean_rent": 1605.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2167.93,
+      "count": 43
+    },
+    "Cork|Semi detached house|One bed": {
+      "mean_rent": 874.27,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 928.23,
+      "count": 10
+    },
+    "Cork|Semi detached house|Three bed": {
+      "mean_rent": 1195.61,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1558.97,
+      "count": 151
+    },
+    "Cork|Semi detached house|Two bed": {
+      "mean_rent": 1236.24,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1482.01,
+      "count": 22
+    },
+    "Cork|Terrace house|1 to 2 bed": {
+      "mean_rent": 1137.67,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1467.5,
+      "count": 48
+    },
+    "Cork|Terrace house|1 to 3 bed": {
+      "mean_rent": 1148.66,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1350.88,
+      "count": 147
+    },
+    "Cork|Terrace house|Four plus bed": {
+      "mean_rent": 1918.98,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2408.74,
+      "count": 22
+    },
+    "Cork|Terrace house|One bed": {
+      "mean_rent": 1042.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1264.1,
+      "count": 22
+    },
+    "Cork|Terrace house|Three bed": {
+      "mean_rent": 1167.01,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1614.55,
+      "count": 71
+    },
+    "Cork|Terrace house|Two bed": {
+      "mean_rent": 1167.7,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1487.88,
+      "count": 44
+    },
+    "Donegal|Apartment|1 to 2 bed": {
+      "mean_rent": 666.09,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 849.25,
+      "count": 29
+    },
+    "Donegal|Apartment|1 to 3 bed": {
+      "mean_rent": 657.39,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 857.63,
+      "count": 32
+    },
+    "Donegal|Apartment|One bed": {
+      "mean_rent": 599.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 786.14,
+      "count": 22
+    },
+    "Donegal|Apartment|Three bed": {
+      "mean_rent": 772.65,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 913.21,
+      "count": 14
+    },
+    "Donegal|Apartment|Two bed": {
+      "mean_rent": 730.19,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 979.71,
+      "count": 22
+    },
+    "Donegal|Detached house|1 to 2 bed": {
+      "mean_rent": 579.9,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 753.79,
+      "count": 11
+    },
+    "Donegal|Detached house|1 to 3 bed": {
+      "mean_rent": 729.78,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 946.28,
+      "count": 22
+    },
+    "Donegal|Detached house|Four plus bed": {
+      "mean_rent": 947.3,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1245.22,
+      "count": 22
+    },
+    "Donegal|Detached house|Three bed": {
+      "mean_rent": 744.68,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 895.03,
+      "count": 21
+    },
+    "Donegal|Detached house|Two bed": {
+      "mean_rent": 596.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 764.18,
+      "count": 11
+    },
+    "Donegal|Other flats|1 to 2 bed": {
+      "mean_rent": 529.84,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 685.21,
+      "count": 19
+    },
+    "Donegal|Other flats|1 to 3 bed": {
+      "mean_rent": 542.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 696.29,
+      "count": 19
+    },
+    "Donegal|Other flats|One bed": {
+      "mean_rent": 477.79,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 635.74,
+      "count": 11
+    },
+    "Donegal|Other flats|Two bed": {
+      "mean_rent": 541.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 734.67,
+      "count": 12
+    },
+    "Donegal|Semi detached house|1 to 2 bed": {
+      "mean_rent": 663.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 918.1,
+      "count": 11
+    },
+    "Donegal|Semi detached house|1 to 3 bed": {
+      "mean_rent": 762.17,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1129.64,
+      "count": 29
+    },
+    "Donegal|Semi detached house|Four plus bed": {
+      "mean_rent": 884.21,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1185.86,
+      "count": 24
+    },
+    "Donegal|Semi detached house|Three bed": {
+      "mean_rent": 795.88,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1138.47,
+      "count": 26
+    },
+    "Donegal|Semi detached house|Two bed": {
+      "mean_rent": 671.11,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 928.0,
+      "count": 11
+    },
+    "Donegal|Terrace house|1 to 2 bed": {
+      "mean_rent": 612.53,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 747.86,
+      "count": 11
+    },
+    "Donegal|Terrace house|1 to 3 bed": {
+      "mean_rent": 759.06,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1006.36,
+      "count": 22
+    },
+    "Donegal|Terrace house|Three bed": {
+      "mean_rent": 779.89,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1052.49,
+      "count": 22
+    },
+    "Donegal|Terrace house|Two bed": {
+      "mean_rent": 549.4,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 644.09,
+      "count": 6
+    },
+    "Dublin|Apartment|1 to 2 bed": {
+      "mean_rent": 1729.02,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1957.78,
+      "count": 1114
+    },
+    "Dublin|Apartment|1 to 3 bed": {
+      "mean_rent": 1775.51,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2004.64,
+      "count": 1140
+    },
+    "Dublin|Apartment|Four plus bed": {
+      "mean_rent": 2671.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 3025.1,
+      "count": 11
+    },
+    "Dublin|Apartment|One bed": {
+      "mean_rent": 1513.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1712.03,
+      "count": 686
+    },
+    "Dublin|Apartment|Three bed": {
+      "mean_rent": 2293.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2891.43,
+      "count": 252
+    },
+    "Dublin|Apartment|Two bed": {
+      "mean_rent": 1855.38,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2146.92,
+      "count": 955
+    },
+    "Dublin|Detached house|1 to 2 bed": {
+      "mean_rent": 1759.73,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2004.78,
+      "count": 11
+    },
+    "Dublin|Detached house|1 to 3 bed": {
+      "mean_rent": 2185.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2455.46,
+      "count": 32
+    },
+    "Dublin|Detached house|Four plus bed": {
+      "mean_rent": 3383.5,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 3777.58,
+      "count": 48
+    },
+    "Dublin|Detached house|One bed": {
+      "mean_rent": 1377.76,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1499.82,
+      "count": 11
+    },
+    "Dublin|Detached house|Three bed": {
+      "mean_rent": 2343.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2787.05,
+      "count": 16
+    },
+    "Dublin|Detached house|Two bed": {
+      "mean_rent": 1895.17,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2202.8,
+      "count": 11
+    },
+    "Dublin|Other flats|1 to 2 bed": {
+      "mean_rent": 1181.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1421.31,
+      "count": 259
+    },
+    "Dublin|Other flats|1 to 3 bed": {
+      "mean_rent": 1198.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1434.26,
+      "count": 268
+    },
+    "Dublin|Other flats|Four plus bed": {
+      "mean_rent": 2440.36,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 2662.34,
+      "count": 4
+    },
+    "Dublin|Other flats|One bed": {
+      "mean_rent": 1126.5,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1365.29,
+      "count": 231
+    },
+    "Dublin|Other flats|Three bed": {
+      "mean_rent": 2071.73,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2306.8,
+      "count": 14
+    },
+    "Dublin|Other flats|Two bed": {
+      "mean_rent": 1547.53,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1934.17,
+      "count": 65
+    },
+    "Dublin|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1621.33,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1961.77,
+      "count": 47
+    },
+    "Dublin|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1932.49,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2153.21,
+      "count": 447
+    },
+    "Dublin|Semi detached house|Four plus bed": {
+      "mean_rent": 2547.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 3028.24,
+      "count": 168
+    },
+    "Dublin|Semi detached house|One bed": {
+      "mean_rent": 1258.14,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1383.15,
+      "count": 11
+    },
+    "Dublin|Semi detached house|Three bed": {
+      "mean_rent": 1964.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2161.38,
+      "count": 342
+    },
+    "Dublin|Semi detached house|Two bed": {
+      "mean_rent": 1715.21,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2070.95,
+      "count": 39
+    },
+    "Dublin|Terrace house|1 to 2 bed": {
+      "mean_rent": 1719.61,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1911.48,
+      "count": 271
+    },
+    "Dublin|Terrace house|1 to 3 bed": {
+      "mean_rent": 1912.06,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2305.27,
+      "count": 575
+    },
+    "Dublin|Terrace house|Four plus bed": {
+      "mean_rent": 2762.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 3354.85,
+      "count": 81
+    },
+    "Dublin|Terrace house|One bed": {
+      "mean_rent": 1362.72,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1699.63,
+      "count": 22
+    },
+    "Dublin|Terrace house|Three bed": {
+      "mean_rent": 2053.9,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2412.75,
+      "count": 294
+    },
+    "Dublin|Terrace house|Two bed": {
+      "mean_rent": 1765.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1853.62,
+      "count": 244
+    },
+    "Galway|Apartment|1 to 2 bed": {
+      "mean_rent": 1027.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1325.9,
+      "count": 129
+    },
+    "Galway|Apartment|1 to 3 bed": {
+      "mean_rent": 1063.21,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1388.99,
+      "count": 140
+    },
+    "Galway|Apartment|Four plus bed": {
+      "mean_rent": 1907.55,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2288.65,
+      "count": 20
+    },
+    "Galway|Apartment|One bed": {
+      "mean_rent": 873.06,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1151.78,
+      "count": 36
+    },
+    "Galway|Apartment|Three bed": {
+      "mean_rent": 1484.23,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1932.36,
+      "count": 28
+    },
+    "Galway|Apartment|Two bed": {
+      "mean_rent": 1114.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1453.63,
+      "count": 97
+    },
+    "Galway|Detached house|1 to 2 bed": {
+      "mean_rent": 941.88,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1117.83,
+      "count": 16
+    },
+    "Galway|Detached house|1 to 3 bed": {
+      "mean_rent": 1075.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1365.13,
+      "count": 39
+    },
+    "Galway|Detached house|Four plus bed": {
+      "mean_rent": 1393.06,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2153.31,
+      "count": 44
+    },
+    "Galway|Detached house|One bed": {
+      "mean_rent": 827.31,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 850.94,
+      "count": 9
+    },
+    "Galway|Detached house|Three bed": {
+      "mean_rent": 1145.44,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1245.61,
+      "count": 32
+    },
+    "Galway|Detached house|Two bed": {
+      "mean_rent": 907.55,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1162.89,
+      "count": 12
+    },
+    "Galway|Other flats|1 to 2 bed": {
+      "mean_rent": 893.9,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1093.74,
+      "count": 22
+    },
+    "Galway|Other flats|1 to 3 bed": {
+      "mean_rent": 944.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1126.99,
+      "count": 22
+    },
+    "Galway|Other flats|One bed": {
+      "mean_rent": 825.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1017.1,
+      "count": 22
+    },
+    "Galway|Other flats|Two bed": {
+      "mean_rent": 980.83,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1187.26,
+      "count": 14
+    },
+    "Galway|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1055.98,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1314.98,
+      "count": 21
+    },
+    "Galway|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1113.18,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1649.93,
+      "count": 78
+    },
+    "Galway|Semi detached house|Four plus bed": {
+      "mean_rent": 1383.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1975.62,
+      "count": 50
+    },
+    "Galway|Semi detached house|One bed": {
+      "mean_rent": 789.55,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 848.17,
+      "count": 2
+    },
+    "Galway|Semi detached house|Three bed": {
+      "mean_rent": 1145.42,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1698.92,
+      "count": 67
+    },
+    "Galway|Semi detached house|Two bed": {
+      "mean_rent": 1071.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1344.14,
+      "count": 19
+    },
+    "Galway|Terrace house|1 to 2 bed": {
+      "mean_rent": 1228.53,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1549.42,
+      "count": 22
+    },
+    "Galway|Terrace house|1 to 3 bed": {
+      "mean_rent": 1213.93,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1670.12,
+      "count": 44
+    },
+    "Galway|Terrace house|Four plus bed": {
+      "mean_rent": 1924.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2376.97,
+      "count": 22
+    },
+    "Galway|Terrace house|Three bed": {
+      "mean_rent": 1272.5,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1725.3,
+      "count": 37
+    },
+    "Galway|Terrace house|Two bed": {
+      "mean_rent": 1257.85,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1539.57,
+      "count": 22
+    },
+    "Kerry|Apartment|1 to 2 bed": {
+      "mean_rent": 846.03,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1149.64,
+      "count": 50
+    },
+    "Kerry|Apartment|1 to 3 bed": {
+      "mean_rent": 856.37,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1163.08,
+      "count": 52
+    },
+    "Kerry|Apartment|Four plus bed": {
+      "mean_rent": 1106.6,
+      "latest_half_year": "2022H1",
+      "latest_mean_rent": 1045.72,
+      "count": 6
+    },
+    "Kerry|Apartment|One bed": {
+      "mean_rent": 733.03,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 867.14,
+      "count": 32
+    },
+    "Kerry|Apartment|Three bed": {
+      "mean_rent": 1024.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1235.43,
+      "count": 11
+    },
+    "Kerry|Apartment|Two bed": {
+      "mean_rent": 956.43,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1234.54,
+      "count": 39
+    },
+    "Kerry|Detached house|1 to 2 bed": {
+      "mean_rent": 792.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1012.45,
+      "count": 11
+    },
+    "Kerry|Detached house|1 to 3 bed": {
+      "mean_rent": 894.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1099.7,
+      "count": 39
+    },
+    "Kerry|Detached house|Four plus bed": {
+      "mean_rent": 1151.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1489.26,
+      "count": 32
+    },
+    "Kerry|Detached house|Three bed": {
+      "mean_rent": 905.78,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1133.55,
+      "count": 35
+    },
+    "Kerry|Detached house|Two bed": {
+      "mean_rent": 795.55,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1033.9,
+      "count": 11
+    },
+    "Kerry|Other flats|1 to 2 bed": {
+      "mean_rent": 622.33,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 737.5,
+      "count": 19
+    },
+    "Kerry|Other flats|1 to 3 bed": {
+      "mean_rent": 632.74,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 755.06,
+      "count": 19
+    },
+    "Kerry|Other flats|One bed": {
+      "mean_rent": 575.26,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 772.99,
+      "count": 15
+    },
+    "Kerry|Other flats|Two bed": {
+      "mean_rent": 624.49,
+      "latest_half_year": "2021H2",
+      "latest_mean_rent": 643.09,
+      "count": 4
+    },
+    "Kerry|Semi detached house|1 to 2 bed": {
+      "mean_rent": 753.08,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 986.02,
+      "count": 14
+    },
+    "Kerry|Semi detached house|1 to 3 bed": {
+      "mean_rent": 934.49,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1257.04,
+      "count": 49
+    },
+    "Kerry|Semi detached house|Four plus bed": {
+      "mean_rent": 1107.09,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1388.25,
+      "count": 31
+    },
+    "Kerry|Semi detached house|Three bed": {
+      "mean_rent": 951.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1274.64,
+      "count": 47
+    },
+    "Kerry|Semi detached house|Two bed": {
+      "mean_rent": 780.26,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1018.07,
+      "count": 14
+    },
+    "Kerry|Terrace house|1 to 2 bed": {
+      "mean_rent": 870.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1108.47,
+      "count": 25
+    },
+    "Kerry|Terrace house|1 to 3 bed": {
+      "mean_rent": 942.25,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1180.79,
+      "count": 36
+    },
+    "Kerry|Terrace house|Four plus bed": {
+      "mean_rent": 1512.22,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 1512.22,
+      "count": 2
+    },
+    "Kerry|Terrace house|Three bed": {
+      "mean_rent": 945.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1225.88,
+      "count": 31
+    },
+    "Kerry|Terrace house|Two bed": {
+      "mean_rent": 878.43,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1126.16,
+      "count": 25
+    },
+    "Kildare|Apartment|1 to 2 bed": {
+      "mean_rent": 1243.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1448.81,
+      "count": 141
+    },
+    "Kildare|Apartment|1 to 3 bed": {
+      "mean_rent": 1268.41,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1482.53,
+      "count": 143
+    },
+    "Kildare|Apartment|One bed": {
+      "mean_rent": 1077.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1261.76,
+      "count": 69
+    },
+    "Kildare|Apartment|Three bed": {
+      "mean_rent": 1784.15,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1972.42,
+      "count": 20
+    },
+    "Kildare|Apartment|Two bed": {
+      "mean_rent": 1300.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1526.17,
+      "count": 132
+    },
+    "Kildare|Detached house|1 to 2 bed": {
+      "mean_rent": 1154.27,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1333.01,
+      "count": 11
+    },
+    "Kildare|Detached house|1 to 3 bed": {
+      "mean_rent": 1340.28,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1508.53,
+      "count": 21
+    },
+    "Kildare|Detached house|Four plus bed": {
+      "mean_rent": 1879.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2241.02,
+      "count": 27
+    },
+    "Kildare|Detached house|Three bed": {
+      "mean_rent": 1418.17,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1667.85,
+      "count": 13
+    },
+    "Kildare|Detached house|Two bed": {
+      "mean_rent": 1202.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1366.41,
+      "count": 11
+    },
+    "Kildare|Other flats|1 to 2 bed": {
+      "mean_rent": 949.54,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 983.19,
+      "count": 11
+    },
+    "Kildare|Other flats|1 to 3 bed": {
+      "mean_rent": 968.17,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 983.19,
+      "count": 11
+    },
+    "Kildare|Other flats|One bed": {
+      "mean_rent": 881.8,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 954.11,
+      "count": 11
+    },
+    "Kildare|Other flats|Two bed": {
+      "mean_rent": 1023.41,
+      "latest_half_year": "2021H2",
+      "latest_mean_rent": 1116.27,
+      "count": 4
+    },
+    "Kildare|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1228.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1482.44,
+      "count": 11
+    },
+    "Kildare|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1435.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1836.76,
+      "count": 105
+    },
+    "Kildare|Semi detached house|Four plus bed": {
+      "mean_rent": 1828.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2298.13,
+      "count": 49
+    },
+    "Kildare|Semi detached house|One bed": {
+      "mean_rent": 940.11,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 957.18,
+      "count": 2
+    },
+    "Kildare|Semi detached house|Three bed": {
+      "mean_rent": 1477.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1914.56,
+      "count": 99
+    },
+    "Kildare|Semi detached house|Two bed": {
+      "mean_rent": 1307.34,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1554.39,
+      "count": 11
+    },
+    "Kildare|Terrace house|1 to 2 bed": {
+      "mean_rent": 1330.74,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1496.0,
+      "count": 31
+    },
+    "Kildare|Terrace house|1 to 3 bed": {
+      "mean_rent": 1393.58,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1636.13,
+      "count": 68
+    },
+    "Kildare|Terrace house|Four plus bed": {
+      "mean_rent": 1723.85,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 1990.97,
+      "count": 5
+    },
+    "Kildare|Terrace house|Three bed": {
+      "mean_rent": 1540.78,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1764.58,
+      "count": 33
+    },
+    "Kildare|Terrace house|Two bed": {
+      "mean_rent": 1342.54,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1552.05,
+      "count": 31
+    },
+    "Kilkenny|Apartment|1 to 2 bed": {
+      "mean_rent": 883.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1056.41,
+      "count": 16
+    },
+    "Kilkenny|Apartment|1 to 3 bed": {
+      "mean_rent": 904.95,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1086.08,
+      "count": 16
+    },
+    "Kilkenny|Apartment|One bed": {
+      "mean_rent": 727.28,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 781.38,
+      "count": 10
+    },
+    "Kilkenny|Apartment|Three bed": {
+      "mean_rent": 978.16,
+      "latest_half_year": "2020H1",
+      "latest_mean_rent": 978.16,
+      "count": 1
+    },
+    "Kilkenny|Apartment|Two bed": {
+      "mean_rent": 941.77,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1199.55,
+      "count": 14
+    },
+    "Kilkenny|Detached house|1 to 2 bed": {
+      "mean_rent": 816.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 979.84,
+      "count": 11
+    },
+    "Kilkenny|Detached house|1 to 3 bed": {
+      "mean_rent": 920.47,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1138.18,
+      "count": 12
+    },
+    "Kilkenny|Detached house|Four plus bed": {
+      "mean_rent": 1217.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1528.16,
+      "count": 11
+    },
+    "Kilkenny|Detached house|Three bed": {
+      "mean_rent": 1002.85,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1227.99,
+      "count": 11
+    },
+    "Kilkenny|Detached house|Two bed": {
+      "mean_rent": 838.98,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 999.47,
+      "count": 11
+    },
+    "Kilkenny|Other flats|1 to 3 bed": {
+      "mean_rent": 575.09,
+      "latest_half_year": "2020H1",
+      "latest_mean_rent": 575.09,
+      "count": 1
+    },
+    "Kilkenny|Semi detached house|1 to 2 bed": {
+      "mean_rent": 761.13,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 769.33,
+      "count": 6
+    },
+    "Kilkenny|Semi detached house|1 to 3 bed": {
+      "mean_rent": 994.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1210.09,
+      "count": 14
+    },
+    "Kilkenny|Semi detached house|Four plus bed": {
+      "mean_rent": 1060.04,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1249.21,
+      "count": 9
+    },
+    "Kilkenny|Semi detached house|Three bed": {
+      "mean_rent": 1011.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1210.72,
+      "count": 13
+    },
+    "Kilkenny|Semi detached house|Two bed": {
+      "mean_rent": 765.98,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 768.02,
+      "count": 4
+    },
+    "Kilkenny|Terrace house|1 to 2 bed": {
+      "mean_rent": 752.49,
+      "latest_half_year": "2023H1",
+      "latest_mean_rent": 806.57,
+      "count": 6
+    },
+    "Kilkenny|Terrace house|1 to 3 bed": {
+      "mean_rent": 889.21,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1055.86,
+      "count": 13
+    },
+    "Kilkenny|Terrace house|Three bed": {
+      "mean_rent": 907.98,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1031.89,
+      "count": 11
+    },
+    "Kilkenny|Terrace house|Two bed": {
+      "mean_rent": 753.47,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 807.13,
+      "count": 5
+    },
+    "Laois|Apartment|1 to 2 bed": {
+      "mean_rent": 891.89,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1103.49,
+      "count": 43
+    },
+    "Laois|Apartment|1 to 3 bed": {
+      "mean_rent": 894.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1109.15,
+      "count": 43
+    },
+    "Laois|Apartment|One bed": {
+      "mean_rent": 775.3,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1068.28,
+      "count": 20
+    },
+    "Laois|Apartment|Two bed": {
+      "mean_rent": 925.33,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1228.66,
+      "count": 37
+    },
+    "Laois|Detached house|1 to 2 bed": {
+      "mean_rent": 805.59,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 888.27,
+      "count": 8
+    },
+    "Laois|Detached house|1 to 3 bed": {
+      "mean_rent": 984.69,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1191.44,
+      "count": 20
+    },
+    "Laois|Detached house|Four plus bed": {
+      "mean_rent": 1148.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1547.17,
+      "count": 19
+    },
+    "Laois|Detached house|Three bed": {
+      "mean_rent": 1025.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1286.63,
+      "count": 19
+    },
+    "Laois|Detached house|Two bed": {
+      "mean_rent": 829.83,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 911.31,
+      "count": 8
+    },
+    "Laois|Other flats|1 to 2 bed": {
+      "mean_rent": 534.97,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 532.54,
+      "count": 8
+    },
+    "Laois|Other flats|1 to 3 bed": {
+      "mean_rent": 541.36,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 556.96,
+      "count": 8
+    },
+    "Laois|Semi detached house|1 to 2 bed": {
+      "mean_rent": 912.94,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1081.01,
+      "count": 14
+    },
+    "Laois|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1009.89,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1222.18,
+      "count": 32
+    },
+    "Laois|Semi detached house|Four plus bed": {
+      "mean_rent": 1117.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1408.85,
+      "count": 16
+    },
+    "Laois|Semi detached house|Three bed": {
+      "mean_rent": 1026.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1240.25,
+      "count": 31
+    },
+    "Laois|Semi detached house|Two bed": {
+      "mean_rent": 903.39,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 1053.16,
+      "count": 13
+    },
+    "Laois|Terrace house|1 to 2 bed": {
+      "mean_rent": 853.9,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1053.55,
+      "count": 10
+    },
+    "Laois|Terrace house|1 to 3 bed": {
+      "mean_rent": 949.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1204.86,
+      "count": 28
+    },
+    "Laois|Terrace house|Three bed": {
+      "mean_rent": 986.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1255.92,
+      "count": 19
+    },
+    "Laois|Terrace house|Two bed": {
+      "mean_rent": 867.32,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1060.17,
+      "count": 10
+    },
+    "Leitrim|Apartment|1 to 2 bed": {
+      "mean_rent": 717.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 968.92,
+      "count": 22
+    },
+    "Leitrim|Apartment|1 to 3 bed": {
+      "mean_rent": 736.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 978.76,
+      "count": 22
+    },
+    "Leitrim|Apartment|One bed": {
+      "mean_rent": 540.38,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 618.33,
+      "count": 10
+    },
+    "Leitrim|Apartment|Two bed": {
+      "mean_rent": 750.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1025.56,
+      "count": 22
+    },
+    "Leitrim|Detached house|1 to 2 bed": {
+      "mean_rent": 546.67,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 618.38,
+      "count": 4
+    },
+    "Leitrim|Detached house|1 to 3 bed": {
+      "mean_rent": 660.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 942.47,
+      "count": 11
+    },
+    "Leitrim|Detached house|Four plus bed": {
+      "mean_rent": 837.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1135.94,
+      "count": 11
+    },
+    "Leitrim|Detached house|Three bed": {
+      "mean_rent": 694.16,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 987.59,
+      "count": 11
+    },
+    "Leitrim|Detached house|Two bed": {
+      "mean_rent": 470.33,
+      "latest_half_year": "2020H1",
+      "latest_mean_rent": 470.33,
+      "count": 1
+    },
+    "Leitrim|Semi detached house|1 to 3 bed": {
+      "mean_rent": 744.36,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 953.98,
+      "count": 17
+    },
+    "Leitrim|Semi detached house|Four plus bed": {
+      "mean_rent": 708.81,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 825.08,
+      "count": 6
+    },
+    "Leitrim|Semi detached house|Three bed": {
+      "mean_rent": 738.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 970.54,
+      "count": 15
+    },
+    "Leitrim|Terrace house|1 to 2 bed": {
+      "mean_rent": 631.98,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 631.98,
+      "count": 1
+    },
+    "Leitrim|Terrace house|1 to 3 bed": {
+      "mean_rent": 714.8,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 972.33,
+      "count": 12
+    },
+    "Leitrim|Terrace house|Three bed": {
+      "mean_rent": 710.79,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 895.73,
+      "count": 10
+    },
+    "Leitrim|Terrace house|Two bed": {
+      "mean_rent": 630.78,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 630.78,
+      "count": 1
+    },
+    "Limerick|Apartment|1 to 2 bed": {
+      "mean_rent": 1041.58,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1377.47,
+      "count": 71
+    },
+    "Limerick|Apartment|1 to 3 bed": {
+      "mean_rent": 1076.88,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1425.51,
+      "count": 73
+    },
+    "Limerick|Apartment|Four plus bed": {
+      "mean_rent": 1508.8,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 2369.01,
+      "count": 18
+    },
+    "Limerick|Apartment|One bed": {
+      "mean_rent": 937.23,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1252.9,
+      "count": 23
+    },
+    "Limerick|Apartment|Three bed": {
+      "mean_rent": 1305.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1709.55,
+      "count": 36
+    },
+    "Limerick|Apartment|Two bed": {
+      "mean_rent": 1075.5,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1427.87,
+      "count": 69
+    },
+    "Limerick|Detached house|1 to 2 bed": {
+      "mean_rent": 884.39,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1155.76,
+      "count": 11
+    },
+    "Limerick|Detached house|1 to 3 bed": {
+      "mean_rent": 1050.37,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1428.45,
+      "count": 26
+    },
+    "Limerick|Detached house|Four plus bed": {
+      "mean_rent": 1612.23,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1993.92,
+      "count": 30
+    },
+    "Limerick|Detached house|Three bed": {
+      "mean_rent": 1154.78,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1496.41,
+      "count": 22
+    },
+    "Limerick|Detached house|Two bed": {
+      "mean_rent": 890.03,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1159.66,
+      "count": 11
+    },
+    "Limerick|Other flats|1 to 2 bed": {
+      "mean_rent": 800.98,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 923.19,
+      "count": 22
+    },
+    "Limerick|Other flats|1 to 3 bed": {
+      "mean_rent": 820.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 944.25,
+      "count": 22
+    },
+    "Limerick|Other flats|One bed": {
+      "mean_rent": 730.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 791.9,
+      "count": 21
+    },
+    "Limerick|Other flats|Two bed": {
+      "mean_rent": 891.3,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1005.52,
+      "count": 14
+    },
+    "Limerick|Semi detached house|1 to 2 bed": {
+      "mean_rent": 925.91,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1152.45,
+      "count": 20
+    },
+    "Limerick|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1157.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1483.17,
+      "count": 62
+    },
+    "Limerick|Semi detached house|Four plus bed": {
+      "mean_rent": 1669.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2193.92,
+      "count": 44
+    },
+    "Limerick|Semi detached house|Three bed": {
+      "mean_rent": 1185.27,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1507.2,
+      "count": 60
+    },
+    "Limerick|Semi detached house|Two bed": {
+      "mean_rent": 936.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1107.0,
+      "count": 20
+    },
+    "Limerick|Terrace house|1 to 2 bed": {
+      "mean_rent": 1109.19,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1500.2,
+      "count": 22
+    },
+    "Limerick|Terrace house|1 to 3 bed": {
+      "mean_rent": 1115.65,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1531.96,
+      "count": 44
+    },
+    "Limerick|Terrace house|Four plus bed": {
+      "mean_rent": 1562.27,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2227.11,
+      "count": 24
+    },
+    "Limerick|Terrace house|Three bed": {
+      "mean_rent": 1198.69,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1547.75,
+      "count": 35
+    },
+    "Limerick|Terrace house|Two bed": {
+      "mean_rent": 1134.81,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1537.87,
+      "count": 22
+    },
+    "Longford|Apartment|1 to 2 bed": {
+      "mean_rent": 768.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1013.23,
+      "count": 33
+    },
+    "Longford|Apartment|1 to 3 bed": {
+      "mean_rent": 769.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1037.11,
+      "count": 34
+    },
+    "Longford|Apartment|One bed": {
+      "mean_rent": 655.98,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 875.1,
+      "count": 22
+    },
+    "Longford|Apartment|Three bed": {
+      "mean_rent": 675.31,
+      "latest_half_year": "2021H2",
+      "latest_mean_rent": 704.41,
+      "count": 3
+    },
+    "Longford|Apartment|Two bed": {
+      "mean_rent": 796.55,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1116.04,
+      "count": 27
+    },
+    "Longford|Detached house|1 to 2 bed": {
+      "mean_rent": 611.45,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 706.81,
+      "count": 8
+    },
+    "Longford|Detached house|1 to 3 bed": {
+      "mean_rent": 800.9,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1092.51,
+      "count": 12
+    },
+    "Longford|Detached house|Four plus bed": {
+      "mean_rent": 954.67,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1313.82,
+      "count": 19
+    },
+    "Longford|Detached house|Three bed": {
+      "mean_rent": 848.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1182.02,
+      "count": 11
+    },
+    "Longford|Detached house|Two bed": {
+      "mean_rent": 618.56,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 711.89,
+      "count": 5
+    },
+    "Longford|Semi detached house|1 to 2 bed": {
+      "mean_rent": 625.51,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 616.63,
+      "count": 2
+    },
+    "Longford|Semi detached house|1 to 3 bed": {
+      "mean_rent": 823.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1136.35,
+      "count": 34
+    },
+    "Longford|Semi detached house|Four plus bed": {
+      "mean_rent": 851.2,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1155.64,
+      "count": 14
+    },
+    "Longford|Semi detached house|Three bed": {
+      "mean_rent": 842.87,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1145.78,
+      "count": 32
+    },
+    "Longford|Semi detached house|Two bed": {
+      "mean_rent": 643.68,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 643.68,
+      "count": 1
+    },
+    "Longford|Terrace house|1 to 2 bed": {
+      "mean_rent": 653.31,
+      "latest_half_year": "2024H1",
+      "latest_mean_rent": 767.74,
+      "count": 9
+    },
+    "Longford|Terrace house|1 to 3 bed": {
+      "mean_rent": 761.08,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1086.41,
+      "count": 24
+    },
+    "Longford|Terrace house|Three bed": {
+      "mean_rent": 812.08,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1089.19,
+      "count": 10
+    },
+    "Longford|Terrace house|Two bed": {
+      "mean_rent": 682.6,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 780.76,
+      "count": 8
+    },
+    "Louth|Apartment|1 to 2 bed": {
+      "mean_rent": 1056.01,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1240.97,
+      "count": 42
+    },
+    "Louth|Apartment|1 to 3 bed": {
+      "mean_rent": 1070.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1259.1,
+      "count": 42
+    },
+    "Louth|Apartment|One bed": {
+      "mean_rent": 938.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1099.4,
+      "count": 33
+    },
+    "Louth|Apartment|Three bed": {
+      "mean_rent": 1287.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1504.13,
+      "count": 24
+    },
+    "Louth|Apartment|Two bed": {
+      "mean_rent": 1130.02,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1313.34,
+      "count": 37
+    },
+    "Louth|Detached house|1 to 2 bed": {
+      "mean_rent": 1036.48,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1133.43,
+      "count": 9
+    },
+    "Louth|Detached house|1 to 3 bed": {
+      "mean_rent": 1217.86,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1538.12,
+      "count": 27
+    },
+    "Louth|Detached house|Four plus bed": {
+      "mean_rent": 1432.58,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1854.21,
+      "count": 24
+    },
+    "Louth|Detached house|Three bed": {
+      "mean_rent": 1271.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1628.86,
+      "count": 19
+    },
+    "Louth|Detached house|Two bed": {
+      "mean_rent": 1039.0,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 1142.27,
+      "count": 8
+    },
+    "Louth|Other flats|1 to 2 bed": {
+      "mean_rent": 858.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1015.53,
+      "count": 21
+    },
+    "Louth|Other flats|1 to 3 bed": {
+      "mean_rent": 869.28,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1015.53,
+      "count": 23
+    },
+    "Louth|Other flats|One bed": {
+      "mean_rent": 799.65,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 928.26,
+      "count": 12
+    },
+    "Louth|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1044.8,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1211.81,
+      "count": 17
+    },
+    "Louth|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1240.41,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1524.83,
+      "count": 41
+    },
+    "Louth|Semi detached house|Four plus bed": {
+      "mean_rent": 1470.24,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1806.29,
+      "count": 31
+    },
+    "Louth|Semi detached house|Three bed": {
+      "mean_rent": 1278.37,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1544.27,
+      "count": 35
+    },
+    "Louth|Semi detached house|Two bed": {
+      "mean_rent": 1057.02,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1218.34,
+      "count": 15
+    },
+    "Louth|Terrace house|1 to 2 bed": {
+      "mean_rent": 1099.82,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1276.09,
+      "count": 33
+    },
+    "Louth|Terrace house|1 to 3 bed": {
+      "mean_rent": 1166.74,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1403.49,
+      "count": 37
+    },
+    "Louth|Terrace house|Four plus bed": {
+      "mean_rent": 1474.05,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1760.23,
+      "count": 9
+    },
+    "Louth|Terrace house|Three bed": {
+      "mean_rent": 1242.84,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1499.15,
+      "count": 33
+    },
+    "Louth|Terrace house|Two bed": {
+      "mean_rent": 1112.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1291.71,
+      "count": 33
+    },
+    "Mayo|Apartment|1 to 2 bed": {
+      "mean_rent": 787.88,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1068.96,
+      "count": 53
+    },
+    "Mayo|Apartment|1 to 3 bed": {
+      "mean_rent": 776.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1079.1,
+      "count": 58
+    },
+    "Mayo|Apartment|One bed": {
+      "mean_rent": 678.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 834.76,
+      "count": 25
+    },
+    "Mayo|Apartment|Three bed": {
+      "mean_rent": 878.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1056.81,
+      "count": 11
+    },
+    "Mayo|Apartment|Two bed": {
+      "mean_rent": 866.87,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1108.68,
+      "count": 44
+    },
+    "Mayo|Detached house|1 to 2 bed": {
+      "mean_rent": 685.72,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 860.25,
+      "count": 11
+    },
+    "Mayo|Detached house|1 to 3 bed": {
+      "mean_rent": 816.13,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1000.59,
+      "count": 39
+    },
+    "Mayo|Detached house|Four plus bed": {
+      "mean_rent": 985.02,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1324.69,
+      "count": 35
+    },
+    "Mayo|Detached house|Three bed": {
+      "mean_rent": 832.99,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1059.16,
+      "count": 25
+    },
+    "Mayo|Detached house|Two bed": {
+      "mean_rent": 695.72,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 858.01,
+      "count": 11
+    },
+    "Mayo|Other flats|1 to 2 bed": {
+      "mean_rent": 609.2,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 821.45,
+      "count": 11
+    },
+    "Mayo|Other flats|1 to 3 bed": {
+      "mean_rent": 624.29,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 837.69,
+      "count": 11
+    },
+    "Mayo|Other flats|One bed": {
+      "mean_rent": 517.21,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 548.51,
+      "count": 8
+    },
+    "Mayo|Other flats|Two bed": {
+      "mean_rent": 696.01,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 773.95,
+      "count": 4
+    },
+    "Mayo|Semi detached house|1 to 2 bed": {
+      "mean_rent": 732.46,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 935.66,
+      "count": 11
+    },
+    "Mayo|Semi detached house|1 to 3 bed": {
+      "mean_rent": 820.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1180.12,
+      "count": 53
+    },
+    "Mayo|Semi detached house|Four plus bed": {
+      "mean_rent": 944.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1261.74,
+      "count": 33
+    },
+    "Mayo|Semi detached house|Three bed": {
+      "mean_rent": 834.75,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1254.09,
+      "count": 47
+    },
+    "Mayo|Semi detached house|Two bed": {
+      "mean_rent": 744.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 948.46,
+      "count": 11
+    },
+    "Mayo|Terrace house|1 to 2 bed": {
+      "mean_rent": 750.35,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 948.66,
+      "count": 17
+    },
+    "Mayo|Terrace house|1 to 3 bed": {
+      "mean_rent": 837.02,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1056.95,
+      "count": 41
+    },
+    "Mayo|Terrace house|Four plus bed": {
+      "mean_rent": 711.25,
+      "latest_half_year": "2021H1",
+      "latest_mean_rent": 745.25,
+      "count": 3
+    },
+    "Mayo|Terrace house|Three bed": {
+      "mean_rent": 838.08,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1080.32,
+      "count": 30
+    },
+    "Mayo|Terrace house|Two bed": {
+      "mean_rent": 766.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1026.25,
+      "count": 17
+    },
+    "Meath|Apartment|1 to 2 bed": {
+      "mean_rent": 1242.19,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1515.45,
+      "count": 114
+    },
+    "Meath|Apartment|1 to 3 bed": {
+      "mean_rent": 1259.94,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1533.46,
+      "count": 120
+    },
+    "Meath|Apartment|One bed": {
+      "mean_rent": 947.06,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1032.76,
+      "count": 29
+    },
+    "Meath|Apartment|Three bed": {
+      "mean_rent": 1402.19,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1756.82,
+      "count": 16
+    },
+    "Meath|Apartment|Two bed": {
+      "mean_rent": 1312.81,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1560.48,
+      "count": 93
+    },
+    "Meath|Detached house|1 to 2 bed": {
+      "mean_rent": 1131.81,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1338.74,
+      "count": 11
+    },
+    "Meath|Detached house|1 to 3 bed": {
+      "mean_rent": 1252.67,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1494.45,
+      "count": 20
+    },
+    "Meath|Detached house|Four plus bed": {
+      "mean_rent": 1556.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1856.43,
+      "count": 20
+    },
+    "Meath|Detached house|One bed": {
+      "mean_rent": 899.99,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 924.3,
+      "count": 6
+    },
+    "Meath|Detached house|Three bed": {
+      "mean_rent": 1285.45,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1586.9,
+      "count": 18
+    },
+    "Meath|Detached house|Two bed": {
+      "mean_rent": 1203.32,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1401.07,
+      "count": 11
+    },
+    "Meath|Other flats|1 to 2 bed": {
+      "mean_rent": 839.19,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1032.21,
+      "count": 11
+    },
+    "Meath|Other flats|1 to 3 bed": {
+      "mean_rent": 867.9,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1064.22,
+      "count": 11
+    },
+    "Meath|Other flats|One bed": {
+      "mean_rent": 784.83,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 984.58,
+      "count": 11
+    },
+    "Meath|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1166.04,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1372.17,
+      "count": 11
+    },
+    "Meath|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1357.47,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1555.3,
+      "count": 54
+    },
+    "Meath|Semi detached house|Four plus bed": {
+      "mean_rent": 1459.93,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1744.61,
+      "count": 25
+    },
+    "Meath|Semi detached house|Three bed": {
+      "mean_rent": 1359.66,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1585.84,
+      "count": 45
+    },
+    "Meath|Semi detached house|Two bed": {
+      "mean_rent": 1198.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1422.69,
+      "count": 11
+    },
+    "Meath|Terrace house|1 to 2 bed": {
+      "mean_rent": 1150.52,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1338.77,
+      "count": 17
+    },
+    "Meath|Terrace house|1 to 3 bed": {
+      "mean_rent": 1275.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1494.94,
+      "count": 40
+    },
+    "Meath|Terrace house|Three bed": {
+      "mean_rent": 1369.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1605.73,
+      "count": 29
+    },
+    "Meath|Terrace house|Two bed": {
+      "mean_rent": 1158.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1393.65,
+      "count": 16
+    },
+    "Monaghan|Apartment|1 to 2 bed": {
+      "mean_rent": 749.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 883.39,
+      "count": 38
+    },
+    "Monaghan|Apartment|1 to 3 bed": {
+      "mean_rent": 753.7,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 890.63,
+      "count": 39
+    },
+    "Monaghan|Apartment|One bed": {
+      "mean_rent": 654.87,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 796.42,
+      "count": 19
+    },
+    "Monaghan|Apartment|Two bed": {
+      "mean_rent": 747.25,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 924.55,
+      "count": 33
+    },
+    "Monaghan|Detached house|1 to 2 bed": {
+      "mean_rent": 659.38,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 782.12,
+      "count": 5
+    },
+    "Monaghan|Detached house|1 to 3 bed": {
+      "mean_rent": 755.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 994.34,
+      "count": 11
+    },
+    "Monaghan|Detached house|Four plus bed": {
+      "mean_rent": 933.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1229.88,
+      "count": 11
+    },
+    "Monaghan|Detached house|Three bed": {
+      "mean_rent": 788.8,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1066.91,
+      "count": 11
+    },
+    "Monaghan|Detached house|Two bed": {
+      "mean_rent": 612.91,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 760.48,
+      "count": 3
+    },
+    "Monaghan|Other flats|1 to 2 bed": {
+      "mean_rent": 547.74,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 638.82,
+      "count": 11
+    },
+    "Monaghan|Other flats|1 to 3 bed": {
+      "mean_rent": 552.09,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 638.82,
+      "count": 11
+    },
+    "Monaghan|Other flats|One bed": {
+      "mean_rent": 483.48,
+      "latest_half_year": "2021H2",
+      "latest_mean_rent": 479.81,
+      "count": 3
+    },
+    "Monaghan|Semi detached house|1 to 2 bed": {
+      "mean_rent": 606.4,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 641.4,
+      "count": 4
+    },
+    "Monaghan|Semi detached house|1 to 3 bed": {
+      "mean_rent": 819.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1111.94,
+      "count": 37
+    },
+    "Monaghan|Semi detached house|Four plus bed": {
+      "mean_rent": 937.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1301.67,
+      "count": 19
+    },
+    "Monaghan|Semi detached house|Three bed": {
+      "mean_rent": 832.6,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1123.13,
+      "count": 36
+    },
+    "Monaghan|Semi detached house|Two bed": {
+      "mean_rent": 617.14,
+      "latest_half_year": "2021H2",
+      "latest_mean_rent": 617.14,
+      "count": 1
+    },
+    "Monaghan|Terrace house|1 to 2 bed": {
+      "mean_rent": 706.28,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 881.49,
+      "count": 10
+    },
+    "Monaghan|Terrace house|1 to 3 bed": {
+      "mean_rent": 775.54,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1057.72,
+      "count": 32
+    },
+    "Monaghan|Terrace house|Three bed": {
+      "mean_rent": 771.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1140.01,
+      "count": 22
+    },
+    "Monaghan|Terrace house|Two bed": {
+      "mean_rent": 725.49,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 915.44,
+      "count": 10
+    },
+    "Offaly|Apartment|1 to 2 bed": {
+      "mean_rent": 793.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1023.68,
+      "count": 43
+    },
+    "Offaly|Apartment|1 to 3 bed": {
+      "mean_rent": 811.65,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1048.68,
+      "count": 43
+    },
+    "Offaly|Apartment|One bed": {
+      "mean_rent": 685.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 863.26,
+      "count": 25
+    },
+    "Offaly|Apartment|Two bed": {
+      "mean_rent": 825.98,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1065.06,
+      "count": 31
+    },
+    "Offaly|Detached house|1 to 2 bed": {
+      "mean_rent": 698.03,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 835.75,
+      "count": 9
+    },
+    "Offaly|Detached house|1 to 3 bed": {
+      "mean_rent": 880.09,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1120.85,
+      "count": 24
+    },
+    "Offaly|Detached house|Four plus bed": {
+      "mean_rent": 1077.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1394.93,
+      "count": 15
+    },
+    "Offaly|Detached house|Three bed": {
+      "mean_rent": 990.95,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1181.43,
+      "count": 13
+    },
+    "Offaly|Detached house|Two bed": {
+      "mean_rent": 712.48,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 836.94,
+      "count": 9
+    },
+    "Offaly|Other flats|1 to 2 bed": {
+      "mean_rent": 584.32,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 724.27,
+      "count": 9
+    },
+    "Offaly|Other flats|1 to 3 bed": {
+      "mean_rent": 606.38,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 672.31,
+      "count": 11
+    },
+    "Offaly|Other flats|One bed": {
+      "mean_rent": 552.58,
+      "latest_half_year": "2021H2",
+      "latest_mean_rent": 583.12,
+      "count": 7
+    },
+    "Offaly|Semi detached house|1 to 2 bed": {
+      "mean_rent": 797.39,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 893.74,
+      "count": 10
+    },
+    "Offaly|Semi detached house|1 to 3 bed": {
+      "mean_rent": 944.87,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1253.93,
+      "count": 40
+    },
+    "Offaly|Semi detached house|Four plus bed": {
+      "mean_rent": 1157.01,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1500.8,
+      "count": 19
+    },
+    "Offaly|Semi detached house|Three bed": {
+      "mean_rent": 988.95,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1273.02,
+      "count": 34
+    },
+    "Offaly|Semi detached house|Two bed": {
+      "mean_rent": 811.7,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 934.91,
+      "count": 8
+    },
+    "Offaly|Terrace house|1 to 2 bed": {
+      "mean_rent": 974.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1097.74,
+      "count": 17
+    },
+    "Offaly|Terrace house|1 to 3 bed": {
+      "mean_rent": 943.25,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1261.26,
+      "count": 30
+    },
+    "Offaly|Terrace house|Three bed": {
+      "mean_rent": 1015.39,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1277.22,
+      "count": 19
+    },
+    "Offaly|Terrace house|Two bed": {
+      "mean_rent": 989.69,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1107.36,
+      "count": 17
+    },
+    "Roscommon|Apartment|1 to 2 bed": {
+      "mean_rent": 744.42,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 951.33,
+      "count": 31
+    },
+    "Roscommon|Apartment|1 to 3 bed": {
+      "mean_rent": 766.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 950.12,
+      "count": 39
+    },
+    "Roscommon|Apartment|One bed": {
+      "mean_rent": 624.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 795.44,
+      "count": 11
+    },
+    "Roscommon|Apartment|Three bed": {
+      "mean_rent": 735.78,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 735.78,
+      "count": 1
+    },
+    "Roscommon|Apartment|Two bed": {
+      "mean_rent": 819.66,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1086.29,
+      "count": 22
+    },
+    "Roscommon|Detached house|1 to 2 bed": {
+      "mean_rent": 701.08,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 952.24,
+      "count": 10
+    },
+    "Roscommon|Detached house|1 to 3 bed": {
+      "mean_rent": 796.35,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1045.98,
+      "count": 14
+    },
+    "Roscommon|Detached house|Four plus bed": {
+      "mean_rent": 904.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1225.03,
+      "count": 21
+    },
+    "Roscommon|Detached house|Three bed": {
+      "mean_rent": 858.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1090.75,
+      "count": 11
+    },
+    "Roscommon|Detached house|Two bed": {
+      "mean_rent": 657.56,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 721.14,
+      "count": 8
+    },
+    "Roscommon|Other flats|1 to 2 bed": {
+      "mean_rent": 542.67,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 542.67,
+      "count": 1
+    },
+    "Roscommon|Other flats|1 to 3 bed": {
+      "mean_rent": 559.15,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 645.4,
+      "count": 3
+    },
+    "Roscommon|Semi detached house|1 to 2 bed": {
+      "mean_rent": 720.13,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 880.61,
+      "count": 11
+    },
+    "Roscommon|Semi detached house|1 to 3 bed": {
+      "mean_rent": 816.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1109.87,
+      "count": 43
+    },
+    "Roscommon|Semi detached house|Four plus bed": {
+      "mean_rent": 958.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1239.67,
+      "count": 16
+    },
+    "Roscommon|Semi detached house|Three bed": {
+      "mean_rent": 811.5,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1178.87,
+      "count": 33
+    },
+    "Roscommon|Semi detached house|Two bed": {
+      "mean_rent": 716.38,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 880.61,
+      "count": 11
+    },
+    "Roscommon|Terrace house|1 to 2 bed": {
+      "mean_rent": 744.52,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 928.9,
+      "count": 9
+    },
+    "Roscommon|Terrace house|1 to 3 bed": {
+      "mean_rent": 817.47,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 983.98,
+      "count": 11
+    },
+    "Roscommon|Terrace house|Three bed": {
+      "mean_rent": 819.81,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 998.29,
+      "count": 10
+    },
+    "Roscommon|Terrace house|Two bed": {
+      "mean_rent": 751.03,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 928.9,
+      "count": 9
+    },
+    "Sligo|Apartment|1 to 2 bed": {
+      "mean_rent": 818.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 969.64,
+      "count": 30
+    },
+    "Sligo|Apartment|1 to 3 bed": {
+      "mean_rent": 833.51,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1003.11,
+      "count": 34
+    },
+    "Sligo|Apartment|One bed": {
+      "mean_rent": 705.66,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 832.26,
+      "count": 21
+    },
+    "Sligo|Apartment|Three bed": {
+      "mean_rent": 986.59,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1119.87,
+      "count": 19
+    },
+    "Sligo|Apartment|Two bed": {
+      "mean_rent": 854.02,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1032.51,
+      "count": 25
+    },
+    "Sligo|Detached house|1 to 2 bed": {
+      "mean_rent": 643.53,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 861.76,
+      "count": 9
+    },
+    "Sligo|Detached house|1 to 3 bed": {
+      "mean_rent": 765.28,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1009.96,
+      "count": 11
+    },
+    "Sligo|Detached house|Four plus bed": {
+      "mean_rent": 1072.27,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1294.02,
+      "count": 12
+    },
+    "Sligo|Detached house|Three bed": {
+      "mean_rent": 809.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1059.3,
+      "count": 11
+    },
+    "Sligo|Detached house|Two bed": {
+      "mean_rent": 651.0,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 873.25,
+      "count": 8
+    },
+    "Sligo|Semi detached house|1 to 2 bed": {
+      "mean_rent": 758.92,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 937.56,
+      "count": 9
+    },
+    "Sligo|Semi detached house|1 to 3 bed": {
+      "mean_rent": 917.95,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1177.22,
+      "count": 38
+    },
+    "Sligo|Semi detached house|Four plus bed": {
+      "mean_rent": 1074.47,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1342.44,
+      "count": 23
+    },
+    "Sligo|Semi detached house|Three bed": {
+      "mean_rent": 924.48,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1183.99,
+      "count": 38
+    },
+    "Sligo|Semi detached house|Two bed": {
+      "mean_rent": 770.54,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 954.35,
+      "count": 9
+    },
+    "Sligo|Terrace house|1 to 2 bed": {
+      "mean_rent": 849.65,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1105.31,
+      "count": 21
+    },
+    "Sligo|Terrace house|1 to 3 bed": {
+      "mean_rent": 905.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1125.66,
+      "count": 22
+    },
+    "Sligo|Terrace house|Three bed": {
+      "mean_rent": 933.36,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1143.98,
+      "count": 22
+    },
+    "Sligo|Terrace house|Two bed": {
+      "mean_rent": 857.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1121.24,
+      "count": 21
+    },
+    "Tipperary|Apartment|1 to 2 bed": {
+      "mean_rent": 716.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 897.48,
+      "count": 74
+    },
+    "Tipperary|Apartment|1 to 3 bed": {
+      "mean_rent": 728.3,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 908.87,
+      "count": 80
+    },
+    "Tipperary|Apartment|One bed": {
+      "mean_rent": 618.14,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 728.11,
+      "count": 33
+    },
+    "Tipperary|Apartment|Three bed": {
+      "mean_rent": 896.88,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1126.52,
+      "count": 11
+    },
+    "Tipperary|Apartment|Two bed": {
+      "mean_rent": 775.56,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1018.0,
+      "count": 48
+    },
+    "Tipperary|Detached house|1 to 2 bed": {
+      "mean_rent": 709.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 901.79,
+      "count": 11
+    },
+    "Tipperary|Detached house|1 to 3 bed": {
+      "mean_rent": 794.72,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1040.72,
+      "count": 43
+    },
+    "Tipperary|Detached house|Four plus bed": {
+      "mean_rent": 1021.25,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1365.71,
+      "count": 22
+    },
+    "Tipperary|Detached house|Three bed": {
+      "mean_rent": 820.58,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1109.11,
+      "count": 30
+    },
+    "Tipperary|Detached house|Two bed": {
+      "mean_rent": 715.05,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 939.65,
+      "count": 11
+    },
+    "Tipperary|Other flats|1 to 2 bed": {
+      "mean_rent": 607.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 655.75,
+      "count": 11
+    },
+    "Tipperary|Other flats|1 to 3 bed": {
+      "mean_rent": 619.99,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 676.11,
+      "count": 11
+    },
+    "Tipperary|Other flats|One bed": {
+      "mean_rent": 586.64,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 619.57,
+      "count": 11
+    },
+    "Tipperary|Other flats|Two bed": {
+      "mean_rent": 685.61,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 689.08,
+      "count": 2
+    },
+    "Tipperary|Semi detached house|1 to 2 bed": {
+      "mean_rent": 787.92,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1009.5,
+      "count": 11
+    },
+    "Tipperary|Semi detached house|1 to 3 bed": {
+      "mean_rent": 873.92,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1159.43,
+      "count": 68
+    },
+    "Tipperary|Semi detached house|Four plus bed": {
+      "mean_rent": 973.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1340.18,
+      "count": 26
+    },
+    "Tipperary|Semi detached house|Three bed": {
+      "mean_rent": 896.55,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1193.69,
+      "count": 66
+    },
+    "Tipperary|Semi detached house|Two bed": {
+      "mean_rent": 794.54,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1032.8,
+      "count": 11
+    },
+    "Tipperary|Terrace house|1 to 2 bed": {
+      "mean_rent": 742.74,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 948.34,
+      "count": 25
+    },
+    "Tipperary|Terrace house|1 to 3 bed": {
+      "mean_rent": 807.49,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1066.21,
+      "count": 66
+    },
+    "Tipperary|Terrace house|Four plus bed": {
+      "mean_rent": 949.92,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 1176.0,
+      "count": 8
+    },
+    "Tipperary|Terrace house|Three bed": {
+      "mean_rent": 858.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1100.01,
+      "count": 43
+    },
+    "Tipperary|Terrace house|Two bed": {
+      "mean_rent": 765.43,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 960.4,
+      "count": 18
+    },
+    "Waterford|Apartment|1 to 2 bed": {
+      "mean_rent": 864.6,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1059.11,
+      "count": 58
+    },
+    "Waterford|Apartment|1 to 3 bed": {
+      "mean_rent": 896.29,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1082.23,
+      "count": 68
+    },
+    "Waterford|Apartment|One bed": {
+      "mean_rent": 783.15,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 885.98,
+      "count": 24
+    },
+    "Waterford|Apartment|Three bed": {
+      "mean_rent": 1016.04,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1247.88,
+      "count": 23
+    },
+    "Waterford|Apartment|Two bed": {
+      "mean_rent": 909.26,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1137.67,
+      "count": 44
+    },
+    "Waterford|Detached house|1 to 2 bed": {
+      "mean_rent": 802.0,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1009.39,
+      "count": 11
+    },
+    "Waterford|Detached house|1 to 3 bed": {
+      "mean_rent": 911.34,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1117.19,
+      "count": 22
+    },
+    "Waterford|Detached house|Four plus bed": {
+      "mean_rent": 1229.34,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1532.48,
+      "count": 17
+    },
+    "Waterford|Detached house|Three bed": {
+      "mean_rent": 934.89,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1187.5,
+      "count": 18
+    },
+    "Waterford|Detached house|Two bed": {
+      "mean_rent": 763.85,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 877.29,
+      "count": 6
+    },
+    "Waterford|Other flats|1 to 2 bed": {
+      "mean_rent": 653.1,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 737.84,
+      "count": 10
+    },
+    "Waterford|Other flats|1 to 3 bed": {
+      "mean_rent": 680.99,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 774.91,
+      "count": 12
+    },
+    "Waterford|Other flats|One bed": {
+      "mean_rent": 572.6,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 581.0,
+      "count": 2
+    },
+    "Waterford|Other flats|Two bed": {
+      "mean_rent": 678.44,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 678.44,
+      "count": 1
+    },
+    "Waterford|Semi detached house|1 to 2 bed": {
+      "mean_rent": 835.96,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1043.89,
+      "count": 12
+    },
+    "Waterford|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1024.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1263.11,
+      "count": 52
+    },
+    "Waterford|Semi detached house|Four plus bed": {
+      "mean_rent": 1548.13,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1454.78,
+      "count": 23
+    },
+    "Waterford|Semi detached house|Three bed": {
+      "mean_rent": 1043.78,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1283.13,
+      "count": 51
+    },
+    "Waterford|Semi detached house|Two bed": {
+      "mean_rent": 842.28,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1060.51,
+      "count": 12
+    },
+    "Waterford|Terrace house|1 to 2 bed": {
+      "mean_rent": 811.36,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1009.15,
+      "count": 23
+    },
+    "Waterford|Terrace house|1 to 3 bed": {
+      "mean_rent": 889.96,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1144.64,
+      "count": 36
+    },
+    "Waterford|Terrace house|Four plus bed": {
+      "mean_rent": 1133.27,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 1508.79,
+      "count": 5
+    },
+    "Waterford|Terrace house|Three bed": {
+      "mean_rent": 956.36,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1183.69,
+      "count": 29
+    },
+    "Waterford|Terrace house|Two bed": {
+      "mean_rent": 853.28,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1021.24,
+      "count": 21
+    },
+    "Westmeath|Apartment|1 to 2 bed": {
+      "mean_rent": 901.7,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1122.83,
+      "count": 49
+    },
+    "Westmeath|Apartment|1 to 3 bed": {
+      "mean_rent": 919.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1139.1,
+      "count": 50
+    },
+    "Westmeath|Apartment|One bed": {
+      "mean_rent": 794.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 984.23,
+      "count": 32
+    },
+    "Westmeath|Apartment|Three bed": {
+      "mean_rent": 1083.51,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1305.34,
+      "count": 25
+    },
+    "Westmeath|Apartment|Two bed": {
+      "mean_rent": 960.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1179.45,
+      "count": 45
+    },
+    "Westmeath|Detached house|1 to 2 bed": {
+      "mean_rent": 789.37,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 941.35,
+      "count": 10
+    },
+    "Westmeath|Detached house|1 to 3 bed": {
+      "mean_rent": 948.23,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1183.61,
+      "count": 23
+    },
+    "Westmeath|Detached house|Four plus bed": {
+      "mean_rent": 1151.37,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1528.22,
+      "count": 21
+    },
+    "Westmeath|Detached house|Three bed": {
+      "mean_rent": 974.38,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1256.06,
+      "count": 21
+    },
+    "Westmeath|Detached house|Two bed": {
+      "mean_rent": 784.68,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1003.95,
+      "count": 9
+    },
+    "Westmeath|Other flats|1 to 2 bed": {
+      "mean_rent": 669.72,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 874.42,
+      "count": 15
+    },
+    "Westmeath|Other flats|1 to 3 bed": {
+      "mean_rent": 673.44,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 875.22,
+      "count": 15
+    },
+    "Westmeath|Other flats|One bed": {
+      "mean_rent": 644.09,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 753.34,
+      "count": 8
+    },
+    "Westmeath|Semi detached house|1 to 2 bed": {
+      "mean_rent": 793.29,
+      "latest_half_year": "2024H1",
+      "latest_mean_rent": 1161.41,
+      "count": 9
+    },
+    "Westmeath|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1000.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1264.23,
+      "count": 36
+    },
+    "Westmeath|Semi detached house|Four plus bed": {
+      "mean_rent": 1187.29,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1472.4,
+      "count": 33
+    },
+    "Westmeath|Semi detached house|Three bed": {
+      "mean_rent": 1034.92,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1289.0,
+      "count": 34
+    },
+    "Westmeath|Semi detached house|Two bed": {
+      "mean_rent": 782.43,
+      "latest_half_year": "2023H2",
+      "latest_mean_rent": 1112.21,
+      "count": 7
+    },
+    "Westmeath|Terrace house|1 to 2 bed": {
+      "mean_rent": 844.25,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1087.9,
+      "count": 18
+    },
+    "Westmeath|Terrace house|1 to 3 bed": {
+      "mean_rent": 994.12,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1327.69,
+      "count": 33
+    },
+    "Westmeath|Terrace house|Four plus bed": {
+      "mean_rent": 1148.08,
+      "latest_half_year": "2021H1",
+      "latest_mean_rent": 1171.48,
+      "count": 2
+    },
+    "Westmeath|Terrace house|Three bed": {
+      "mean_rent": 1003.9,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1483.03,
+      "count": 23
+    },
+    "Westmeath|Terrace house|Two bed": {
+      "mean_rent": 832.97,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1079.39,
+      "count": 16
+    },
+    "Wexford|Apartment|1 to 2 bed": {
+      "mean_rent": 847.01,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1099.66,
+      "count": 49
+    },
+    "Wexford|Apartment|1 to 3 bed": {
+      "mean_rent": 857.07,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1108.36,
+      "count": 49
+    },
+    "Wexford|Apartment|One bed": {
+      "mean_rent": 729.61,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 909.31,
+      "count": 25
+    },
+    "Wexford|Apartment|Three bed": {
+      "mean_rent": 981.03,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1167.65,
+      "count": 10
+    },
+    "Wexford|Apartment|Two bed": {
+      "mean_rent": 878.0,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1157.65,
+      "count": 45
+    },
+    "Wexford|Detached house|1 to 2 bed": {
+      "mean_rent": 782.73,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 938.63,
+      "count": 11
+    },
+    "Wexford|Detached house|1 to 3 bed": {
+      "mean_rent": 907.08,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1159.48,
+      "count": 32
+    },
+    "Wexford|Detached house|Four plus bed": {
+      "mean_rent": 1106.22,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1424.67,
+      "count": 21
+    },
+    "Wexford|Detached house|Three bed": {
+      "mean_rent": 955.16,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1238.66,
+      "count": 18
+    },
+    "Wexford|Detached house|Two bed": {
+      "mean_rent": 797.27,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 967.32,
+      "count": 11
+    },
+    "Wexford|Other flats|1 to 2 bed": {
+      "mean_rent": 704.63,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 893.58,
+      "count": 11
+    },
+    "Wexford|Other flats|1 to 3 bed": {
+      "mean_rent": 724.73,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 933.29,
+      "count": 11
+    },
+    "Wexford|Other flats|One bed": {
+      "mean_rent": 561.37,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 646.96,
+      "count": 6
+    },
+    "Wexford|Other flats|Two bed": {
+      "mean_rent": 714.68,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 756.65,
+      "count": 3
+    },
+    "Wexford|Semi detached house|1 to 2 bed": {
+      "mean_rent": 779.57,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1061.43,
+      "count": 20
+    },
+    "Wexford|Semi detached house|1 to 3 bed": {
+      "mean_rent": 948.77,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1256.66,
+      "count": 45
+    },
+    "Wexford|Semi detached house|Four plus bed": {
+      "mean_rent": 1101.31,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1398.5,
+      "count": 13
+    },
+    "Wexford|Semi detached house|Three bed": {
+      "mean_rent": 987.44,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1315.41,
+      "count": 41
+    },
+    "Wexford|Semi detached house|Two bed": {
+      "mean_rent": 791.28,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1068.91,
+      "count": 20
+    },
+    "Wexford|Terrace house|1 to 2 bed": {
+      "mean_rent": 828.35,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1023.97,
+      "count": 38
+    },
+    "Wexford|Terrace house|1 to 3 bed": {
+      "mean_rent": 895.6,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1108.24,
+      "count": 44
+    },
+    "Wexford|Terrace house|Four plus bed": {
+      "mean_rent": 887.0,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 887.0,
+      "count": 1
+    },
+    "Wexford|Terrace house|Three bed": {
+      "mean_rent": 923.62,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1182.68,
+      "count": 31
+    },
+    "Wexford|Terrace house|Two bed": {
+      "mean_rent": 838.49,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1041.04,
+      "count": 38
+    },
+    "Wicklow|Apartment|1 to 2 bed": {
+      "mean_rent": 1358.84,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1600.01,
+      "count": 79
+    },
+    "Wicklow|Apartment|1 to 3 bed": {
+      "mean_rent": 1386.1,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1638.64,
+      "count": 80
+    },
+    "Wicklow|Apartment|One bed": {
+      "mean_rent": 1136.58,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1266.87,
+      "count": 37
+    },
+    "Wicklow|Apartment|Three bed": {
+      "mean_rent": 1760.7,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2083.47,
+      "count": 12
+    },
+    "Wicklow|Apartment|Two bed": {
+      "mean_rent": 1463.01,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1746.32,
+      "count": 73
+    },
+    "Wicklow|Detached house|1 to 2 bed": {
+      "mean_rent": 1245.82,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1460.85,
+      "count": 11
+    },
+    "Wicklow|Detached house|1 to 3 bed": {
+      "mean_rent": 1292.5,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1678.84,
+      "count": 24
+    },
+    "Wicklow|Detached house|Four plus bed": {
+      "mean_rent": 1668.21,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2255.63,
+      "count": 17
+    },
+    "Wicklow|Detached house|One bed": {
+      "mean_rent": 1086.45,
+      "latest_half_year": "2022H2",
+      "latest_mean_rent": 1086.45,
+      "count": 1
+    },
+    "Wicklow|Detached house|Three bed": {
+      "mean_rent": 1391.0,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1923.51,
+      "count": 16
+    },
+    "Wicklow|Detached house|Two bed": {
+      "mean_rent": 1284.92,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1501.11,
+      "count": 11
+    },
+    "Wicklow|Other flats|1 to 2 bed": {
+      "mean_rent": 925.71,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1070.59,
+      "count": 23
+    },
+    "Wicklow|Other flats|1 to 3 bed": {
+      "mean_rent": 933.89,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1083.01,
+      "count": 23
+    },
+    "Wicklow|Other flats|One bed": {
+      "mean_rent": 864.87,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 990.09,
+      "count": 22
+    },
+    "Wicklow|Other flats|Two bed": {
+      "mean_rent": 1172.89,
+      "latest_half_year": "2024H2",
+      "latest_mean_rent": 1394.57,
+      "count": 9
+    },
+    "Wicklow|Semi detached house|1 to 2 bed": {
+      "mean_rent": 1262.49,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1548.5,
+      "count": 11
+    },
+    "Wicklow|Semi detached house|1 to 3 bed": {
+      "mean_rent": 1443.91,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1782.98,
+      "count": 49
+    },
+    "Wicklow|Semi detached house|Four plus bed": {
+      "mean_rent": 1949.97,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 2325.23,
+      "count": 13
+    },
+    "Wicklow|Semi detached house|Three bed": {
+      "mean_rent": 1471.84,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1683.22,
+      "count": 41
+    },
+    "Wicklow|Semi detached house|Two bed": {
+      "mean_rent": 1305.92,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1607.03,
+      "count": 11
+    },
+    "Wicklow|Terrace house|1 to 2 bed": {
+      "mean_rent": 1372.41,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1565.73,
+      "count": 35
+    },
+    "Wicklow|Terrace house|1 to 3 bed": {
+      "mean_rent": 1418.44,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1668.41,
+      "count": 52
+    },
+    "Wicklow|Terrace house|One bed": {
+      "mean_rent": 963.69,
+      "latest_half_year": "2020H2",
+      "latest_mean_rent": 990.18,
+      "count": 2
+    },
+    "Wicklow|Terrace house|Three bed": {
+      "mean_rent": 1394.2,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1735.51,
+      "count": 21
+    },
+    "Wicklow|Terrace house|Two bed": {
+      "mean_rent": 1413.09,
+      "latest_half_year": "2025H1",
+      "latest_mean_rent": 1615.78,
+      "count": 31
+    }
+  }
+}
