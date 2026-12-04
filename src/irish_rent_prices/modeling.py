@@ -47,7 +47,7 @@ MODEL_SPECS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="ridge_baseline",
         display_name="Ridge Regression (Linear Baseline)",
-        member="Pangeran Natanael Napitupulu",
+        member="Asty Felyshia Eka Danastri",
         algorithm_family="Regularized Linear Model",
         expected_fit_role="Underfit (High Bias)",
         builder=lambda: Ridge(alpha=10.0),
@@ -56,7 +56,7 @@ MODEL_SPECS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="decision_tree",
         display_name="Decision Tree (Unconstrained)",
-        member="Pangeran Natanael Napitupulu",
+        member="Matthew Fernando Sheldon",
         algorithm_family="Single Regression Tree",
         expected_fit_role="Overfit (High Variance)",
         builder=lambda: DecisionTreeRegressor(
@@ -68,7 +68,7 @@ MODEL_SPECS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="random_forest",
         display_name="Random Forest (Tuned)",
-        member="Pangeran Natanael Napitupulu",
+        member="Joyandro Gerard Diasz",
         algorithm_family="Bagging Tree Ensemble",
         expected_fit_role="Good Fit",
         builder=lambda: RandomForestRegressor(
