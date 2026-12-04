@@ -40,7 +40,7 @@
     "ridge_baseline": {
       "key": "ridge_baseline",
       "display_name": "Ridge Regression (Linear Baseline)",
-      "member": "Pangeran Natanael Napitupulu",
+      "member": "Asty Felyshia Eka Danastri",
       "algorithm_family": "Regularized Linear Model",
       "expected_fit_role": "Underfit (High Bias)",
       "hyperparameters_summary": "alpha=10.0",
@@ -209,7 +209,7 @@
     "decision_tree": {
       "key": "decision_tree",
       "display_name": "Decision Tree (Unconstrained)",
-      "member": "Pangeran Natanael Napitupulu",
+      "member": "Matthew Fernando Sheldon",
       "algorithm_family": "Single Regression Tree",
       "expected_fit_role": "Overfit (High Variance)",
       "hyperparameters_summary": "max_depth=None, min_samples_leaf=1",
@@ -378,7 +378,7 @@
     "random_forest": {
       "key": "random_forest",
       "display_name": "Random Forest (Tuned)",
-      "member": "Pangeran Natanael Napitupulu",
+      "member": "Joyandro Gerard Diasz",
       "algorithm_family": "Bagging Tree Ensemble",
       "expected_fit_role": "Good Fit",
       "hyperparameters_summary": "n_estimators=40, min_samples_split=5, max_features=0.6",
