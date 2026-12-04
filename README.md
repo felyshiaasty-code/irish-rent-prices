@@ -1,9 +1,14 @@
 # FairRent IE — Sistem Acuan Sewa Wajar & Pemetaan Kesenjangan Hunian Irlandia (2020–2025)
 
-**Live App:** `[LIVE_STREAMLIT_URL]`  
+**Live App:** [https://fairrent-ie-group5.streamlit.app](https://fairrent-ie-group5.streamlit.app)  
 **Kelompok:** `Group 5`  
-**Anggota:** `Pangeran Natanael Napitupulu` (Model 1: Ridge Regression, Model 2: Decision Tree, Model 3: Random Forest, Model 4: XGBoost Champion)  
-**Mata Kuliah:** IS389 Data Analysis (Final Project) & IS388 Data Analysis Practicum (Week 13)
+**Anggota & Pembagian Model:**
+- **Asty Felyshia Eka Danastri** (`00000163600`) — Model 1: Ridge Regression (Linear Baseline)
+- **Matthew Fernando Sheldon** (`00000147843`) — Model 2: Decision Tree Regressor
+- **Joyandro Gerard Diasz** (`00000158474`) — Model 3: Random Forest Regressor
+- **Pangeran Natanael Napitupulu** (`00000139616`) — Model 4: XGBoost Regressor (Champion)
+
+**Mata Kuliah:** IS389 Data Analysis (Final Project) & IS388 Data Analysis Practicum (Week 13–14)
 
 ---
 
@@ -39,9 +44,9 @@ irish-rent-prices/
 │   ├── raw/rtb-irish-rent-prices/           # CSV mentah Kaggle (di-ignore Git)
 │   └── processed/                           # Output olahan opsional (di-ignore Git)
 ├── models/
-│   ├── ridge_baseline.joblib                # Model 1: Pangeran Natanael Napitupulu
-│   ├── decision_tree.joblib                 # Model 2: Pangeran Natanael Napitupulu
-│   ├── random_forest.joblib                 # Model 3: Pangeran Natanael Napitupulu
+│   ├── ridge_baseline.joblib                # Model 1: Asty Felyshia Eka Danastri
+│   ├── decision_tree.joblib                 # Model 2: Matthew Fernando Sheldon
+│   ├── random_forest.joblib                 # Model 3: Joyandro Gerard Diasz
 │   ├── xgboost.joblib                       # Model 4: Pangeran Natanael Napitupulu (Champion)
 │   ├── metrics_summary.json                 # Metrik utama + Temporal Holdout + Sub-Area + DT Pruning
 │   └── app_metadata.json                    # Metadata agregat & daftar kombinasi valid untuk OOD check
@@ -59,53 +64,3 @@ irish-rent-prices/
 ├── pyproject.toml                           # Konfigurasi paket & dependensi uv
 ├── requirements.txt                         # Dependensi deployment Streamlit Community Cloud
 └── uv.lock
-```
-
----
-
-## Cara Reproduksi Lokal (dengan `uv`)
-
-```bash
-uv sync
-uv run download-data
-uv run run-evaluation
-uv run streamlit run app.py
-```
-
----
-
-## Ringkasan Evaluasi 4 Model & Validasi Pendamping
-
-### 1. Evaluasi Utama (`80/20` Random Split, `random_state=42`, Zero Data Leakage)
-
-| Model | Anggota | Status Fit | Train MAE / RMSE | Test MAE / RMSE | Test MSE | Train R² / Test R² | R² Gap | Rasio RMSE | CV5 R² (Train) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Ridge Regression** (`alpha=10.0`) | `Pangeran Natanael Napitupulu` | **Underfit** *(Relative High Bias)* | €103,51 / €155,61 | €103,91 / €155,78 | 24.268,26 | 0,9067 / 0,9054 | `+0,0013` | `1,00×` | `0,9021 ± 0,0068` |
-| **Decision Tree** (`max_depth=None`) | `Pangeran Natanael Napitupulu` | **Overfit** *(High Variance)* | €0,44 / €5,14 | €54,61 / €87,86 | 7.719,74 | 0,9999 / 0,9699 | `+0,0300` | `17,09×` | `0,9593 ± 0,0053` |
-| **Random Forest** (`n=40, split=5`) | `Pangeran Natanael Napitupulu` | **Good Fit** | €28,75 / €43,49 | €51,63 / €77,42 | 5.994,18 | 0,9927 / 0,9766 | `+0,0161` | `1,78×` | `0,9697 ± 0,0027` |
-| **XGBoost Regressor** *(Champion)* | `Pangeran Natanael Napitupulu` | **Good Fit** | €24,52 / €35,93 | **€37,36 / €57,64** | **3.322,31** | 0,9950 / **0,9870** | **`+0,0080`** | `1,60×` | **`0,9853 ± 0,0011`** |
-
-Total ukuran 4 file `.joblib` terkompresi di `models/` adalah **`10,53 MB`** (`< 25 MB`).
-
-### 2. Temporal Holdout (`2020 H1–2024 H2` → `2025 H1`) & Evaluasi Murni Sub-Area
-
-| Model | Temporal Test MAE (`2025 H1`) | Temporal Test RMSE (`2025 H1`) | Temporal Test R² | Bias Temporal | Sub-Area Only Test RMSE (`16.497` baris) | Sub-Area Only Test R² |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Ridge Regression** | €120,35 | €171,47 | `0,8762` | `-€56,48` | €156,90 | `0,9049` |
-| **Decision Tree** | €117,19 | €141,53 | `0,9157` | `-€112,65` | €100,56 | `0,9609` |
-| **Random Forest** | €113,24 | €139,20 | `0,9184` | `-€109,77` | €85,44 | `0,9718` |
-| **XGBoost Regressor** | **€115,98** | **€138,20** | **`0,9196`** | `-€112,55` | **€60,18** | **`0,9860`** |
-
-- **Temuan Temporal Holdout:** Model berbasis pohon tidak mengekstrapolasi tren inflasi melampaui tahun pelatihan terakhir (`2024`), sehingga menimbulkan bias negatif ~`-€110` s.d. `-€113` di `2025 H1` — pembaruan data RTB berkala wajib dilakukan untuk peramalan masa depan.
-- **Decision Tree Pruning (CV 5-Fold):** Pruning (`ccp_alpha=0.5`) memangkas rasio overfitting RMSE dari **`17,09×`** (`Train €5,14 / Test €87,86`) menjadi **`2,67×`** (`Train €33,90 / Test €90,61`, `Test R² = 0,9680`).
-
----
-
-## Langkah Deploy ke Streamlit Community Cloud
-
-`app.py` hanya membaca `models/*.joblib`, `models/metrics_summary.json`, dan `models/app_metadata.json` (tanpa bergantung pada `data/raw/`).
-
-1. Pastikan seluruh perubahan terbaru sudah di-push ke branch `main` di GitHub (`https://github.com/imnatann/irish-rent-prices`).
-2. Buka [share.streamlit.io](https://share.streamlit.io/) → **Create app** → pilih repository `imnatann/irish-rent-prices`, branch `main`, main file path `app.py`.
-3. Pada **Advanced settings**, pilih **Python `3.12`** (sesuai `.python-version` dan `requirements.txt`), lalu klik **Deploy**.
-4. Salin URL publik ke placeholder `[LIVE_STREAMLIT_URL]` di bagian atas `README.md`.
